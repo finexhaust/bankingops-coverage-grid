@@ -70,6 +70,9 @@ STATIC_ARTIFACTS = {
     "reference/public-eval-llmaj-prereg.v1.json": "public-eval-llmaj-prereg",
     "reference/public-eval-observatory.v1.json": "public-eval-observatory",
     "reference/cleanroom-eval-companion.v1.json": "cleanroom-eval-companion-pin",
+    "reference/regulatory-coverage-draft-manifest.v0.json": "proposed-regulatory-coverage-manifest",
+    "reference/regulatory-coverage-proposals.v0.json": "proposed-regulatory-coverage-definitions",
+    "reference/regulatory-coverage-citations.v0.json": "provisional-regulatory-citations",
     "specs/public-eval-observatory.schema.json": "json-schema",
     "specs/bocg-release-manifest.schema.json": "release-manifest-schema",
 }
