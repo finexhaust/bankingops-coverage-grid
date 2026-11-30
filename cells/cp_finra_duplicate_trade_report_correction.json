@@ -1,0 +1,50 @@
+{
+  "cell_id": "cp_finra_duplicate_trade_report_correction",
+  "division_key": "regulatory_reporting_conduct_compliance",
+  "job_function": "Trade reporting operations and regulatory reporting control",
+  "control_point": "Accuracy and uniqueness of covered trade submissions and governance of duplicate report remediation by the responsible reporting member under the applicable facility's rules.",
+  "citations": [
+    {
+      "source_name": "FINRA, Trade Reporting Frequently Asked Questions",
+      "url": "https://www.finra.org/filing-reporting/market-transparency-reporting/trade-reporting-faq",
+      "clause": "Questions 311.1–311.4, responsible member, facility and cancellation versus reversal",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA, TRAQS OTC Reporting Facility User Guide",
+      "url": "https://www.finra.org/sites/default/files/2024-04/TRAQS_ORF_User_Guide.pdf",
+      "clause": "Trade Report Entry, Client Trade ID and trade report maintenance",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Rule 6380A, FINRA/Nasdaq TRF Transaction Reporting",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/6380A",
+      "clause": "Rule 6380A(g)(1)–(3), specifically (g)(2)(A)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Rule 6380B, FINRA/NYSE TRF Transaction Reporting",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/6380B",
+      "clause": "Rule 6380B(f)(1)–(3), specifically (f)(2)(A)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Rule 6622, OTC Reporting Facility Transaction Reporting",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/6622",
+      "clause": "Rule 6622(f)(1)–(4), specifically (f)(2)(A)",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "reporting_rejection",
+    "public_source": "FINRA's trade reporting rules assign cancellation and reversal to the responsible reporting member; facility guidance addresses correction and rejection of ambiguous references.",
+    "magnitude_band": "Improper duplicate treatment can leave an incorrect live report or result in rejection of a report update and further facility remediation."
+  },
+  "commonality_rationale": "A shared reporting facility requires accurate records of covered transactions and a controlled route to correct or cancel erroneous submissions under its rules.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

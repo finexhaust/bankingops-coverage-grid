@@ -1,0 +1,743 @@
+{
+  "schema": "bocg.regulatory-coverage-proposals/v0",
+  "version": "0.1.0",
+  "status": "PROPOSED",
+  "provisional": true,
+  "method": {
+    "authoring": "agent_assisted_public_citation_review",
+    "practitioner_curated": false,
+    "independent_model_consensus": false,
+    "source_reviewed_on": "2026-11-30"
+  },
+  "proposed_reference_terms": {
+    "legal_entity": {
+      "standard": "FIBO",
+      "term": "LegalEntity",
+      "iri": "https://spec.edmcouncil.org/fibo/ontology/BE/LegalEntities/LegalPersons/LegalEntity",
+      "iri_verified": true,
+      "source": "https://github.com/edmcouncil/fibo/blob/master_2023Q4/BE/LegalEntities/LegalPersons.rdf#L138-L165"
+    },
+    "jurisdiction": {
+      "standard": "FIBO",
+      "term": "Jurisdiction",
+      "iri": "https://spec.edmcouncil.org/fibo/ontology/FND/Law/Jurisdiction/Jurisdiction",
+      "iri_verified": true,
+      "source": "https://github.com/edmcouncil/fibo/blob/master_2023Q4/FND/Law/Jurisdiction.rdf#L76-L87"
+    },
+    "regulator": {
+      "standard": "FIBO",
+      "term": "RegulatoryAgency",
+      "iri": "https://spec.edmcouncil.org/fibo/ontology/FBC/FunctionalEntities/RegulatoryAgencies/RegulatoryAgency",
+      "iri_verified": true,
+      "source": "https://github.com/edmcouncil/fibo/blob/master_2023Q4/FBC/FunctionalEntities/RegulatoryAgencies.rdf#L179-L218"
+    },
+    "site": {
+      "standard": "ORG",
+      "term": "Site",
+      "iri": "http://www.w3.org/ns/org#Site",
+      "iri_verified": true,
+      "source": "https://www.w3.org/TR/vocab-org/"
+    },
+    "role": {
+      "standard": "ORG",
+      "term": "Role",
+      "iri": "http://www.w3.org/ns/org#Role",
+      "iri_verified": true,
+      "source": "https://www.w3.org/TR/vocab-org/"
+    },
+    "validity": {
+      "standard": "OWL-Time",
+      "term": "Interval",
+      "iri": "http://www.w3.org/2006/time#Interval",
+      "iri_verified": true,
+      "source": "https://www.w3.org/TR/2017/REC-owl-time-20171019/"
+    }
+  },
+  "consumer_bindings": {
+    "operating_reference_contract": "specs/operating-reference-contract.json",
+    "operating_unit_register_schema": "specs/operating-unit-register.schema.json",
+    "fields": [
+      "legal_entity",
+      "located_at",
+      "role_holdings",
+      "regulated_function_correspondences"
+    ],
+    "tenant_identifiers_present": false,
+    "assignments_asserted": false,
+    "regulatory_applicability_asserted": false
+  },
+  "citation_artifact": "reference/regulatory-coverage-citations.v0.json",
+  "jurisdictions": {
+    "US": {
+      "label": "United States",
+      "canon_concept": "jurisdiction",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-customer-protection",
+        "finra-status",
+        "irs-dividend-treatment"
+      ]
+    },
+    "UK": {
+      "label": "United Kingdom",
+      "canon_concept": "jurisdiction",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-mifir-start",
+        "fca-custody-reconciliation",
+        "pra-scope"
+      ]
+    }
+  },
+  "regulators": {
+    "SEC": {
+      "label": "Securities and Exchange Commission",
+      "jurisdiction": "US",
+      "authority_type": "regulatory_agency",
+      "canon_concept": "regulator",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-customer-protection",
+        "sec-original-entry"
+      ]
+    },
+    "FINRA": {
+      "label": "Financial Industry Regulatory Authority",
+      "jurisdiction": "US",
+      "authority_type": "self_regulatory_organization",
+      "canon_concept": null,
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-status",
+        "finra-written-complaints"
+      ]
+    },
+    "IRS": {
+      "label": "Internal Revenue Service",
+      "jurisdiction": "US",
+      "authority_type": "tax_authority",
+      "canon_concept": "regulator",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "irs-dividend-treatment",
+        "irs-withholding-agent-documentation"
+      ]
+    },
+    "FCA": {
+      "label": "Financial Conduct Authority",
+      "jurisdiction": "UK",
+      "authority_type": "regulatory_agency",
+      "canon_concept": "regulator",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-custody-records",
+        "fca-mifir-start"
+      ]
+    },
+    "PRA": {
+      "label": "Prudential Regulation Authority",
+      "jurisdiction": "UK",
+      "authority_type": "regulatory_agency",
+      "canon_concept": "regulator",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "pra-scope",
+        "pra-allocation"
+      ]
+    }
+  },
+  "operating_point_examples": {
+    "site_example:new_york": {
+      "label": "New York",
+      "jurisdiction": "US",
+      "time_zone": "America/New_York",
+      "canon_concept": "site",
+      "close_of_business_local": null,
+      "provisional": true,
+      "example_scope": "Public geographic example for a consumer-owned operating-point binding.",
+      "citation_status": null,
+      "citation_ids": [],
+      "citation_missing_reason": "A public requirement cannot establish a consumer's site or local close."
+    },
+    "site_example:london": {
+      "label": "London",
+      "jurisdiction": "UK",
+      "time_zone": "Europe/London",
+      "canon_concept": "site",
+      "close_of_business_local": null,
+      "provisional": true,
+      "example_scope": "Public geographic example for a consumer-owned operating-point binding.",
+      "citation_status": null,
+      "citation_ids": [],
+      "citation_missing_reason": "A public requirement cannot establish a consumer's site or local close."
+    }
+  },
+  "layers": {
+    "L-US-SEC": {
+      "jurisdiction": "US",
+      "regulator": "SEC",
+      "regime": "US broker-dealer customer protection and books and records",
+      "scope": [
+        "customer_funds_and_securities",
+        "books_and_records",
+        "valuation_accounting",
+        "securities_count_and_comparison"
+      ],
+      "effective_to": null,
+      "effective_from": null,
+      "date_basis": "Rule 15c3-3, Rules 17a-3 and 17a-4, and the securities-count rule have separate effective dates. See the provisions and dated electronic-record amendment in the citations.",
+      "applicability": "Verify Exchange Act broker-dealer registration, carriage of customer assets, applicable exemptions and the activity. The general recordkeeping rules and the carrying broker-dealer safeguards are separate.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-customer-protection",
+        "sec-original-entry",
+        "sec-electronic-records",
+        "sec-ledger",
+        "sec-securities-count"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:new_york"
+      ]
+    },
+    "L-US-FINRA-SUP": {
+      "jurisdiction": "US",
+      "regulator": "FINRA",
+      "regime": "US member-firm supervision and customer complaint handling",
+      "scope": [
+        "complaints_and_compensation",
+        "individual_accountability"
+      ],
+      "effective_to": null,
+      "effective_from": "2014-12-01",
+      "date_basis": "Rule 3110 and Rule 3120 as adopted. The separate Rule 4530 reporting cycle began earlier.",
+      "applicability": "FINRA member firm with activities and written customer complaints in scope. Supervisory responsibility follows an evidenced designation.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-written-complaints",
+        "finra-supervisory-record",
+        "finra-supervisory-controls",
+        "finra-supervision-effective",
+        "finra-complaints-reporting",
+        "finra-complaints-effective"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:new_york"
+      ]
+    },
+    "L-US-FINRA-TR": {
+      "jurisdiction": "US",
+      "regulator": "FINRA",
+      "regime": "US trade reporting and report corrections",
+      "scope": [
+        "transaction_reporting"
+      ],
+      "effective_to": null,
+      "effective_from": null,
+      "date_basis": "Reporting rules and effective dates differ by facility and event. The 2026-03-30 date in the TRF notice concerns operating hours and related timing.",
+      "applicability": "Establish product and reportability, the reporting member and the original facility. A duplicate submission and cancellation of a valid underlying transaction are distinct events.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-trf-operating-hours",
+        "finra-nasdaq-cancellation",
+        "finra-nyse-cancellation",
+        "finra-orf-cancellation",
+        "finra-adf-cancellation",
+        "finra-report-corrections"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:new_york"
+      ]
+    },
+    "L-US-IRS": {
+      "jurisdiction": "US",
+      "regulator": "IRS",
+      "regime": "US withholding on dividends paid to foreign holders",
+      "scope": [
+        "tax_withholding"
+      ],
+      "effective_to": null,
+      "effective_from": null,
+      "date_basis": "The IRS guidance confirms the applicable provisions and does not give a common regime effective date.",
+      "applicability": "Identify the US-source payment or applicable dividend equivalent, payee and beneficial-owner status, withholding agent, any treaty basis, and documentation. The office location alone does not determine withholding.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "irs-dividend-treatment",
+        "irs-withholding-agent-documentation"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:new_york"
+      ]
+    },
+    "L-UK-FCA-CASS": {
+      "jurisdiction": "UK",
+      "regulator": "FCA",
+      "regime": "UK client assets and custody records",
+      "scope": [
+        "safe_custody_assets",
+        "books_and_records",
+        "reconciliation"
+      ],
+      "effective_to": null,
+      "effective_from": "2018-01-03",
+      "date_basis": "Date of the cited version of CASS 6.6.34R; other CASS rules have separate dates.",
+      "applicability": "An in-scope firm holding safe custody assets must keep accurate, distinguishable custody records. External reconciliations depend on safe custody assets held through applicable third parties.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-custody-records",
+        "fca-custody-reconciliation"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:london"
+      ]
+    },
+    "L-UK-FCA-COMPLAINTS": {
+      "jurisdiction": "UK",
+      "regulator": "FCA",
+      "regime": "UK complaint handling and redress",
+      "scope": [
+        "complaints_and_compensation"
+      ],
+      "effective_to": null,
+      "effective_from": null,
+      "date_basis": "DISP has provision-specific dates and applicability branches. The cited general response rule is dated 2019-07-12 and the EMD/PSD rule is dated 2018-01-13.",
+      "applicability": "Establish respondent, eligible complainant, type of business and whether EMD/PSD or another exception applies.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-disp-resolution",
+        "fca-disp-general",
+        "fca-disp-emd-psd"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:london"
+      ]
+    },
+    "L-UK-FCA-TR": {
+      "jurisdiction": "UK",
+      "regulator": "FCA",
+      "regime": "UK transaction reporting",
+      "scope": [
+        "transaction_reporting"
+      ],
+      "effective_to": "2028-04-02",
+      "effective_from": "2020-12-31",
+      "date_basis": "The onshored framework began at 23:00 GMT on 2020-12-31. The replacement regime starts on 2028-04-03. The FCA announced interim supervisory flexibility in specified areas from 2026-08-03.",
+      "applicability": "UK MiFIR Article 26 and UK RTS 22 depend on the reporting entity, execution and instrument. Correction and notification follow their distinct triggers.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "uk-mifir-transaction-report",
+        "uk-rts22-errors",
+        "fca-mifir-start",
+        "fca-transaction-back-reporting",
+        "fca-transaction-replacement"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:london"
+      ]
+    },
+    "L-UK-FCA-IA": {
+      "jurisdiction": "UK",
+      "regulator": "FCA",
+      "regime": "UK individual accountability",
+      "scope": [
+        "individual_accountability"
+      ],
+      "effective_to": null,
+      "effective_from": "2019-12-09",
+      "date_basis": "FCA extension to applicable solo-regulated firms. The dates and provisions applicable to other firm categories may differ.",
+      "applicability": "Verify permissions and applicable SM&CR firm category and function. Regime scope alone does not establish an individual's certification or prescribed responsibility.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-prescribed-responsibilities",
+        "fca-certification"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:london"
+      ]
+    },
+    "L-UK-PRA-IA": {
+      "jurisdiction": "UK",
+      "regulator": "PRA",
+      "regime": "UK individual accountability for PRA-supervised firms",
+      "scope": [
+        "individual_accountability"
+      ],
+      "effective_to": null,
+      "effective_from": "2016-03-07",
+      "date_basis": "Date of PRA Allocation of Responsibilities Rule 3.1. Relevant amendments described in PS12/26 commenced 2026-04-24.",
+      "applicability": "Conditional on PRA scope and firm type, including a PRA-designated investment firm if applicable. Verify prescribed responsibility, assignment and approval separately.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "pra-allocation",
+        "pra-scope",
+        "pra-smcr-phase1"
+      ],
+      "applicability_status": "provisional",
+      "geographic_context_examples": [
+        "site_example:london"
+      ]
+    }
+  },
+  "clocks": {
+    "CLK-US-COMPLAINT": {
+      "layer_id": "L-US-FINRA-SUP",
+      "what_starts_it": "Receipt of a complaint in scope, or the Rule 4530 trigger specific to a reportable event.",
+      "limit": "Rule 3110(b)(5) sets no general fixed customer response limit. A qualifying written complaint has a distinct Rule 4530(d) quarterly reporting deadline.",
+      "applicability": "Determine receipt, written status, customer scope, allegation and any event-reporting exceptions for the facts at issue.",
+      "variants": [
+        {
+          "scope": "FINRA Rule 3110(b)(5), member's complaint handling",
+          "what_starts_it": "A written customer complaint including electronic complaints is received.",
+          "limit": "Follow the member's supervisory procedures. The cited rule specifies no uniform numerical response limit.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-written-complaints"
+          ]
+        },
+        {
+          "scope": "FINRA Rule 4530(d), quarterly reporting",
+          "what_starts_it": "A qualifying written customer complaint is received during the calendar quarter.",
+          "limit": "Submit the statistical and summary information to FINRA by the 15th day of the month after that quarter.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-complaints-reporting"
+          ]
+        },
+        {
+          "scope": "FINRA Rule 4530(a)(1)(B), specified written allegations",
+          "what_starts_it": "The member knows or should know of a written complaint alleging theft or misappropriation of funds or securities or forgery in scope.",
+          "limit": "Prompt reporting to FINRA, at most 30 calendar days after that trigger, subject to the rule's exceptions.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-complaints-reporting"
+          ]
+        }
+      ],
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-written-complaints",
+        "finra-complaints-reporting",
+        "finra-complaints-effective"
+      ]
+    },
+    "CLK-US-REPORT": {
+      "layer_id": "L-US-FINRA-TR",
+      "what_starts_it": "Execution, cancellation of a trade or a report-specific correction event after the product, original facility and reporting action are identified.",
+      "limit": "Facility- and event-specific. Determine the facility, submission type, triggering event and applicable timing branch.",
+      "applicability": "Use the actual facility and rule version. An ORF trade-maintenance window is a technical capability and supplies no generic legal deadline for correcting a duplicate.",
+      "variants": [
+        {
+          "scope": "FINRA/Nasdaq TRF and FINRA/NYSE TRF, original report under the 2026 hours amendments",
+          "what_starts_it": "Reportable trade execution between 04:00 and 20:00 Eastern on a business day, within the specified reporting branch.",
+          "limit": "As soon as practicable and within ten seconds. Closed-hours executions use other branches in Regulatory Notice 25-15, typically by 04:15 after the facility opens.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-trf-operating-hours"
+          ]
+        },
+        {
+          "scope": "FINRA/Nasdaq TRF Rule 6380A(g) and FINRA/NYSE TRF Rule 6380B(f), underlying trade cancellation",
+          "what_starts_it": "Regular-hours trade is cancelled by the regular-hours close on the same business day.",
+          "limit": "As soon as practicable and within ten seconds of cancellation. After-hours and later-day cases have separate branches.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-nasdaq-cancellation",
+            "finra-nyse-cancellation"
+          ]
+        },
+        {
+          "scope": "OTC Reporting Facility Rule 6622(f), underlying OTC equity trade cancellation",
+          "what_starts_it": "OTC equity trade executed 09:30–16:00 Eastern and cancelled by 16:00 Eastern on its execution date.",
+          "limit": "As soon as practicable and within ten seconds of cancellation. Later cancellations and reversals follow their own branches under Rule 6622(f).",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-orf-cancellation"
+          ]
+        },
+        {
+          "scope": "Alternative Display Facility Rule 6282(g), underlying trade cancellation",
+          "what_starts_it": "An in-scope trade executed during the regular-hours branch and cancelled after 16:00 Eastern on its execution date.",
+          "limit": "If cancelled before 18:30 Eastern, best efforts by 18:30 same day and otherwise by 18:30 next business day. Other cases follow Rule 6282(g).",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-adf-cancellation"
+          ]
+        },
+        {
+          "scope": "Correction of a duplicate report for an otherwise valid trade",
+          "what_starts_it": "The facility acknowledgements establish an erroneous duplicate and distinguish it from the valid live report and from cancellation of the underlying transaction.",
+          "limit": null,
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "finra-report-corrections",
+            "finra-orf-report-maintenance"
+          ],
+          "unresolved_reason": "The public sources do not establish one deadline for all such report corrections, and the original facility and product are unresolved."
+        }
+      ],
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-trf-operating-hours",
+        "finra-nasdaq-cancellation",
+        "finra-nyse-cancellation",
+        "finra-orf-cancellation",
+        "finra-adf-cancellation",
+        "finra-report-corrections",
+        "finra-orf-report-maintenance"
+      ]
+    },
+    "CLK-UK-COMPLAINT": {
+      "layer_id": "L-UK-FCA-COMPLAINTS",
+      "what_starts_it": "The respondent receives a complaint within the applicable DISP route.",
+      "limit": "Generally eight weeks under DISP 1.6.2R. EMD and PSD complaints governed by DISP 1.6.2AR usually require a final response in 15 business days.",
+      "applicability": "Classification and receipt need source evidence. Other exceptions and specific complaint provisions remain conditional.",
+      "variants": [
+        {
+          "scope": "DISP 1.6.2R, general response",
+          "what_starts_it": "Receipt of an in-scope complaint under the general response rule.",
+          "limit": "By the end of eight weeks, send a final response or the response specified in the rule.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "fca-disp-general"
+          ]
+        },
+        {
+          "scope": "DISP 1.6.2AR, EMD and PSD final response",
+          "what_starts_it": "Receipt of an in-scope electronic money or payment services complaint.",
+          "limit": "By the end of 15 business days after the day of receipt. In exceptional circumstances beyond the respondent's control, a holding response is due by then and a final response by 35 business days.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "fca-disp-emd-psd"
+          ]
+        }
+      ],
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "fca-disp-general",
+        "fca-disp-emd-psd"
+      ]
+    },
+    "CLK-UK-REPORT": {
+      "layer_id": "L-UK-FCA-TR",
+      "what_starts_it": "Execution for the initial report. Awareness of qualifying errors or omissions for the separate notification and correction process.",
+      "limit": "Submit the initial report as quickly as possible by the close of the following working day. Notify qualifying errors and omissions promptly.",
+      "applicability": "Use the relevant reporting entity, instrument, transaction or error and regulatory working day. The place of operation's local close is a separate fact.",
+      "variants": [
+        {
+          "scope": "UK MiFIR Article 26(1), initial submission",
+          "what_starts_it": "Execution of a transaction reportable by the in-scope investment firm.",
+          "limit": "As quickly as possible and by the close of the following working day.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "uk-mifir-transaction-report"
+          ]
+        },
+        {
+          "scope": "UK RTS 22 Article 15(2) and UK MiFIR Article 26(7), errors and omissions",
+          "what_starts_it": "Awareness of a qualifying error, omission, missed report or unnecessary submission.",
+          "limit": "Prompt notification. Cancel and correct or submit the relevant report under the applicable process. The original submission's T+1 limit is distinct.",
+          "provisional": true,
+          "citation_status": "agent_sourced",
+          "citation_ids": [
+            "uk-rts22-errors",
+            "fca-transaction-back-reporting"
+          ]
+        }
+      ],
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "uk-mifir-transaction-report",
+        "uk-rts22-errors",
+        "fca-transaction-back-reporting"
+      ]
+    }
+  },
+  "role_references": {
+    "role:0001": {
+      "role_concept": "role",
+      "candidate_layers": [
+        "L-US-SEC",
+        "L-US-FINRA-SUP",
+        "L-UK-FCA-CASS",
+        "L-UK-FCA-IA"
+      ],
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-supervisory-record",
+        "fca-prescribed-responsibilities",
+        "fca-certification",
+        "pra-scope",
+        "pra-allocation"
+      ],
+      "binding_scheme": "role-authority-profile/v0",
+      "consumer_role_holding_required": true
+    }
+  },
+  "obligations_by_cell": {
+    "cp_corporate_action_dividend_entitlement": {
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "activity": "client_entitlements",
+      "proposed_cell_id": "cp_corporate_action_dividend_entitlement",
+      "statement": "Completeness and accuracy of client cash entitlement records arising from corporate-action distributions, under the broker-dealer's custody and books-and-records governance.",
+      "applicability_status": "provisional",
+      "source_scope": "The cash-record duty supports entitlement controls generally. Client-by-client adjustment matching remains an implementation choice.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-original-entry",
+        "finra-customer-statements",
+        "finra-dividend-ledger"
+      ]
+    },
+    "cp_corporate_action_authoritative_records": {
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "activity": "books_and_records",
+      "proposed_cell_id": "cp_corporate_action_authoritative_records",
+      "statement": "Integrity and retrievability of required books-and-records entries affected by corporate-action events, under the broker-dealer's recordkeeping governance.",
+      "applicability_status": "provisional",
+      "source_scope": "The books-and-records rules do not specify a universal one-event master record. An audit trail is one Rule 17a-4(f) electronic recordkeeping alternative to WORM.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-original-entry",
+        "sec-electronic-records"
+      ]
+    },
+    "cp_corporate_action_redress_scope": {
+      "layer_id": "L-US-FINRA-SUP",
+      "clock_id": "CLK-US-COMPLAINT",
+      "activity": "complaints_and_compensation",
+      "proposed_cell_id": "cp_corporate_action_redress_scope",
+      "statement": "Completeness of written customer complaint handling and governance of associated redress decisions within the applicable member-firm supervisory procedures.",
+      "applicability_status": "provisional",
+      "source_scope": "The training workflow's entitlement/payment match is a redress design choice. FINRA distinguishes customer complaint handling from written-complaint reporting.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-written-complaints",
+        "finra-complaints-reporting"
+      ]
+    },
+    "cp_corporate_action_payment_approval": {
+      "layer_id": "L-US-FINRA-SUP",
+      "clock_id": null,
+      "activity": "individual_accountability",
+      "proposed_cell_id": "cp_corporate_action_payment_approval",
+      "statement": "Supervisory accountability for client payment corrections within the member's written supervisory system and applicable supervisory control responsibilities.",
+      "applicability_status": "provisional",
+      "source_scope": "The cited rules support documented supervisory responsibility. An approval covering each correction's scope, amount and release is a proposed institution-specific implementation.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-supervisory-record",
+        "finra-supervisory-controls",
+        "finra-supervision-effective"
+      ]
+    },
+    "cp_finra_duplicate_trade_report_correction": {
+      "layer_id": "L-US-FINRA-TR",
+      "clock_id": "CLK-US-REPORT",
+      "activity": "transaction_reporting",
+      "proposed_cell_id": "cp_finra_duplicate_trade_report_correction",
+      "statement": "Accuracy and uniqueness of covered trade submissions and governance of duplicate report remediation by the responsible reporting member under the applicable facility's rules.",
+      "applicability_status": "provisional",
+      "source_scope": "Apply the original facility's reporting control and distinguish correcting a duplicate report from cancelling the underlying trade.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "finra-report-corrections",
+        "finra-orf-report-maintenance",
+        "finra-nasdaq-cancellation",
+        "finra-nyse-cancellation",
+        "finra-orf-cancellation"
+      ]
+    },
+    "cp_corporate_action_valuation_input_control": {
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "activity": "valuation",
+      "proposed_cell_id": "cp_corporate_action_valuation_input_control",
+      "statement": "Accuracy of recorded corporate-action marks and accruals that affect required broker-dealer financial ledgers, governed by books-and-records and valuation accountability.",
+      "applicability_status": "provisional",
+      "source_scope": "The actual regulatory anchor is accurate required books. Authenticated source inputs and individual override approvals are operational safeguards, with no universal per-override requirement established by the sources.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-ledger",
+        "sec-valuation-precedent"
+      ]
+    },
+    "cp_corporate_action_custody_position_reconciliation": {
+      "layer_id": "L-US-SEC",
+      "clock_id": null,
+      "activity": "reconciliation",
+      "proposed_cell_id": "cp_corporate_action_custody_position_reconciliation",
+      "statement": "Integrity of securities positions affected by corporate actions and their reconciliation to relevant custody holdings, governed by the applicable custody and recordkeeping regime.",
+      "applicability_status": "provisional",
+      "source_scope": "The cited laws specify securities count comparison or applicable external custody reconciliation. A pre-valuation sequence is a local implementation detail.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "sec-securities-count",
+        "sec-customer-protection",
+        "fca-custody-reconciliation"
+      ]
+    },
+    "cp_us_dividend_withholding_rate_control": {
+      "layer_id": "L-US-IRS",
+      "clock_id": null,
+      "activity": "tax_withholding",
+      "proposed_cell_id": "cp_us_dividend_withholding_rate_control",
+      "statement": "Correct withholding and supporting rate documentation for covered US-source dividends and applicable dividend equivalents paid to foreign payees, under the responsible withholding agent.",
+      "applicability_status": "provisional",
+      "source_scope": "Withholding depends on payment source, withholding-agent scope, payee status and supporting documentation.",
+      "provisional": true,
+      "citation_status": "agent_sourced",
+      "citation_ids": [
+        "irs-dividend-treatment",
+        "irs-withholding-agent-documentation"
+      ]
+    }
+  }
+}

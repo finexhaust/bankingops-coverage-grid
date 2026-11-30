@@ -1,0 +1,38 @@
+{
+  "cell_id": "cp_corporate_action_custody_position_reconciliation",
+  "division_key": "clearing_settlement_custody",
+  "job_function": "Custody and corporate actions position reconciliation",
+  "control_point": "Integrity of securities positions affected by corporate actions and their reconciliation to relevant custody holdings, governed by the applicable custody and recordkeeping regime.",
+  "citations": [
+    {
+      "source_name": "SEC Release No. 34-70073, Broker-Dealer Reports",
+      "url": "https://www.sec.gov/files/rules/final/2013/34-70073.pdf",
+      "clause": "Section I.A, pre-existing Exchange Act Rule 17a-13",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "SEC, Guide to Broker-Dealer Registration",
+      "url": "https://www.sec.gov/divisions/marketreg/bdguide.htm",
+      "clause": "Customer Protection Rule (Rule 15c3-3)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FCA Handbook, Client Assets",
+      "url": "https://api-handbook.fca.org.uk/files/sourcebook/CASS.pdf",
+      "clause": "CASS 6.6.34R–6.6.37R",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "reconciliation_remediation",
+    "public_source": "Exchange Act Rule 17a-13 and FCA CASS 6.6.34R describe separate regimes requiring applicable securities count comparison or external custody reconciliation.",
+    "magnitude_band": "Custody discrepancies can require investigation, corrections to records or statements, and under applicable SEC rules may have regulatory capital consequences."
+  },
+  "commonality_rationale": "Custody asset control and reliable position records require comparisons with holdings or independent third-party records when the applicable regime requires them.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

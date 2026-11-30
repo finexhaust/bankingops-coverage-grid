@@ -1,0 +1,32 @@
+{
+  "cell_id": "cp_us_dividend_withholding_rate_control",
+  "division_key": "clearing_settlement_custody",
+  "job_function": "Dividend withholding operations and tax control",
+  "control_point": "Correct withholding and supporting rate documentation for covered US-source dividends and applicable dividend equivalents paid to foreign payees, under the responsible withholding agent.",
+  "citations": [
+    {
+      "source_name": "IRS, Withholding and Reporting on Other Kinds of U.S. Source Income Paid to Nonresident Aliens",
+      "url": "https://www.irs.gov/individuals/international-taxpayers/federal-income-tax-withholding-and-reporting-on-other-kinds-of-us-source-income-paid-to-nonresident-aliens",
+      "clause": "Dividend income, withholding and reporting",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "IRS, Instructions for the Requester of Forms W-8",
+      "url": "https://www.irs.gov/instructions/iw8",
+      "clause": "Withholding under chapter 3, IRC sections 1441 and 1442",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "mispayment",
+    "public_source": "IRC sections 1441 and 1442 as explained in IRS withholding guidance and the Form W-8 requester instructions.",
+    "magnitude_band": "An incorrect rate can require correcting tax withholding, payee cash or the associated reporting."
+  },
+  "commonality_rationale": "The withholding agent needs documented payee and payment facts to apply the rate or any supported reduction or exemption for covered distributions.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

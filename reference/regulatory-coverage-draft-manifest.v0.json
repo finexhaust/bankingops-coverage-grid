@@ -1,0 +1,102 @@
+{
+  "schema": "bocg.regulatory-coverage-draft-manifest/v0",
+  "version": "0.1.0",
+  "status": "PROPOSED",
+  "provisional": true,
+  "generated_on": "2026-11-30",
+  "base_release": {
+    "release_tag": "v0.8.6",
+    "commit_sha": "8af8ef8dd83f143562faac502112b3901aed6171",
+    "manifest_sha256": "77bef3aaf5f2c6ec6a98103cfa87af702060f0816173c6c760771a1d8727580b",
+    "manifest_file_sha256": "796914fc2ecb1133e88a255615a155bc4156d0927a8bfb3a85e4acb47d3266ff",
+    "taxonomy_run": "live-run-20261019",
+    "spec_artifacts": {
+      "live-run-20261019/grid.json": "c1ee6c4e2110f0846f6d772284bf80842b5fdb40b99628ef80b3c390478a1537",
+      "live-run-20261019/matrix.csv": "b6d24730a28f50759847034d5b106ec4aee63196af534c41aaeb867049f842f5",
+      "reference/taxonomy-source.json": "18da8a78ef9cabfd5bdef65598503c73bfdf7a3ef4e0c157432a426ae1cd25f2",
+      "specs/SPEC-03-control-point-cells.md": "41c77d7a99ddd6c791b90b82d7a3f58507449c3ff6e29e2780e10eafe58e3620",
+      "specs/bocg-release-manifest.schema.json": "d9096ae237e141874d5d790676f152226b7568d0e652d8abfdaa77b05c6c4c1a",
+      "specs/control-point-cell.schema.json": "3a6bf4b37feeea418a1dd5527d1192acb7515fdbd7a0a20999ef262557e6d7b6"
+    }
+  },
+  "invariants": {
+    "institution_specific_workflow_permitted": false,
+    "mappings_are_identity": false,
+    "occurrence_claims_permitted": false,
+    "semantic_ceiling": "control_point"
+  },
+  "artifacts": [
+    {
+      "path": "cells/cp_corporate_action_authoritative_records.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1701,
+      "sha256": "7a248e561621a0064de43fc92a00e8aa2049e31a2d225358b01c10f24ddd4a71"
+    },
+    {
+      "path": "cells/cp_corporate_action_custody_position_reconciliation.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1893,
+      "sha256": "1cacc0f05dcb015fd4c659a276813d7a549430a62970c37931d724965951d7c2"
+    },
+    {
+      "path": "cells/cp_corporate_action_dividend_entitlement.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1912,
+      "sha256": "c326f29f460735f0f543d230c96fcb0081f812df5114ab6a481991645908d677"
+    },
+    {
+      "path": "cells/cp_corporate_action_payment_approval.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1809,
+      "sha256": "4c91a89259b85eac79b91903ec2a3f88678ac45b9ed58bc2e84b41453c388c01"
+    },
+    {
+      "path": "cells/cp_corporate_action_redress_scope.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1535,
+      "sha256": "ba2ccf6fdf4c3303101887526d7014cf917b9a92f6e2d710e4a0426ce61caa6e"
+    },
+    {
+      "path": "cells/cp_corporate_action_valuation_input_control.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1694,
+      "sha256": "bb61c9e8a77cc18267676e51304decb94e52f848231a62397875eb948db78df6"
+    },
+    {
+      "path": "cells/cp_finra_duplicate_trade_report_correction.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 2620,
+      "sha256": "71a3c5e653ce17ae7f1b3a2dd9c39e7d7feb8b0863870b32149a063cc839789f"
+    },
+    {
+      "path": "cells/cp_us_dividend_withholding_rate_control.json",
+      "role": "proposed-control-point-cell",
+      "media_type": "application/json",
+      "size_bytes": 1685,
+      "sha256": "cc22aba24ee0b039a0077657b70641e9d6abfba8b605a2ade680602f1286ffbc"
+    },
+    {
+      "path": "reference/regulatory-coverage-citations.v0.json",
+      "role": "provisional-regulatory-citations",
+      "media_type": "application/json",
+      "size_bytes": 24789,
+      "sha256": "d05914f3479c4759a6d693479f4155452c817b8cdf196b8e816d17dd64f624ce"
+    },
+    {
+      "path": "reference/regulatory-coverage-proposals.v0.json",
+      "role": "proposed-regulatory-coverage-definitions",
+      "media_type": "application/json",
+      "size_bytes": 31848,
+      "sha256": "1763e0916a960c26dc18a6501532b80d1caa23eeef9c41977657a5a3368ae8da"
+    }
+  ],
+  "aggregate_sha256": "3869d1c4658e7ad769b7a0e0cd7893c2766a6909c40c432bfe562a4a4e72f91c",
+  "manifest_sha256": "68ec0edbb5ef3094d945448901e7e0a5bbbf2ed966794f253543850ebb5b311a"
+}

@@ -1,0 +1,32 @@
+{
+  "cell_id": "cp_corporate_action_redress_scope",
+  "division_key": "regulatory_reporting_conduct_compliance",
+  "job_function": "Customer complaint and redress oversight",
+  "control_point": "Completeness of written customer complaint handling and governance of associated redress decisions within the applicable member-firm supervisory procedures.",
+  "citations": [
+    {
+      "source_name": "FINRA Rule 3110, Supervision",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3110",
+      "clause": "Rule 3110(b)(5)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Rule 4530, Reporting Requirements",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/4530",
+      "clause": "Rule 4530(a)(1)(B), (b), (d)",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "mispayment",
+    "public_source": "FINRA Rule 3110(b)(5) addresses handling of written complaints; Rule 4530(d) concerns a separate reporting obligation.",
+    "magnitude_band": "Unaddressed complaints and wrongly scoped redress can lead to repeat review and further customer remediation. The public anchors do not set a fixed tariff."
+  },
+  "commonality_rationale": "Firms handling written complaints need supervisory controls over the complaint population and documented resolution, including redress governance where relevant.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

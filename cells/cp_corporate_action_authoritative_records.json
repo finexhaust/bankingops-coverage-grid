@@ -1,0 +1,32 @@
+{
+  "cell_id": "cp_corporate_action_authoritative_records",
+  "division_key": "trade_lifecycle_operations",
+  "job_function": "Corporate actions operations and books-and-records control",
+  "control_point": "Integrity and retrievability of required books-and-records entries affected by corporate-action events, under the broker-dealer's recordkeeping governance.",
+  "citations": [
+    {
+      "source_name": "SEC Release No. 34-96034, Electronic Recordkeeping Requirements",
+      "url": "https://www.sec.gov/files/rules/final/2022/34-96034.pdf",
+      "clause": "Discussion of recordkeeping under Rule 17a-3(a)(1)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "SEC, Frequently Asked Questions on Electronic Recordkeeping Rule Amendments",
+      "url": "https://www.sec.gov/rules-regulations/staff-guidance/trading-markets-frequently-asked-questions/rule-amendments-broker",
+      "clause": "Question 1, Exchange Act Rule 17a-4(f)",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "reconciliation_remediation",
+    "public_source": "Exchange Act Rules 17a-3(a)(1) and 17a-4(f) address making and preserving required records.",
+    "magnitude_band": "Inability to reproduce or substantiate required records can require reconstruction and corrective recordkeeping. The public anchors do not set a fixed tariff."
+  },
+  "commonality_rationale": "Corporate-action records feed prescribed financial records. Preservation and record integrity support the broker-dealer's ability to substantiate those records.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

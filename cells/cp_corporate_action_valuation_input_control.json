@@ -1,0 +1,32 @@
+{
+  "cell_id": "cp_corporate_action_valuation_input_control",
+  "division_key": "trade_lifecycle_operations",
+  "job_function": "Corporate actions valuation control",
+  "control_point": "Accuracy of recorded corporate-action marks and accruals that affect required broker-dealer financial ledgers, governed by books-and-records and valuation accountability.",
+  "citations": [
+    {
+      "source_name": "SEC Release No. 34-70072, Financial Responsibility Rules for Broker-Dealers",
+      "url": "https://www.sec.gov/files/rules/final/2013/34-70072.pdf",
+      "clause": "Exchange Act Rule 17a-3(a)(2), discussion of existing records",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "SEC Release No. 34-42080, Commission findings",
+      "url": "https://www.sec.gov/enforcement-litigation/administrative-proceedings/34-42080",
+      "clause": "Broker-Dealer Books and Records Violations, Exchange Act Rule 17a-3",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "reconciliation_remediation",
+    "public_source": "Exchange Act Rule 17a-3(a)(2) establishes required ledger coverage. SEC Release No. 34-42080 is a published valuation accounting enforcement precedent.",
+    "magnitude_band": "Unsupported recorded values can require revaluation and accounting corrections and can expose inaccurate required books and records."
+  },
+  "commonality_rationale": "Corporate-action terms and valuation inputs affect required financial ledgers when they change recorded assets, liabilities, income or expense.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "cell_id": "cp_corporate_action_payment_approval",
+  "division_key": "regulatory_reporting_conduct_compliance",
+  "job_function": "Supervision of client payment corrections",
+  "control_point": "Supervisory accountability for client payment corrections within the member's written supervisory system and applicable supervisory control responsibilities.",
+  "citations": [
+    {
+      "source_name": "FINRA Rule 3110, Supervision",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3110",
+      "clause": "Rule 3110(a)(2), (b)(1), (b)(6)(A)–(B)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Rule 3120, Supervisory Control System",
+      "url": "https://www.finra.org/rules-guidance/rulebooks/finra-rules/3120",
+      "clause": "Rule 3120(a)",
+      "accessed": "2026-11-30"
+    },
+    {
+      "source_name": "FINRA Regulatory Notice 14-10, SEC Approves New Supervision Rules",
+      "url": "https://www.finra.org/rules-guidance/notices/14-10",
+      "clause": "Effective date and rule summaries",
+      "accessed": "2026-11-30"
+    }
+  ],
+  "consequence_anchor": {
+    "failure_class": "mispayment",
+    "public_source": "FINRA Rule 3110(a)(2), (b)(1) and (b)(6) govern supervisory assignment and documentation; Rule 3120(a) governs supervisory controls.",
+    "magnitude_band": "A misapplied or unauthorised correction can require correcting the amount and re-establishing accountability. The public anchors do not set a fixed tariff."
+  },
+  "commonality_rationale": "Corrective client cash movements need assignment to an appropriate supervisory function under the member's procedures for the activities it conducts.",
+  "status": "PROPOSED",
+  "methods": {
+    "generated_by": "Codex",
+    "generated_on": "2026-11-30",
+    "curated_by": null
+  }
+}
