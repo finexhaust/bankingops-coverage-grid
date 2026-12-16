@@ -70,6 +70,7 @@ STATIC_ARTIFACTS = {
     "reference/public-eval-llmaj-prereg.v1.json": "public-eval-llmaj-prereg",
     "reference/public-eval-observatory.v1.json": "public-eval-observatory",
     "reference/cleanroom-eval-companion.v1.json": "cleanroom-eval-companion-pin",
+    "reference/regulatory-interpretations.v1.json": "dated-regulatory-interpretations",
     "reference/regulatory-surface.v1.json": "area-regulatory-surface",
     "tools/build_regulatory_surface.py": "area-regulatory-surface-builder",
     "specs/SPEC-11-regulatory-surface.md": "normative-specification",

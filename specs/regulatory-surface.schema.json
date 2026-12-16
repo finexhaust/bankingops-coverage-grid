@@ -281,6 +281,70 @@
     },
     "counts": {
       "type": "object"
+    },
+    "interpretations": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "const": "bocg.regulatory-interpretations/v1"
+        },
+        "status": {
+          "const": "candidate_only"
+        },
+        "areas": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "provisions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "sources": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "spans": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "timelines": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        },
+        "editions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "status",
+        "areas",
+        "provisions",
+        "sources",
+        "spans",
+        "timelines",
+        "editions"
+      ]
     }
   },
   "required": [
@@ -299,7 +363,8 @@
     "control_citations",
     "unallocated_layers",
     "unallocated_clocks",
-    "counts"
+    "counts",
+    "interpretations"
   ],
   "$defs": {
     "sha": {

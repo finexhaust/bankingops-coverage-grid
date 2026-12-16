@@ -31,6 +31,102 @@ def index(rows, key):
     return by_id
 
 
+def validate_interpretations(book, areas, nodes):
+    """Reconcile all candidates before exporting the dated public register."""
+    from datetime import date, datetime
+    from urllib.parse import urlsplit
+
+    def check(ok, message):
+        if not ok:
+            raise ValueError("Regulatory interpretations: " + message)
+
+    def day(value):
+        parsed = date.fromisoformat(value)
+        check(parsed.isoformat() == value, "ambiguous day")
+        return parsed
+
+    check(book["schema"] == "bocg.regulatory-interpretations/v1" and
+          book["status"] == "candidate_only", "unexpected authority")
+    check(set(areas) == set(book["areas"]), "current area population changed")
+    sources, spans, rules = book["sources"], book["spans"], book["provisions"]
+    used, evidence, timelines, covered = set(), set(), set(), {}
+    for name, doc in sources.items():
+        url = urlsplit(doc["url"])
+        check(url.scheme == "https" and url.hostname and not url.username and not url.password,
+              "non-public source locator")
+        seen = datetime.fromisoformat(doc["recorded_at"])
+        check(seen.tzinfo is not None and doc["bytes"] > 0 and len(bytes.fromhex(doc["sha256"])) == 32,
+              "source commitment")
+        for stamp in (doc["published_on"], doc["edition_on"]):
+            check(stamp is None or day(stamp) <= seen.date(), "future source")
+    for span in spans.values():
+        doc = sources[span["document"]]
+        check(0 <= span["start"] < span["end"] <= doc["bytes"] and
+              len(bytes.fromhex(span["sha256"])) == 32, "invalid source span")
+    check(set(sources) == {s["document"] for s in spans.values()}, "detached document")
+    for key, area in book["areas"].items():
+        refs = areas[key]["anchors"] + areas[key]["cells"]
+        check(set(area["links"]) == set(refs) and area["question"].strip(), "missing local decision")
+        ids = set()
+        for ref, link in area["links"].items():
+            record = nodes[ref]
+            check(record["area"] == key and link["definition"] == hash_of(record), "changed reference")
+            disposition = link["disposition"]
+            check(disposition in {"mapped", "correction", "scope_only", "quarantined",
+                                    "cell_review", "prior_proposal"}, "unknown disposition")
+            check((record["status"] == "REFUTED") == (disposition == "quarantined") and
+                  bool(record.get("obligation")) == (disposition == "prior_proposal"),
+                  "changed evidential standing")
+            check((record["kind"] == "cell") == (disposition in {"cell_review", "prior_proposal"}),
+                  "wrong source kind")
+            check(bool(link["rules"]) == (disposition not in {"quarantined", "prior_proposal"}) and
+                  len(set(link["rules"])) == len(link["rules"]), "missing or repeated proposal")
+            check(disposition not in {"quarantined", "scope_only", "correction"} or link["reason"].strip(),
+                  "unexplained exception")
+            ids.update(link["rules"])
+            evidence.update(link["contrary"])
+        check(ids and ids <= set(rules), "empty or detached interpretation")
+        covered[key] = len(ids)
+        used.update(ids)
+    check(used == set(rules), "unallocated provision")
+    for rule in rules.values():
+        check(rule["mode"] in {"duty", "restriction", "scope", "guidance", "standard", "contract"}
+              and rule["basis"] and rule["evidence"] and
+              all(rule[k].strip() for k in ("provision", "trigger", "action", "actor", "timing", "discriminator")),
+              "incomplete interpretation")
+        evidence.update(rule["basis"])
+        timelines.update(rule["timeline"])
+    check(set(book["timelines"]) == timelines, "unallocated issuer series")
+    for lane in book["timelines"].values():
+        check(lane["issuer"] and lane["events"], "missing issuer or chronology")
+        previous = None
+        for event in lane["events"]:
+            stamp = day(event["on"])
+            check(previous is None or previous < stamp, "ambiguous event ordering")
+            check(event["kind"] in {"announced", "issued", "effective", "scope_notice", "withdrawn",
+                                    "suspended", "reinstated", "superseded", "expired"} and event["basis"],
+                  "unsupported legal event")
+            previous = stamp
+            evidence.update(event["basis"])
+    check(set(book["editions"]) == {k for v in rules.values() for k in v["basis"]}, "edition population")
+    for k, row in book["editions"].items():
+        old = row["previous"]
+        check(k == row["basis"] and (old is None) == (row["comparison"] == "single_snapshot"),
+              "invalid edition link")
+        if old:
+            check(row["comparison"] in {"same_section_text", "changed_section_text",
+                                        "different_editions_review_required"}, "unsupported comparison")
+            def issued(key):
+                doc = sources[spans[key]["document"]]
+                return day(doc["edition_on"] or doc["published_on"] or doc["recorded_at"][:10])
+            check(issued(old) < issued(k), "backwards edition")
+            evidence.add(old)
+    check(evidence == set(spans), "missing or unused source location")
+    return {"interpreted_areas": len(covered), "area_provisions": sum(covered.values()),
+            "provision_templates": len(rules), "source_documents": len(sources),
+            "source_spans": len(spans), "version_pairs": sum(bool(r["previous"]) for r in book["editions"].values())}
+
+
 def build(root=ROOT):
     sources = {}
 
@@ -151,7 +247,9 @@ def build(root=ROOT):
         "anchor_status": dict(Counter(n["status"] for n in nodes.values() if n["kind"] == "anchor")),
         "areas_with_cells": sum(bool(a["cells"]) for a in current.values()),
         "areas_with_proposals": sum("no_mapped_obligation" not in a["gaps"] for a in current.values())}
-    body = {"schema": SCHEMA, "taxonomy": taxonomy, "all_grid_gates_pass": gates["all_pass"],
+    interpretations = load("reference/regulatory-interpretations.v1.json")
+    counts.update(validate_interpretations(interpretations, current, nodes))
+    body = {"schema": SCHEMA, "interpretations": interpretations, "taxonomy": taxonomy, "all_grid_gates_pass": gates["all_pass"],
             "semantic_ceiling": "candidate_context", "institution_instances": False,
             "sources": sources, "areas": current, "historical": historical, "references": nodes,
             "catalogue": {k: catalogue[k] for k in ("jurisdictions", "regulators", "layers", "clocks",
