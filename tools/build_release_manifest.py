@@ -70,6 +70,10 @@ STATIC_ARTIFACTS = {
     "reference/public-eval-llmaj-prereg.v1.json": "public-eval-llmaj-prereg",
     "reference/public-eval-observatory.v1.json": "public-eval-observatory",
     "reference/cleanroom-eval-companion.v1.json": "cleanroom-eval-companion-pin",
+    "reference/regulatory-surface.v1.json": "area-regulatory-surface",
+    "tools/build_regulatory_surface.py": "area-regulatory-surface-builder",
+    "specs/SPEC-11-regulatory-surface.md": "normative-specification",
+    "specs/regulatory-surface.schema.json": "json-schema",
     "reference/regulatory-coverage-draft-manifest.v0.json": "proposed-regulatory-coverage-manifest",
     "reference/regulatory-coverage-proposals.v0.json": "proposed-regulatory-coverage-definitions",
     "reference/regulatory-coverage-citations.v0.json": "provisional-regulatory-citations",
@@ -193,6 +197,10 @@ def build_manifest(
     if (root / CONCEPTS_PATH).read_text(encoding="utf-8") != render_concepts(build_task_concepts(root)):
         raise ValueError("task concepts are stale")
 
+    from build_regulatory_surface import build as build_surface, render as surface_json, OUTPUT as SURFACE
+    surface = build_surface(root)
+    if surface["taxonomy"]["run_dir"] != run_dir or (root / SURFACE).read_text(encoding="utf-8") != surface_json(surface):
+        raise ValueError("area regulatory surface is stale or references another taxonomy")
     artifact_roles = dict(STATIC_ARTIFACTS)
     from release_snapshots import verified_archive_paths
     for relative in verified_archive_paths(root):
@@ -227,6 +235,8 @@ def build_manifest(
             for path in sorted((root / "cells").glob("*.json"))
         }
     )
+    if set(surface["sources"]) - set(artifact_roles):
+        raise ValueError("regulatory surface references unmanifested assets")
     artifacts = [
         _artifact(root, relative, artifact_roles[relative])
         for relative in sorted(artifact_roles)

@@ -14,6 +14,8 @@ corpus (one institution, not released) and are not validation of the grid.
 provisional live run touches ISDA standards and governance processes. The note
 does not claim validated consensus.
 
+[Regulatory coverage by area](specs/SPEC-11-regulatory-surface.md) connects every current division to its A1 anchors, corroboration, control points and cited provisions. The [generated index](reference/regulatory-surface.v1.json) preserves open questions, including areas without a control point. Legal applicability requires a separate determination.
+
 | Artifact | Spec | Package | CLI | Tests |
 |---|---|---|---|---|
 | **BankingOps Coverage Grid (BOCG)** — model-consensus taxonomy of capital-markets operational divisions, with an anchor ledger and runnable corroboration gates | `specs/SPEC-01-coverage-grid-elicitation.md` | `bocg/` | `bocg` | 237 passing |

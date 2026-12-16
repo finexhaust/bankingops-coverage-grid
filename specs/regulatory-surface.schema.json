@@ -1,0 +1,310 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BOCG area regulatory surface",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "bocg.regulatory-surface/v1"
+    },
+    "taxonomy": {
+      "type": "object"
+    },
+    "all_grid_gates_pass": {
+      "type": "boolean"
+    },
+    "semantic_ceiling": {
+      "const": "candidate_context"
+    },
+    "institution_instances": {
+      "const": false
+    },
+    "surface_sha256": {
+      "$ref": "#/$defs/sha"
+    },
+    "sources": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/sha"
+      }
+    },
+    "areas": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "reference": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tier": {
+            "type": "string",
+            "minLength": 1
+          },
+          "corroborated": {
+            "type": "boolean"
+          },
+          "domains": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "anchors": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "cells": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "tasks": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "functions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "gaps": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "reference",
+          "label",
+          "tier",
+          "corroborated",
+          "domains",
+          "anchors",
+          "cells",
+          "tasks",
+          "functions",
+          "gaps"
+        ]
+      }
+    },
+    "historical": {
+      "type": "object"
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "anchor"
+              },
+              "area": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "$ref": "#/$defs/sha"
+              },
+              "status": {
+                "enum": [
+                  "VERIFIED",
+                  "REFUTED",
+                  "PARTIAL",
+                  "MISSING",
+                  "UNVERIFIED"
+                ]
+              },
+              "authority": {
+                "type": "string"
+              },
+              "recorded": {
+                "type": "string"
+              },
+              "disposition": {
+                "enum": [
+                  "candidate",
+                  "quarantined",
+                  "review"
+                ]
+              },
+              "citation": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jurisdiction": {
+                "type": "string",
+                "minLength": 1
+              },
+              "regime": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "kind",
+              "area",
+              "source",
+              "status",
+              "authority",
+              "recorded",
+              "disposition",
+              "citation",
+              "jurisdiction",
+              "regime"
+            ]
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "kind": {
+                "const": "cell"
+              },
+              "area": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source": {
+                "$ref": "#/$defs/sha"
+              },
+              "status": {
+                "type": "string",
+                "minLength": 1
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "direct_citations": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "obligation": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "layer": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "clock": {
+                "type": [
+                  "object",
+                  "null"
+                ]
+              },
+              "disposition": {
+                "enum": [
+                  "candidate",
+                  "needs_interpretation"
+                ]
+              }
+            },
+            "required": [
+              "kind",
+              "area",
+              "source",
+              "status",
+              "label",
+              "direct_citations",
+              "obligation",
+              "layer",
+              "clock",
+              "disposition"
+            ]
+          }
+        ]
+      }
+    },
+    "catalogue": {
+      "type": "object"
+    },
+    "citation_register": {
+      "type": "object"
+    },
+    "control_citations": {
+      "type": "object"
+    },
+    "unallocated_layers": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "unallocated_clocks": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "counts": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "schema",
+    "taxonomy",
+    "all_grid_gates_pass",
+    "semantic_ceiling",
+    "institution_instances",
+    "surface_sha256",
+    "sources",
+    "areas",
+    "historical",
+    "references",
+    "catalogue",
+    "citation_register",
+    "control_citations",
+    "unallocated_layers",
+    "unallocated_clocks",
+    "counts"
+  ],
+  "$defs": {
+    "sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    }
+  }
+}
