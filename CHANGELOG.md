@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Financial-work context 0.2.0 (draft). `corporate_actions` is added as an area
+  by owner ruling of 21 Dec 2026, marked `model_consensus: false`, with no
+  snapshot binding. A consumer placement may now state the product its subject
+  concerns. The matrix, tiers, anchors, control points and gates are unchanged.
+
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it
