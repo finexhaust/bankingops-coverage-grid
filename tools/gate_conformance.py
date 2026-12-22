@@ -57,6 +57,9 @@ SCHEMA_FIXTURES = {
     "specs/public-eval-surface-overlay.schema.json": [
         "reference/public-eval-surface-map.v1.json",
     ],
+    "specs/regulatory-surface.schema.json": [
+        "reference/regulatory-surface.v1.json",
+    ],
     "specs/replayable-compliance-scenario.schema.json": [
         "specs/fixtures/replayable-compliance-scenario-synthetic.json",
     ],
