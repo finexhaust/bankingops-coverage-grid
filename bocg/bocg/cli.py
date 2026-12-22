@@ -111,6 +111,26 @@ def coverage(own_cell: str, workdir: str) -> None:
         _fail(e)
 
 
+@main.command("rescore-diff")
+@click.option("--prior", "prior", type=click.Path(exists=True, dir_okay=False), required=True,
+              help="prior gates_report.json used as the before snapshot")
+@WORKDIR_OPT
+def rescore_diff_cmd(prior: str, workdir: str) -> None:
+    """Re-score saved raw runs and report gate and division-admission flips."""
+    from .gates import rescore_diff
+    from .util import canonical_json
+    try:
+        result = rescore_diff(_ws(workdir), Path(prior))
+        out_path = _ws(workdir).root / "rescore_diff.json"
+        out_path.write_text(canonical_json(result), encoding="utf-8")
+        click.echo(canonical_json(result), nl=False)
+        click.echo(f"rescore_diff.json written: validator_changed={result['validator_changed']} "
+                   f"gate_flips={len(result['gate_flips'])} "
+                   f"division_admission_flips={len(result['division_admission_flips'])}")
+    except BocgError as e:
+        _fail(e)
+
+
 @main.command()
 @click.argument("which", nargs=-1)
 @WORKDIR_OPT

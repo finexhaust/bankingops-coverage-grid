@@ -34,7 +34,7 @@ def test_all_gates_pass_on_fixture_pipeline(ws_full):
     run_gates(ws_full)
     rep = read_json(ws_full.gates_report)
     assert rep["all_pass"], [g for g in rep["gates"] if g["status"] != "PASS"]
-    assert [g["id"] for g in rep["gates"]] == [f"G{i}" for i in range(1, 11)]
+    assert [g["id"] for g in rep["gates"]] == [f"G{i}" for i in range(1, 12)]
     for g in rep["gates"]:
         assert set(g) >= {"id", "status", "evidence"} and g["evidence"]
 
