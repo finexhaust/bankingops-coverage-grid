@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """gate/presence (#103): every registered gate has a green check for this head.
 
-Queries the GitHub Checks API for the current head revision and fails unless
-every gate/<ID> from tools/gate_conformance.py --list-gates has a completed
-check run with conclusion success whose head_sha is the current head.
-Missing, skipped, cancelled, neutral, stale (wrong head_sha) and failed
-results all fail. The only way a failed gate does not fail presence is a
-named single-run override declared in the PR body '## Overrides' section
-for exactly this head: presence then reports that gate as OVERRIDDEN with
+Scopes to this workflow run's own check suite (a concurrent run for the same
+head - a push run next to a pull-request run - can neither satisfy nor fail
+presence) and fails unless every gate/<ID> from
+tools/gate_conformance.py --list-gates has a completed check run with
+conclusion success whose head_sha is the current head revision. Missing,
+skipped, cancelled, neutral, stale (wrong head_sha) and failed results all
+fail. The only way a failed gate does not fail presence is a named
+single-run override declared in the PR body '## Overrides' section for
+exactly this head: presence then reports that gate as OVERRIDDEN with
 attribution and reason - never as PASS. An override never covers a missing,
 skipped, cancelled or neutral check. Fails closed on any API error.
 """
@@ -18,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -32,6 +35,11 @@ GATE_JOB_PREFIX = "gate/"
 MATRIX_SUFFIX = re.compile(r"\s\([^()]*\)$")
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
 LAYERS = ("L1", "L2", "L3", "L4", "L5")
+# The gate matrix job has completed when presence starts (needs), so an
+# in-progress check run in presence's own suite can only be propagation
+# lag; retry briefly before failing.
+PROPAGATION_RETRIES = 5
+PROPAGATION_DELAY_S = 15
 
 
 def api_get(url: str, token: str) -> dict:
@@ -118,6 +126,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY"))
     parser.add_argument("--sha", default=os.environ.get("GITHUB_SHA"))
     parser.add_argument("--pr", default=os.environ.get("PR_NUMBER"))
+    parser.add_argument("--run-id", default=os.environ.get("GITHUB_RUN_ID"),
+                        help="workflow run id; presence checks that run's own check suite")
     args = parser.parse_args(argv)
 
     token = os.environ.get("GH_TOKEN")
@@ -128,13 +138,33 @@ def main(argv: list[str] | None = None) -> int:
         raise SystemExit("gate/presence: --repo owner/name (or GITHUB_REPOSITORY) is required")
     if not args.sha or not HEX40.match(args.sha):
         raise SystemExit("gate/presence: --sha must be the current full 40-character head revision")
+    if not args.run_id or not str(args.run_id).isdigit():
+        raise SystemExit("gate/presence: --run-id (or GITHUB_RUN_ID) is required to scope to this run")
 
     gates = registered_gate_ids()
-    answer = api_get(f"{api}/repos/{args.repo}/commits/{args.sha}/check-runs", token)
-    check_runs = answer.get("check_runs") if isinstance(answer, dict) else None
-    if not isinstance(check_runs, list):
-        raise SystemExit("gate/presence: check-runs answer has no check_runs list")
-    by_name = latest_check_runs(check_runs)
+    # Only this run's own check suite: a concurrent run for the same head
+    # (a push run next to a pull-request run) must not be able to satisfy
+    # or fail presence with its own results.
+    run = api_get(f"{api}/repos/{args.repo}/actions/runs/{args.run_id}", token)
+    suite_id = run.get("check_suite_id") if isinstance(run, dict) else None
+    if not isinstance(suite_id, int):
+        raise SystemExit("gate/presence: the workflow run has no check suite id")
+    by_name: dict[str, dict] = {}
+    for attempt in range(PROPAGATION_RETRIES):
+        answer = api_get(f"{api}/repos/{args.repo}/check-suites/{suite_id}/check-runs", token)
+        check_runs = answer.get("check_runs") if isinstance(answer, dict) else None
+        if not isinstance(check_runs, list):
+            raise SystemExit("gate/presence: check-runs answer has no check_runs list")
+        by_name = latest_check_runs(check_runs)
+        pending = any(
+            by_name.get(f"{GATE_JOB_PREFIX}{gate_id}", {}).get("status") not in (None, "completed")
+            for gate_id in gates
+        )
+        if not pending or attempt == PROPAGATION_RETRIES - 1:
+            break
+        print(f"gate/presence: some gate checks are not completed yet; "
+              f"retrying in {PROPAGATION_DELAY_S}s (attempt {attempt + 2}/{PROPAGATION_RETRIES})")
+        time.sleep(PROPAGATION_DELAY_S)
 
     overrides: dict[str, dict] = {}
     if args.pr:

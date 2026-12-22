@@ -3,6 +3,7 @@ on: [push, pull_request]
 
 permissions:
   contents: read
+  actions: read
   checks: read
   pull-requests: read
 
@@ -63,7 +64,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_SHA: ${{ github.sha }}
+          # On pull_request events the check runs attach to the PR head SHA,
+          # not the merge SHA github.sha names.
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
 
   # Every CHANGES_REQUESTED review and every resolved review thread on a PR
