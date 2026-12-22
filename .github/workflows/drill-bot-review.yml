@@ -1,17 +1,15 @@
 name: drill-bot-review
-on:
-  workflow_dispatch:
-    inputs:
-      pr:
-        description: "PR number to request changes on"
-        required: true
-        type: string
+on: [pull_request]
 permissions:
   pull-requests: write
 jobs:
   review:
     runs-on: ubuntu-latest
     steps:
-      - run: gh pr review "${{ inputs.pr }}" --repo finexhaust/bankingops-coverage-grid --request-changes --body "Drill (issue #103, unmapped correction): the quickstart note should name the gate dependencies."
+      - name: Let the gates run first, then post a drill changes-requested review
+        run: |
+          sleep 150
+          gh pr review "$PR" --repo finexhaust/bankingops-coverage-grid --request-changes --body "Drill (issue #103, unmapped correction): the quickstart note should name the gate dependencies."
         env:
           GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
