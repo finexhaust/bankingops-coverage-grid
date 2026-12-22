@@ -2,11 +2,13 @@
 """SPEC-03 runnable gates: S3-G1..G4. Exit non-zero on any failure."""
 from __future__ import annotations
 
+import argparse
 import csv
 import json
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -78,6 +80,22 @@ DENY_SCAN_EXEMPT_PREFIXES = ("live-run-", "reference/release-snapshots/")
 # dropped below admission once refuted anchors were removed (SPEC-01 section 6).
 REJECTED_TIER = "REJECTED_POST_CORROBORATION"
 REJECTED_BY_RUN: dict[str, set[str]] = {}   # run directory -> keys rejected in its grid.json
+# CB-DIV: per-division check inventory, division-by-layer coverage summary and
+# four-eyes-only backlog. The gate runs with every other gate here, so it
+# executes during validation, before publication and in CI.
+CBDIV_GATE_ID = "CB-DIV"
+CBDIV_VERSION = "cb-div/1"
+CBDIV_INVENTORY_PATH = "reference/check-inventory.v1.json"
+CBDIV_SUMMARY_PATH = "reference/division-coverage-summary.v1.json"
+CBDIV_BACKLOG_PATH = "reference/division-coverage-backlog.v1.json"
+CBDIV_LAYERS = ("L1", "L2", "L3", "L4", "L5")
+CBDIV_REQUIRED_CHECK_FIELDS = (
+    "check_id", "division_key", "layer", "anchor_type", "status", "checked_by", "checked_ts",
+)
+CBDIV_REPRODUCE_TIMEOUT_S = 120
+CBDIV_FAILURES: list[str] = []
+CBDIV_OVERRIDE: dict | None = None       # single-execution override, CLI flags only
+CBDIV_EVIDENCE_OUT: str | None = None
 
 
 def fail(msg: str) -> None:
@@ -1297,7 +1315,457 @@ def gate_meridian_seed() -> None:
         fail(f"S9-G7 Meridian seed drift: {detail}")
 
 
-def main() -> int:
+def _cbdiv_fail(invariant: str, problem: str, offending: list[str],
+                *, total: int, checked: int) -> None:
+    """Record one CB-DIV invariant breach in the issue's reporting format.
+
+    Every failure line carries the gate ID, the invariant, at most the first
+    50 offending item IDs, and the total/checked/failed counts. With an
+    active single-run override the failure is retained and reported as
+    OVERRIDDEN; it is never marked passed and never silently dropped.
+    """
+    offending = list(offending)
+    failed = total - checked
+    preview = ", ".join(offending[:50])
+    extra = f" (+{len(offending) - 50} more)" if len(offending) > 50 else ""
+    message = (
+        f"CB-DIV {invariant} {problem}: offending [{preview}{extra}] "
+        f"total={total} checked={checked} failed={failed}"
+    )
+    CBDIV_FAILURES.append(message)
+    if CBDIV_OVERRIDE is None:
+        fail(message)
+
+
+def _cbdiv_load(path: Path) -> tuple[dict | None, str | None]:
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeError, ValueError) as exc:
+        return None, str(exc)
+    if not isinstance(value, dict):
+        return None, "not a JSON object"
+    return value, None
+
+
+def gate_check_inventory() -> dict:
+    """CB-DIV: tag every ledger check by division and layer; list four-eyes-only coverage.
+
+    I1 check identity and division mapping (stable unique IDs, required
+    fields, division keys known to the pinned grid release); I2 layer
+    mapping (L1..L5 and equal to the documented mechanical rule); I3 summary
+    totals reconciled against the source inventory and the pinned divisions;
+    I4 committed artifacts reproduce from the ledger (timeout-bounded); I5
+    backlog consistency for four-eyes-only divisions; I6 run evidence binds
+    the grid release, ledger digest and source inventory. Fails closed on
+    invalid mappings, inconsistent totals, missing evidence, unreadable
+    inputs, timeouts or errors.
+    """
+    started = time.perf_counter()
+    inventory_path = ROOT / CBDIV_INVENTORY_PATH
+    summary_path = ROOT / CBDIV_SUMMARY_PATH
+    backlog_path = ROOT / CBDIV_BACKLOG_PATH
+    evidence = {
+        "gate": CBDIV_GATE_ID,
+        "gate_version": CBDIV_VERSION,
+        "grid_release": None,
+        "check_inventory": {"path": CBDIV_INVENTORY_PATH, "sha256": None},
+        "invariants": ["I1", "I2", "I3", "I4", "I5", "I6"],
+        "status": None,
+        "duration_ms": None,
+        "override": CBDIV_OVERRIDE,
+        "failures": [],
+    }
+    try:
+        evidence["check_inventory"]["sha256"] = sha256_bytes(inventory_path.read_bytes())
+    except OSError:
+        evidence["check_inventory"]["sha256"] = "unreadable"
+
+    try:
+        import build_check_inventory as builder
+    except ImportError as exc:
+        _cbdiv_fail("I1", f"builder module unavailable ({exc})",
+                    ["tools/build_check_inventory.py"], total=1, checked=0)
+        _cbdiv_finish(evidence, started)
+        return evidence
+
+    # I6 first: the pinned grid release every division key must come from.
+    try:
+        release_tag, manifest_sha256 = builder.pinned_release(ROOT)
+        pinned_keys = set(builder.pinned_division_keys(ROOT, release_tag))
+        evidence["grid_release"] = {"tag": release_tag, "manifest_sha256": manifest_sha256}
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        _cbdiv_fail("I6", f"pinned grid release cannot be resolved ({exc})",
+                    ["reference/release-snapshots/index.json"], total=1, checked=0)
+        _cbdiv_finish(evidence, started)
+        return evidence
+
+    inventory, error = _cbdiv_load(inventory_path)
+    if error:
+        _cbdiv_fail("I1", f"check inventory unreadable ({error})",
+                    [CBDIV_INVENTORY_PATH], total=1, checked=0)
+        _cbdiv_finish(evidence, started)
+        return evidence
+    summary, error = _cbdiv_load(summary_path)
+    if error:
+        _cbdiv_fail("I3", f"coverage summary unreadable ({error})",
+                    [CBDIV_SUMMARY_PATH], total=1, checked=0)
+        summary = None
+    backlog, error = _cbdiv_load(backlog_path)
+    if error:
+        _cbdiv_fail("I5", f"backlog unreadable ({error})",
+                    [CBDIV_BACKLOG_PATH], total=1, checked=0)
+        backlog = None
+
+    checks = inventory.get("checks") if isinstance(inventory, dict) else None
+    if not isinstance(checks, list) or not checks:
+        _cbdiv_fail("I1", "check inventory has no checks list",
+                    [CBDIV_INVENTORY_PATH], total=1, checked=0)
+        _cbdiv_finish(evidence, started)
+        return evidence
+    evidence["cbdiv_summary"] = (
+        f"{len(checks)} checks across {len(pinned_keys)} pinned divisions"
+    )
+
+    # I1: identity and division mapping. Offenders are check IDs (or the
+    # position of an entry too broken to name).
+    missing: list[str] = []
+    duplicates: list[str] = []
+    unknown: list[str] = []
+    ambiguous: list[str] = []
+    seen_ids: set[str] = set()
+    for index, check in enumerate(checks):
+        if not isinstance(check, dict):
+            missing.append(f"checks[{index}]")
+            continue
+        check_id = check.get("check_id")
+        name = check_id if isinstance(check_id, str) and check_id else f"checks[{index}]"
+        empty = [field for field in CBDIV_REQUIRED_CHECK_FIELDS
+                 if not isinstance(check.get(field), str) or not check.get(field, "").strip()]
+        if empty:
+            missing.append(f"{name} (missing {'/'.join(empty)})")
+            continue
+        if check_id in seen_ids:
+            duplicates.append(check_id)
+        seen_ids.add(check_id)
+        division = check.get("division_key")
+        if division not in pinned_keys:
+            unknown.append(f"{name} ({division})")
+        match = re.fullmatch(r"chk-([a-z0-9_]+)-(a[1-4])-([0-9a-f]{12})", check_id)
+        if not match or match.group(1) != division or match.group(2) != check.get("anchor_type", "").lower():
+            ambiguous.append(f"{name} (id does not match its own fields)")
+    for problem, offenders in (
+        ("check entries missing required fields", missing),
+        ("duplicate check_id", duplicates),
+        (f"division_key not in pinned release {release_tag}", unknown),
+        ("check_id not derived from its own division and anchor", ambiguous),
+    ):
+        if offenders:
+            _cbdiv_fail("I1", problem, offenders, total=len(checks), checked=len(checks) - len(offenders))
+
+    # I2: layer mapping — a documented mechanical rule, not a free tag.
+    invalid_layers: list[str] = []
+    rule_breaks: list[str] = []
+    for check in checks:
+        if not isinstance(check, dict) or not isinstance(check.get("check_id"), str):
+            continue
+        name = check["check_id"]
+        layer = check.get("layer")
+        checked_by = (check.get("checked_by") or "").strip()
+        if layer not in CBDIV_LAYERS:
+            invalid_layers.append(f"{name} ({layer})")
+            continue
+        if not checked_by:
+            rule_breaks.append(f"{name} (performed check with no attributed checker)")
+        elif "practitioner" in checked_by.lower():
+            if layer != "L5":
+                rule_breaks.append(f"{name} (practitioner check tagged {layer}, expected L5)")
+        elif layer != "L3":
+            rule_breaks.append(f"{name} (agent check tagged {layer}, expected L3)")
+    for problem, offenders in (
+        ("layer outside L1..L5", invalid_layers),
+        ("layer does not follow the documented mechanical rule", rule_breaks),
+    ):
+        if offenders:
+            _cbdiv_fail("I2", problem, offenders, total=len(checks), checked=len(checks) - len(offenders))
+    if isinstance(inventory, dict) and (
+        inventory.get("check_rule") != builder.CHECK_RULE
+        or inventory.get("layer_rule") != builder.LAYER_RULE
+    ):
+        _cbdiv_fail("I2", "inventory rule text diverges from the builder's rule",
+                    [CBDIV_INVENTORY_PATH], total=1, checked=0)
+
+    # I3: reconcile the summary against the committed checks, the source
+    # ledger and the pinned divisions.
+    rows: list | None = None
+    if summary is not None:
+        ledger_counts: dict[str, int] = {}
+        try:
+            rows = builder.parse_ledger(ROOT)
+            for row in rows:
+                if builder.is_check(row):
+                    ledger_counts[row["division_key"]] = ledger_counts.get(row["division_key"], 0) + 1
+        except (OSError, ValueError) as exc:
+            _cbdiv_fail("I3", f"source ledger unreadable ({exc})",
+                        [f"{current_ledger_path(builder)}"], total=1, checked=0)
+            rows = []
+        inventory_counts: dict[str, dict[str, int]] = {}
+        for check in checks:
+            if isinstance(check, dict) and isinstance(check.get("division_key"), str):
+                per_layer = inventory_counts.setdefault(
+                    check["division_key"], {layer: 0 for layer in CBDIV_LAYERS})
+                if check.get("layer") in CBDIV_LAYERS:
+                    per_layer[check["layer"]] += 1
+        divisions = summary.get("divisions")
+        if not isinstance(divisions, list):
+            _cbdiv_fail("I3", "summary has no divisions list",
+                        [CBDIV_SUMMARY_PATH], total=1, checked=0)
+        else:
+            mismatched: list[str] = []
+            listed: set[str] = set()
+            for entry in divisions:
+                if not isinstance(entry, dict) or not isinstance(entry.get("division_key"), str):
+                    mismatched.append("divisions[?]")
+                    continue
+                key = entry["division_key"]
+                listed.add(key)
+                if key in pinned_keys and key in ledger_counts and entry.get("total_checks") != ledger_counts[key]:
+                    mismatched.append(f"{key} (summary {entry.get('total_checks')}, ledger {ledger_counts[key]})")
+                    continue
+                per_layer = inventory_counts.get(key)
+                if per_layer is None:
+                    if entry.get("total_checks") not in (None, 0):
+                        mismatched.append(f"{key} (no checks in inventory, summary says {entry.get('total_checks')})")
+                    continue
+                layers = entry.get("layers") if isinstance(entry.get("layers"), dict) else {}
+                for layer in CBDIV_LAYERS:
+                    if layers.get(layer) != per_layer[layer]:
+                        mismatched.append(f"{key} (L-matrix {layer}: summary {layers.get(layer)}, inventory {per_layer[layer]})")
+                total = sum(per_layer.values())
+                if entry.get("total_checks") != total:
+                    mismatched.append(f"{key} (total_checks {entry.get('total_checks')}, inventory {total})")
+                expected_ids = sorted(
+                    c["check_id"] for c in checks
+                    if isinstance(c, dict) and c.get("division_key") == key and isinstance(c.get("check_id"), str)
+                )
+                if sorted(entry.get("check_ids") or []) != expected_ids:
+                    mismatched.append(f"{key} (check_ids do not match the inventory)")
+                review = per_layer["L5"]
+                automated = total - review
+                if entry.get("review_coverage") != review or entry.get("automated_coverage") != automated:
+                    mismatched.append(f"{key} (review {entry.get('review_coverage')}/automated {entry.get('automated_coverage')} split wrong)")
+                expected_coverage = (
+                    "zero_checks" if total == 0 else
+                    "four_eyes_only" if automated == 0 else
+                    "four_eyes_and_automated" if review else "automated_only"
+                )
+                if entry.get("coverage") != expected_coverage:
+                    mismatched.append(f"{key} (coverage {entry.get('coverage')!r}, expected {expected_coverage!r})")
+            for key in sorted(pinned_keys - listed):
+                mismatched.append(f"{key} (pinned division missing from summary)")
+            for key in sorted(listed - pinned_keys):
+                mismatched.append(f"{key} (division outside the pinned release)")
+            if mismatched:
+                _cbdiv_fail("I3", "summary divisions do not reconcile with the source inventory",
+                            mismatched, total=len(pinned_keys), checked=len(pinned_keys) - len(mismatched))
+            # counts block and zero-check separation
+            expected_zero = sorted(key for key in pinned_keys if key not in inventory_counts)
+            if summary.get("zero_check_divisions") != expected_zero:
+                _cbdiv_fail("I3", "zero-check divisions do not match the inventory",
+                            [CBDIV_SUMMARY_PATH], total=1, checked=0)
+            raw_counts = summary.get("counts")
+            counts = raw_counts if isinstance(raw_counts, dict) else {}
+            expected_counts = {
+                "pinned_divisions": len(pinned_keys),
+                "zero_check_divisions": len(expected_zero),
+                "divisions_with_checks": len(pinned_keys) - len(expected_zero),
+                "four_eyes_only_divisions": sum(1 for e in divisions
+                    if isinstance(e, dict) and e.get("coverage") == "four_eyes_only"),
+                "automated_only_divisions": sum(1 for e in divisions
+                    if isinstance(e, dict) and e.get("coverage") == "automated_only"),
+                "four_eyes_and_automated_divisions": sum(1 for e in divisions
+                    if isinstance(e, dict) and e.get("coverage") == "four_eyes_and_automated"),
+                "total_checks": len(checks),
+            }
+            wrong_counts = [f"counts.{field} (summary {counts.get(field)}, expected {value})"
+                            for field, value in expected_counts.items() if counts.get(field) != value]
+            if wrong_counts:
+                _cbdiv_fail("I3", "summary totals do not reconcile with the source inventory",
+                            wrong_counts, total=len(expected_counts), checked=len(expected_counts) - len(wrong_counts))
+
+    # I4: committed artifacts reproduce from the ledger, or publication stops.
+    try:
+        result = subprocess.run(
+            [sys.executable, str(ROOT / "tools/build_check_inventory.py"), "--check"],
+            cwd=ROOT, capture_output=True, text=True, check=False,
+            timeout=CBDIV_REPRODUCE_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired:
+        _cbdiv_fail("I4", f"reproduction timed out after {CBDIV_REPRODUCE_TIMEOUT_S}s",
+                    ["tools/build_check_inventory.py --check"], total=1, checked=0)
+    except OSError as exc:
+        _cbdiv_fail("I4", f"reproduction could not run ({exc})",
+                    ["tools/build_check_inventory.py"], total=1, checked=0)
+    else:
+        if result.returncode != 0:
+            detail = (result.stdout + result.stderr).strip().splitlines()
+            reason = detail[-1][:200] if detail else "no output"
+            _cbdiv_fail("I4", f"committed artifacts do not reproduce ({reason})",
+                        [CBDIV_INVENTORY_PATH, CBDIV_SUMMARY_PATH, CBDIV_BACKLOG_PATH],
+                        total=3, checked=0)
+
+    # I5: the four-eyes-only backlog.
+    if backlog is not None and summary is not None:
+        four_eyes_only = {
+            entry["division_key"] for entry in (summary.get("divisions") or [])
+            if isinstance(entry, dict) and entry.get("coverage") == "four_eyes_only"
+        }
+        entries = backlog.get("entries")
+        if not isinstance(entries, list):
+            _cbdiv_fail("I5", "backlog has no entries list", [CBDIV_BACKLOG_PATH], total=1, checked=0)
+        else:
+            backlog_problems: list[str] = []
+            listed_backlog = {e.get("division_key") for e in entries if isinstance(e, dict)}
+            for key in sorted(four_eyes_only - listed_backlog):
+                backlog_problems.append(f"{key} (four-eyes-only division missing from backlog)")
+            for key in sorted(listed_backlog - four_eyes_only):
+                backlog_problems.append(f"{key} (backlog entry is not four-eyes-only)")
+            for entry in entries:
+                if not isinstance(entry, dict) or not isinstance(entry.get("division_key"), str):
+                    backlog_problems.append("entries[?] (malformed)")
+                    continue
+                key = entry["division_key"]
+                expected_ids = sorted(
+                    c["check_id"] for c in checks
+                    if isinstance(c, dict) and c.get("division_key") == key
+                    and c.get("layer") == "L5" and isinstance(c.get("check_id"), str)
+                )
+                if sorted(entry.get("check_ids") or []) != expected_ids:
+                    backlog_problems.append(f"{key} (check_ids do not match its L5 checks)")
+                if entry.get("automated_coverage") != 0:
+                    backlog_problems.append(f"{key} (claims automated coverage {entry.get('automated_coverage')})")
+                controls = entry.get("cheaper_controls_to_investigate")
+                candidates = set(builder.CHEAPER_CONTROLS.values())
+                if (not isinstance(controls, list) or not controls
+                        or not set(controls) <= candidates):
+                    backlog_problems.append(f"{key} (cheaper controls missing or unknown)")
+            ordered = sorted(
+                entries if isinstance(entries, list) else [],
+                key=lambda e: (-len(e.get("check_ids") or []), e.get("division_key") or ""),
+            ) if all(isinstance(e, dict) for e in entries) else None
+            if ordered is not None and [
+                e.get("division_key") for e in ordered
+            ] != [e.get("division_key") for e in entries]:
+                backlog_problems.append("entries (not in the documented prioritisation order)")
+            if backlog_problems:
+                _cbdiv_fail("I5", "backlog does not reconcile with the summary and inventory",
+                            backlog_problems,
+                            total=max(len(four_eyes_only), len(entries)) or 1,
+                            checked=(max(len(four_eyes_only), len(entries)) or 1) - len(backlog_problems))
+            raw_counts = backlog.get("counts")
+            counts = raw_counts if isinstance(raw_counts, dict) else {}
+            if counts.get("four_eyes_only_divisions") != len(four_eyes_only) or counts.get("entries") != len(entries):
+                _cbdiv_fail("I5", "backlog counts do not reconcile",
+                            [CBDIV_BACKLOG_PATH], total=1, checked=0)
+
+    # I6: evidence binding — the committed artifacts name their sources exactly.
+    binding_problems: list[str] = []
+    try:
+        ledger_digest = sha256_bytes((ROOT / current_ledger_path(builder)).read_bytes())
+    except OSError as exc:
+        binding_problems.append(f"ledger unreadable ({exc})")
+        ledger_digest = None
+    generated = inventory.get("generated_from") if isinstance(inventory, dict) else None
+    if not isinstance(generated, dict):
+        binding_problems.append("check inventory has no generated_from evidence")
+        generated = {}
+    if ledger_digest is not None and generated.get("ledger_sha256") != ledger_digest:
+        binding_problems.append(
+            f"generated_from.ledger_sha256 ({str(generated.get('ledger_sha256'))[:16]}..., "
+            f"ledger is {ledger_digest[:16]}...)"
+        )
+    if (generated.get("release_tag"), generated.get("release_manifest_sha256")) != (release_tag, manifest_sha256):
+        binding_problems.append("generated_from does not bind the pinned grid release")
+    if not isinstance(rows, list) or generated.get("ledger_rows") != len(rows):
+        binding_problems.append("generated_from.ledger_rows does not match the ledger")
+    for path, artifact in ((CBDIV_SUMMARY_PATH, summary), (CBDIV_BACKLOG_PATH, backlog)):
+        if isinstance(artifact, dict) and artifact.get("generated_from") != generated:
+            binding_problems.append(f"{path} generated_from diverges from the inventory")
+    if binding_problems:
+        _cbdiv_fail("I6", "run evidence does not bind the release and source inventory",
+                    binding_problems, total=5, checked=5 - len(binding_problems))
+
+    _cbdiv_finish(evidence, started)
+    return evidence
+
+
+def current_ledger_path(builder) -> str:
+    run_dir = builder.current_run(ROOT)
+    return f"{run_dir}/corroboration.csv"
+
+
+def _cbdiv_finish(evidence: dict, started: float) -> None:
+    evidence["duration_ms"] = round((time.perf_counter() - started) * 1000)
+
+
+def _cbdiv_emit_evidence(evidence: dict) -> None:
+    status = "PASSED"
+    if CBDIV_FAILURES:
+        status = "OVERRIDDEN" if CBDIV_OVERRIDE is not None else "FAILED"
+    evidence["status"] = status
+    evidence["failures"] = list(CBDIV_FAILURES)
+    release = evidence.get("grid_release") or {}
+    override = "none"
+    if CBDIV_OVERRIDE is not None:
+        override = f"OVERRIDDEN by {CBDIV_OVERRIDE['by']}: {CBDIV_OVERRIDE['reason']}"
+    print(
+        f"CB-DIV evidence: gate={CBDIV_GATE_ID} version={CBDIV_VERSION} "
+        f"release={release.get('tag', 'unresolved')} "
+        f"release_manifest_sha256={release.get('manifest_sha256', 'unresolved')} "
+        f"check_inventory_sha256={evidence['check_inventory']['sha256'] or 'unreadable'} "
+        f"status={status} duration_ms={evidence.get('duration_ms')} override={override}"
+    )
+    if CBDIV_EVIDENCE_OUT:
+        try:
+            destination = Path(CBDIV_EVIDENCE_OUT)
+            if destination.parent != Path("."):
+                destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_text(
+                json.dumps(evidence, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except OSError as exc:
+            fail(f"CB-DIV evidence could not be written to {CBDIV_EVIDENCE_OUT}: {exc}")
+
+
+def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Run the conformance gates, including the CB-DIV check-inventory gate."
+    )
+    parser.add_argument(
+        "--evidence-out",
+        help="write the CB-DIV run evidence (release pin, digests, status, duration) to this path",
+    )
+    parser.add_argument(
+        "--override-reason",
+        help="named reason a CB-DIV failure is overridden for this single execution; "
+             "requires --override-by; the run is reported OVERRIDDEN, never passed",
+    )
+    parser.add_argument(
+        "--override-by",
+        help="attribution (who accepted the risk) for a single-execution CB-DIV override",
+    )
+    args = parser.parse_args(argv)
+    if bool(args.override_reason) != bool(args.override_by):
+        parser.error("--override-reason and --override-by must be supplied together")
+    return args
+
+
+def main(argv: list[str] | None = None) -> int:
+    global CBDIV_OVERRIDE, CBDIV_EVIDENCE_OUT
+    args = _parse_args(argv)
+    CBDIV_OVERRIDE = (
+        {"reason": args.override_reason, "by": args.override_by}
+        if args.override_reason else None
+    )
+    CBDIV_EVIDENCE_OUT = args.evidence_out
     gate_financial_context_version()
     gate_cells()
     gate_run_summary()
@@ -1314,6 +1782,13 @@ def main() -> int:
     gate_task_concepts()
     gate_public_eval_overlay()
     gate_meridian_seed()
+    cbdiv_evidence = gate_check_inventory()
+    _cbdiv_emit_evidence(cbdiv_evidence)
+    if CBDIV_FAILURES and CBDIV_OVERRIDE is not None:
+        print(f"CB-DIV OVERRIDDEN by {CBDIV_OVERRIDE['by']}: {CBDIV_OVERRIDE['reason']}")
+        for message in CBDIV_FAILURES:
+            print("   ", message)
+        print("CB-DIV failures were overridden for this run only; none is marked passed.")
     if FAILURES:
         print("GATE FAILURES:")
         for f in FAILURES:
@@ -1325,7 +1800,9 @@ def main() -> int:
         f"all SPEC-03/SPEC-04/SPEC-05/SPEC-07/SPEC-08/SPEC-09 gates pass "
         f"({cells} cells, {scenarios} scenario fixture(s) pinning cell {pinned_cell}, "
         f"deny scan covered {deny_scanned} files, "
-        f"CONFORMANCE.md intact at {CONFORMANCE_ROW_BASELINE} rows)"
+        f"CONFORMANCE.md intact at {CONFORMANCE_ROW_BASELINE} rows, "
+        f"CB-DIV check inventory reconciles "
+        f"({cbdiv_evidence.get('cbdiv_summary', '')})"
     )
     return 0
 
