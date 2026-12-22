@@ -136,6 +136,72 @@ lat verify --mode examiner --package pkg-P001 --vault vault --sample 50 --seed 7
 ```
 Point LAT at the real corpus by replacing `lat fixtures generate` with your own `docs/` + `gazetteers/`; import the existing BTC-anchored hash set with `lat manifest build --import-v0 <hashes.txt>`.
 
+## Conformance gates: check-in, CI and release (#103)
+
+The registered gates in `tools/gate_conformance.py` run in three places with
+the same code: at check-in (pre-commit), on every push and pull request (CI),
+and before publication (`tools/gate_conformance.py` on the target commit in
+the Release workflow).
+
+```bash
+pip install 'jsonschema[format-nongpl]' PyYAML   # gate dependencies
+python3 tools/gate_conformance.py                # all gates (validation, release)
+python3 tools/gate_conformance.py --list-gates    # registered gate IDs, JSON
+python3 tools/gate_conformance.py --only CB-DIV  # exactly these gates
+```
+
+Check-in enforcement (install once per checkout):
+
+```bash
+pip install pre-commit && pre-commit install
+```
+
+The hook (`tools/pre_commit_gates.py`, wired by `.pre-commit-config.yaml`)
+runs the gates that apply to the changed files — e.g. `cells/*.json` runs the
+S3 cell gates, `CONFORMANCE.md` runs S3-G4, the check inventory and coverage
+summary run CB-DIV, `tools/gate_conformance.py` itself byte-compiles and runs
+the aggregate. A rejection lists the gate ID, the invariant, up to 50
+offending item IDs and the total/checked/failed counts.
+
+In CI (`.github/workflows/gates.yml`, no path filters) every registered gate
+runs as its own `gate/<ID>` check. `gate/presence` then fails unless every
+registered gate has a green check run for the current head revision —
+missing, skipped, cancelled, neutral, stale or failed results all fail.
+`gate/pr-corrections` requires every CHANGES_REQUESTED review and resolved
+review thread on a PR to be mapped to a control ID and a layer
+(L1 structure, L2 reconciliation, L3 controls, L4 rubric, L5 human review)
+under `## Corrections and layers` in the PR body:
+
+```
+## Corrections and layers
+
+- review <REVIEW-ID>: control S3-G1, layer L1 structure
+- thread <THREAD-ID>: control CB-DIV, layer L3 controls
+```
+
+A gate override is named, off by default and limited to one run: declare it
+in the PR body under `## Overrides`, bound to one head revision — the gate
+must still run and fail for that head; `gate/presence` then reports it as
+OVERRIDDEN with attribution and reason, never as PASS, and it never covers a
+missing, skipped, cancelled or neutral check. (For a local single execution,
+CB-DIV keeps `--override-reason` + `--override-by`.)
+
+```
+## Overrides
+
+- gate: S3-G1
+  head: <full 40-character SHA the override applies to>
+  by: <who accepted the risk>
+  reason: <why>
+```
+
+The owner settings for `main` — required checks (every `gate/<ID>`,
+`gate/presence`, `gate/pr-corrections`, the catalogue/concepts reproduction
+jobs and both test suites), up-to-date branches, stale-approval dismissal,
+last-push approval, administrators included, no bypass, direct pushes, force
+pushes or deletion — are recorded with the exact API payload in
+`docs/owner-settings.md`.
+
 ## Known deviations from spec (documented in each package README)
 - BOCG: the frozen prompt's own negative instructions contain "under-served"; an explicit allowlist of those sentences is stripped before G1/G8 scanning (otherwise the spec's own prompt could never pass its own gate).
 - LAT: OpenTimestamps anchoring is a stub (interface only, no network); canary "field-ordering" carrier not implemented (canonical JSON would erase it); NER is a rule/gazetteer baseline behind a pluggable `Detector` protocol.
