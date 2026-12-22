@@ -10,6 +10,19 @@
   fully corroborated areas. Ledger totals: 86 VERIFIED, 12 PARTIAL, 12
   REFUTED, 181 UNVERIFIED. G6 still fails for the other 23 areas. Record:
   `docs/corroboration-a4-review-2026-11-28.md`.
+- CB-DIV check inventory (22 Dec). Every performed check in the ledger is
+  tagged with a stable ID, a division key from the pinned v0.7.0 release and
+  a layer (agent public-source checks L3, practitioner review L5): 136 checks
+  across the 25 divisions, 129 L3 and 7 L5. No division is four-eyes-only, so
+  the cheaper-control backlog is empty; 18 divisions carry automated coverage
+  only and no four-eyes review. The CB-DIV gate in `tools/gate_conformance.py`
+  fails closed on invalid mappings, inconsistent totals, missing evidence,
+  unreadable inputs or timeouts, and emits run evidence binding the release
+  pin, digests, status and duration. Artifacts:
+  `reference/check-inventory.v1.json`,
+  `reference/division-coverage-summary.v1.json`,
+  `reference/division-coverage-backlog.v1.json`. Record:
+  `docs/cb-div-record-2026-12-22.md`.
 - A2 filing check of the `live-run-20261019` ledger (27 Nov). The 89 A2 segment
   rows cite six 10-K filings; an agent matched each printed line-item label.
   59 rows are VERIFIED, 5 PARTIAL (different printed form) and 25 remain
