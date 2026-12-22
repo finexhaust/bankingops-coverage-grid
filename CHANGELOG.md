@@ -13,6 +13,11 @@
   `corporate_actions` ruling now cites that count. On 19 Oct, the current
   taxonomy source, no eligible model mentions corporate actions at any level.
 
+- SPEC-01 section 11 proposes amendment v0.2 (draft, not in force): seat cost
+  is recorded and no longer rejects a division, and every division lists its
+  functions. Draft prompt at `specs/prompts/elicitation.v2-draft.txt`. Prompt
+  `efd90b74`, its assets and every stored run are unchanged.
+
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it

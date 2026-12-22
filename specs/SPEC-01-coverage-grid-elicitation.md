@@ -274,3 +274,35 @@ fixtures    : tests/fixtures/<model_id>/<i>.json (synthetic, schema-valid, incl.
 tests       : gates G1–G10 each have a failing + passing fixture; matrix determinism test; admission recompute test.
 out-of-scope: running real models (needs keys), scoring tasks in cells, any reference to seller's own data.
 ```
+
+## 11. PROPOSED AMENDMENT v0.2 (draft; not in force)
+
+Status: **PROPOSED**. Approved in principle by the owner on 22 Dec 2026. Sections 0 to 10 remain the rules of every
+stored run. Prompt `efd90b74` and its assets are unchanged. Under I1 this amendment takes effect only with a new
+prompt version and a full re-run.
+
+Reason. `reference/stored-run-mentions.v1.json` shows a function that models describe in every stored run and that
+no eligible model admits as a division. Two rules of v0.1 remove it: the seat filter makes models discard the
+division that holds it, and the response has no level below a division.
+
+```
+I9  SEAT_COST_IS_RECORDED  replaces SEAT_FILTER_IS_HARD. addressable_seat_cost is reported and recomputed for every
+                           division and pooled as in 5.7. It decides no admission. terminality_tasks < 3 still rejects.
+I11 FUNCTIONS_REQUIRED     every division lists its functions (`a5_functions`, >= 1), each with >= 1 terminality task.
+                           The field precedes `name`, so I5 holds unchanged.
+```
+
+```
+PROMPT      : specs/prompts/elicitation.v2-draft.txt. Removes the seat-cost admission line and R_SEAT_BELOW_THRESHOLD,
+              drops {THRESHOLD_USD}, adds anchor A5 FUNCTIONS and `a5_functions`. No function is named (I2).
+MATRIX      : a second matrix. rows = function_key under division_key, cols = model_id, cell and tiers as in 5.3-5.4.
+              Function aliases are authored after all runs, as in 5.2.
+REJECTIONS  : matrix.json also carries, per rejected canon name, the models and reason codes. Counted, never admitted.
+RECALL      : a list of known functions, held outside the prompt and the alias table, is compared with the function
+              matrix after the run. A listed function absent from every eligible model is reported as a miss.
+              The list is published with the bundle. It never enters a prompt.
+NOT CHANGED : anchors A1-A4, I1-I8, I10, corroboration, G10 (>= 4 vendors).
+```
+
+Open, not decided: whether the prompt scope widens beyond capital markets and global markets; the content of the
+recall list; the panel for the re-run.
