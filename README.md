@@ -208,3 +208,5 @@ pushes or deletion — are recorded with the exact API payload in
 
 ## What LAT proves / does not prove
 Proves: integrity vs anchored manifest, delta-only-at-committed-positions, per-atom lineage class + ratios, canary recipient recovery, holdout commitment. Does **not** prove: semantic safety of kept text, correctness of doctrine, or absence of re-identification via operational detail (flagged heuristically by the residual scan, never claimed).
+
+<!-- drill-unmapped-correction: trivial change -->
