@@ -10,7 +10,7 @@ from typing import Optional
 from .canary import Canary, apply_canary
 from .gates import GateContext, run_gates
 from .lineage import read_jsonl, write_jsonl
-from .manifest import ANCHOR_FILE, utc_now
+from .manifest import ANCHOR_FILE, holdout_tracks_conflict, utc_now
 from .models import MODE_SYNTHESISE
 from .redact import LAT_VERSION
 from .encoding import pretty_json
@@ -93,7 +93,8 @@ def build_package(ws: Workspace, package_id: str, recipient_id: str, vault, mark
     (out / "canary" / "registry_entry.sig").write_text(sig + "\n")
     # holdout commit (public only)
     _copy(ws.holdout_dir / "commit.json", out / "holdout" / "commit.json")
-    holdout_id = json.loads((out / "holdout" / "commit.json").read_text())["holdout_id"]
+    holdout_commit = json.loads((out / "holdout" / "commit.json").read_text())
+    holdout_id = holdout_commit["holdout_id"]
     # pubkey
     (out / "pubkeys").mkdir()
     key.public().save(out / "pubkeys" / "seller.pub")
@@ -107,6 +108,13 @@ def build_package(ws: Workspace, package_id: str, recipient_id: str, vault, mark
             "declared_scope": scope or declared_scope_from_vault(vault, doc_ids), "holdout_id": holdout_id,
             "canary_tag": canary.tag.hex(), "n_docs": len(doc_ids), "n_atoms": len(atoms),
             "date_policy": roots.get("date_policy")}
+    shipped_manifest = json.loads((out / "manifest.json").read_text(encoding="utf-8")) if (out / "manifest.json").exists() else {}
+    meta["gating_holdout_id"] = shipped_manifest.get("gating_holdout_id") or holdout_id
+    meta["companion_anchor_holdout_id"] = shipped_manifest.get("companion_anchor_holdout_id")
+    if holdout_commit.get("readout_config_sha256"):
+        meta["readout_config_sha256"] = holdout_commit.get("readout_config_sha256")
+    if holdout_tracks_conflict(meta["gating_holdout_id"], meta["companion_anchor_holdout_id"]):
+        raise PackageBuildError("gating_holdout_id reuses companion_anchor_holdout_id")
     (out / "package.json").write_text(pretty_json(meta), encoding="utf-8")
     (out / "README-VERIFY.md").write_text(readme_verify(meta), encoding="utf-8")
     report = None
