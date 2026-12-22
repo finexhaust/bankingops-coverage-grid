@@ -64,6 +64,29 @@ def registered_gate_ids() -> list[str]:
     return [entry[0] for entry in gate_conformance.GATE_REGISTRY]
 
 
+def fetch_suite_check_runs(api: str, repo: str, token: str, suite_id: int) -> list:
+    """Every check run of this suite. The listing paginates; a missing page
+    would look like a missing gate, so all pages are read or the run fails."""
+    runs: list = []
+    page = 1
+    while page <= 20:
+        answer = api_get(
+            f"{api}/repos/{repo}/check-suites/{suite_id}/check-runs?per_page=100&page={page}",
+            token,
+        )
+        batch = answer.get("check_runs") if isinstance(answer, dict) else None
+        total = answer.get("total_count") if isinstance(answer, dict) else None
+        if not isinstance(batch, list) or not isinstance(total, int):
+            raise SystemExit("gate/presence: check-runs answer is unreadable")
+        runs.extend(batch)
+        if len(runs) >= total:
+            return runs
+        if not batch:
+            raise SystemExit("gate/presence: the check-runs listing ended early")
+        page += 1
+    raise SystemExit("gate/presence: the check-runs listing did not converge")
+
+
 def normalise_name(name: str) -> str:
     return MATRIX_SUFFIX.sub("", name)
 
@@ -149,12 +172,18 @@ def main(argv: list[str] | None = None) -> int:
     suite_id = run.get("check_suite_id") if isinstance(run, dict) else None
     if not isinstance(suite_id, int):
         raise SystemExit("gate/presence: the workflow run has no check suite id")
+    # The workflow run's own head_sha is the authoritative current head: on
+    # pull_request events the check runs attach to the PR head revision, not
+    # to the merge SHA github.sha names.
+    head = run.get("head_sha")
+    if not isinstance(head, str) or not HEX40.match(head):
+        raise SystemExit("gate/presence: the workflow run has no readable head_sha")
+    if args.sha != head:
+        print(f"gate/presence: note - {args.sha[:12]} was passed as the head, "
+              f"but this run's head revision is {head[:12]}; using the run's head")
     by_name: dict[str, dict] = {}
     for attempt in range(PROPAGATION_RETRIES):
-        answer = api_get(f"{api}/repos/{args.repo}/check-suites/{suite_id}/check-runs", token)
-        check_runs = answer.get("check_runs") if isinstance(answer, dict) else None
-        if not isinstance(check_runs, list):
-            raise SystemExit("gate/presence: check-runs answer has no check_runs list")
+        check_runs = fetch_suite_check_runs(api, args.repo, token, suite_id)
         by_name = latest_check_runs(check_runs)
         pending = any(
             by_name.get(f"{GATE_JOB_PREFIX}{gate_id}", {}).get("status") not in (None, "completed")
@@ -187,10 +216,10 @@ def main(argv: list[str] | None = None) -> int:
         run = by_name.get(expected)
         override = overrides.get(gate_id)
         if run is None:
-            report.append(f"{expected}: FAIL (no check run for head {args.sha[:12]})")
+            report.append(f"{expected}: FAIL (no check run for head {head[:12]})")
             failed += 1
             continue
-        if run.get("head_sha") != args.sha:
+        if run.get("head_sha") != head:
             report.append(
                 f"{expected}: FAIL (stale: check run head_sha "
                 f"{str(run.get('head_sha'))[:12]} is not this head)"
@@ -203,7 +232,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         conclusion = run.get("conclusion")
         if conclusion == "success":
-            if override is not None and override.get("head") == args.sha:
+            if override is not None and override.get("head") == head:
                 report.append(
                     f"{expected}: PASS (declared override for this head is unused; "
                     "remove it from the PR body)"
@@ -213,7 +242,7 @@ def main(argv: list[str] | None = None) -> int:
             continue
         # The gate did not succeed. Only a failed-for-this-head run with a
         # valid single-run override may be reported OVERRIDDEN - never PASS.
-        if conclusion == "failure" and override is not None and override.get("head") == args.sha:
+        if conclusion == "failure" and override is not None and override.get("head") == head:
             report.append(
                 f"{expected}: OVERRIDDEN by {override['by']}: {override['reason']} "
                 "(failed check run for this head; overridden for this run only)"
@@ -226,7 +255,7 @@ def main(argv: list[str] | None = None) -> int:
     for line in report:
         print(line)
     summary = (
-        f"gate presence for {args.repo}@{args.sha[:12]}: "
+        f"gate presence for {args.repo}@{head[:12]}: "
         f"total={len(gates)} checked={len(gates)} failed={failed} overridden={overridden}"
     )
     print(summary)
