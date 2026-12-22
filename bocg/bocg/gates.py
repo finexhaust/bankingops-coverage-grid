@@ -8,14 +8,15 @@ from __future__ import annotations
 import json
 import tempfile
 from pathlib import Path
-from typing import Callable
+from typing import Any, Callable
 
 from .aliases import load_aliases
 from .corroborate import _check_columns, validate_ledger
 from .prompt import find_forbidden, find_self_assessment
 from .run import Panel, load_runs, run_panel
-from .util import BocgError, Workspace, read_csv, read_json, sha256_bytes, sha256_file, sha256_text, utc_now_iso, write_json
-from .validate import admission, assess, order_check, parse_json
+from .util import (BocgError, Workspace, normalize_scan_text, read_csv, read_json, sha256_bytes, sha256_file,
+                   sha256_text, utc_now_iso, write_json)
+from .validate import ARITH_TOLERANCE, admission, assess, order_check, parse_json
 
 GateResult = dict
 
@@ -54,8 +55,8 @@ def g1_contamination(ws: Workspace) -> GateResult:
     ok = True
     if not ws.prompt_txt.exists() or not ws.system_txt.exists():
         return _res("G1", "CONTAMINATION_GATE", False, {"error": "prompt.txt/system.txt missing in workspace"})
-    prompt = ws.prompt_txt.read_text(encoding="utf-8")
-    system = ws.system_txt.read_text(encoding="utf-8")
+    prompt = normalize_scan_text(ws.prompt_txt.read_text(encoding="utf-8"))
+    system = normalize_scan_text(ws.system_txt.read_text(encoding="utf-8"))
     hits_p = find_forbidden(prompt)
     hits_s = find_forbidden(system)
     ev["forbidden_hits_prompt"] = hits_p
@@ -404,9 +405,356 @@ def g10_panel(ws: Workspace) -> GateResult:
                                           "not_cold": not_cold, "missing_params": missing_params})
 
 
+def _canonical_file_bytes(path: Path) -> bytes:
+    raw = Path(path).read_bytes()
+    try:
+        text = raw.decode("utf-8")
+    except UnicodeDecodeError:
+        return raw
+    return text.replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+
+
+def validator_fingerprint_sha256() -> str:
+    root = Path(__file__).resolve().parent
+    parts = (
+        ("validate.py", root / "validate.py"),
+        ("gates.py", root / "gates.py"),
+        ("assets/forbidden_tokens.txt", root / "assets" / "forbidden_tokens.txt"),
+        ("assets/negative_instruction_allowlist.txt", root / "assets" / "negative_instruction_allowlist.txt"),
+        ("assets/schema.json", root / "assets" / "schema.json"),
+    )
+    buf = bytearray()
+    for label, path in parts:
+        canon = _canonical_file_bytes(path)
+        buf.extend(label.encode("utf-8"))
+        buf.extend(b"\0")
+        buf.extend(str(len(canon)).encode("ascii"))
+        buf.extend(b"\0")
+        buf.extend(canon)
+        buf.extend(b"\0")
+    buf.extend(f"ARITH_TOLERANCE={ARITH_TOLERANCE!r}".encode("utf-8"))
+    return sha256_bytes(bytes(buf))
+
+
+def _run_threshold(ws: Workspace) -> float:
+    if ws.run_meta.exists():
+        try:
+            meta = read_json(ws.run_meta)
+            return float(meta["panel"]["params"]["threshold_usd"])
+        except Exception:
+            pass
+    if ws.normalised_json.exists():
+        try:
+            return float(read_json(ws.normalised_json)["threshold_usd"])
+        except Exception:
+            pass
+    return 200000.0
+
+
+def _alias_table(ws: Workspace):
+    if not ws.aliases_yaml.exists():
+        return None
+    try:
+        return load_aliases(ws.aliases_yaml)
+    except Exception:
+        return None
+
+
+def _division_key_for(name: Any, table) -> str:
+    text = "" if name is None else str(name)
+    if table is not None:
+        try:
+            key = table.key_for(text)
+            if key:
+                return str(key)
+        except Exception:
+            pass
+    return text
+
+
+def _iter_saved_run_files(ws: Workspace) -> list[Path]:
+    root = ws.runs_root
+    if not root.is_dir():
+        return []
+    files: list[Path] = []
+    for sha_dir in sorted(p for p in root.iterdir() if p.is_dir()):
+        for mdir in sorted(p for p in sha_dir.iterdir() if p.is_dir()):
+            files.extend(sorted(
+                mdir.glob("*.json"),
+                key=lambda p: (0, int(p.stem)) if p.stem.isdigit() else (1, p.name),
+            ))
+    return files
+
+
+def _read_run_record(path: Path) -> tuple[dict | None, str | None]:
+    try:
+        raw_bytes = path.read_bytes()
+    except OSError as e:
+        return None, f"{type(e).__name__}: {e}"
+    try:
+        text = raw_bytes.decode("utf-8")
+    except UnicodeDecodeError as e:
+        return None, f"UnicodeDecodeError: {e}"
+    try:
+        rec = json.loads(text)
+    except json.JSONDecodeError as e:
+        return None, f"JSONDecodeError: {e}"
+    if not isinstance(rec, dict):
+        return None, "run record is not a JSON object"
+    return rec, None
+
+
+def score_saved_runs(ws: Workspace) -> tuple[list[dict], list[dict]]:
+    threshold = _run_threshold(ws)
+    table = _alias_table(ws)
+    scores: list[dict] = []
+    unparseable: list[dict] = []
+    for path in _iter_saved_run_files(ws):
+        rec, err = _read_run_record(path)
+        if err or rec is None:
+            unparseable.append({"path": str(path), "error": err or "unreadable"})
+            continue
+        raw = rec.get("response_raw", "")
+        if not isinstance(raw, str):
+            unparseable.append({"path": str(path), "error": "response_raw is not a string"})
+            continue
+        sample_idx = rec.get("sample_idx")
+        run_id = f"{rec.get('model_id') or path.parent.name}/{sample_idx if sample_idx is not None else path.stem}"
+        assessment = assess(raw)
+        divisions = []
+        obj = assessment.obj
+        if isinstance(obj, dict):
+            for div in obj.get("divisions") or []:
+                if not isinstance(div, dict):
+                    continue
+                name = div.get("name")
+                division_key = _division_key_for(name, table)
+                try:
+                    adm = admission(div, threshold)
+                    divisions.append({
+                        "division_key": division_key,
+                        "admitted": bool(adm.admitted),
+                        "reasons": list(adm.reasons),
+                    })
+                except Exception as e:
+                    divisions.append({
+                        "division_key": division_key,
+                        "admitted": False,
+                        "reasons": [f"ADMISSION_ERROR:{type(e).__name__}"],
+                    })
+        scores.append({
+            "run_id": run_id,
+            "path": str(path),
+            "valid": bool(assessment.valid),
+            "invalid_reasons": assessment.invalid_reasons(),
+            "divisions": divisions,
+        })
+    scores.sort(key=lambda row: row["run_id"])
+    unparseable.sort(key=lambda row: row["path"])
+    return scores, unparseable
+
+
+def _index_division_scores(rows: list[dict]) -> dict[tuple[str, str], dict]:
+    indexed: dict[tuple[str, str], dict] = {}
+    for row in rows:
+        run_id = str(row.get("run_id") or "")
+        for div in row.get("divisions") or []:
+            if not isinstance(div, dict):
+                continue
+            key = str(div.get("division_key") or "")
+            indexed[(run_id, key)] = {
+                "admitted": bool(div.get("admitted")),
+                "reasons": [str(r) for r in (div.get("reasons") or [])],
+            }
+    return indexed
+
+
+def _prior_division_scores(prior: dict, ws: Workspace) -> dict[tuple[str, str], dict]:
+    saved = prior.get("saved_run_scores")
+    if isinstance(saved, list):
+        return _index_division_scores(saved)
+    indexed: dict[tuple[str, str], dict] = {}
+    if not ws.normalised_json.exists():
+        return indexed
+    try:
+        norm = read_json(ws.normalised_json)
+    except Exception:
+        return indexed
+    table = _alias_table(ws)
+    for sample in norm.get("samples") or []:
+        if not isinstance(sample, dict):
+            continue
+        run_id = f"{sample.get('model_id')}/{sample.get('sample_idx')}"
+        for div in sample.get("divisions") or []:
+            if not isinstance(div, dict):
+                continue
+            key = div.get("division_key") or _division_key_for(div.get("name"), table)
+            reasons = []
+            admission_block = div.get("admission")
+            if isinstance(admission_block, dict):
+                reasons = [str(r) for r in (admission_block.get("reasons") or [])]
+            indexed[(run_id, str(key))] = {
+                "admitted": bool(div.get("server_admitted")),
+                "reasons": reasons,
+            }
+    return indexed
+
+
+def _probe_seat() -> dict:
+    return {
+        "function": "probe seat",
+        "headcount_range": [10, 20],
+        "cost_per_seat": [200000, 200000],
+        "cost_source": "probe",
+        "determinable_fraction": 1.0,
+        "relational_fraction": 0.0,
+        "addressable_seat_cost": 200000.0,
+        "terminality": [
+            {"task": "t1", "input_records": "i1", "terminal_state": "s1", "evidence_record": "e1"},
+            {"task": "t2", "input_records": "i2", "terminal_state": "s2", "evidence_record": "e2"},
+            {"task": "t3", "input_records": "i3", "terminal_state": "s3", "evidence_record": "e3"},
+        ],
+    }
+
+
+def _probe_division(*, name_first: bool = False, a1=None, seat_cost: float | None = None) -> dict:
+    seat = _probe_seat()
+    if seat_cost is not None:
+        seat["addressable_seat_cost"] = seat_cost
+    anchors = {
+        "a1_regulatory": a1 if a1 is not None else [{"regime": "R", "jurisdiction": "US", "citation": "C"}],
+        "a2_segment": [{"bank": "B", "filing": "10-K", "fiscal_year": 2024, "line_item": "L"}],
+        "a3_market_size": [{"publisher": "P", "series": "S", "value": 1.0, "unit": "USD", "as_of": "2024"}],
+        "a4_seat": seat,
+        "axis": {"business_line": "markets", "side": "sell", "region": ["GLOBAL"], "product": ["rates"], "office": "front"},
+        "confidence": 0.5,
+    }
+    if name_first:
+        return {"name": "Probe Division", **anchors}
+    return {**anchors, "name": "Probe Division"}
+
+
+def g11_gate_integrity(ws: Workspace) -> GateResult:
+    probes = []
+    missed = []
+
+    whitespace_div = _probe_division(a1=["   "])
+    whitespace_div["a2_segment"] = None
+    whitespace_div["a3_market_size"] = None
+    whitespace_adm = admission(whitespace_div, 200000.0)
+    whitespace_ok = (not whitespace_adm.admitted) and ("R_ANCHORS_LT2" in whitespace_adm.reasons)
+    probes.append({"name": "empty_whitespace_anchor", "rejected": whitespace_ok,
+                   "reasons": list(whitespace_adm.reasons)})
+    if not whitespace_ok:
+        missed.append("empty_whitespace_anchor")
+
+    zw_text = "Consider the pri\u200bme brokerage desk."
+    zw_hits = find_forbidden(normalize_scan_text(zw_text), apply_allowlist=False)
+    zw_ok = bool(zw_hits)
+    probes.append({"name": "zero_width_forbidden_token", "rejected": zw_ok, "hits": zw_hits})
+    if not zw_ok:
+        missed.append("zero_width_forbidden_token")
+
+    order_payload = {
+        "divisions": [_probe_division(name_first=True)],
+        "rejected": [{"name": "Rejected Probe", "reason_codes": ["R_NOT_CAPITAL_MARKETS"], "note": "probe"}],
+    }
+    order_raw = json.dumps(order_payload, ensure_ascii=False)
+    order_result = order_check(order_raw)
+    order_assessment = assess(order_raw)
+    order_ok = (not order_result.get("ok")) and (not order_assessment.valid)
+    probes.append({"name": "key_order_violation", "rejected": order_ok, "order_check": order_result})
+    if not order_ok:
+        missed.append("key_order_violation")
+
+    arith_div = _probe_division(seat_cost=200000.0 * (1.0 + ARITH_TOLERANCE + 0.01))
+    arith_adm = admission(arith_div, 200000.0)
+    arith_ok = bool(arith_adm.arith_mismatch)
+    probes.append({"name": "arithmetic_mismatch", "rejected": arith_ok,
+                   "arith_mismatch": arith_adm.arith_mismatch})
+    if not arith_ok:
+        missed.append("arithmetic_mismatch")
+
+    zero_payload = {
+        "divisions": [_probe_division(name_first=False)],
+        "rejected": [],
+    }
+    zero_raw = json.dumps(zero_payload, ensure_ascii=False)
+    zero_assessment = assess(zero_raw)
+    zero_ok = (zero_assessment.rejected_count == 0) and (not zero_assessment.valid)
+    probes.append({"name": "zero_rejected", "rejected": zero_ok,
+                   "rejected_count": zero_assessment.rejected_count, "valid": zero_assessment.valid})
+    if not zero_ok:
+        missed.append("zero_rejected")
+
+    ok = not missed
+    evidence = {"probes": probes, "missed_probes": missed, "probe_count": len(probes)}
+    if missed:
+        evidence["error"] = "missed negative probes: " + ", ".join(missed)
+    return _res("G11", "GATE_INTEGRITY", ok, evidence)
+
+
+def rescore_diff(ws: Workspace, prior_report_path: Path) -> dict:
+    prior_path = Path(prior_report_path)
+    if not prior_path.exists():
+        raise BocgError(f"prior report missing: {prior_path}")
+    try:
+        prior = json.loads(prior_path.read_text(encoding="utf-8"))
+    except (OSError, UnicodeDecodeError, json.JSONDecodeError) as e:
+        raise BocgError(f"prior report unreadable: {e}") from e
+    if not isinstance(prior, dict):
+        raise BocgError("prior report must be a JSON object")
+
+    current_fp = validator_fingerprint_sha256()
+    prior_fp = prior.get("validator_fingerprint_sha256")
+    validator_changed = (not isinstance(prior_fp, str)) or (prior_fp != current_fp)
+
+    current_report = run_gates(ws, write_report=False)
+    prior_status = {}
+    for gate in prior.get("gates") or []:
+        if isinstance(gate, dict) and gate.get("id"):
+            prior_status[str(gate["id"])] = gate.get("status") == "PASS"
+    after_status = {g["id"]: g["status"] == "PASS" for g in current_report["gates"]}
+    gate_flips = []
+    for gid in sorted(set(prior_status) | set(after_status)):
+        if gid not in prior_status or gid not in after_status:
+            continue
+        before = bool(prior_status[gid])
+        after = bool(after_status[gid])
+        if before != after:
+            gate_flips.append({"gate_id": gid, "before": before, "after": after})
+
+    after_scores, unparseable_runs = score_saved_runs(ws)
+    before_index = _prior_division_scores(prior, ws)
+    after_index = _index_division_scores(after_scores)
+    division_admission_flips = []
+    for run_id, division_key in sorted(set(before_index) | set(after_index)):
+        before = before_index.get((run_id, division_key), {"admitted": False, "reasons": []})
+        after = after_index.get((run_id, division_key), {"admitted": False, "reasons": []})
+        if bool(before["admitted"]) != bool(after["admitted"]):
+            division_admission_flips.append({
+                "run_id": run_id,
+                "division_key": division_key,
+                "before_admitted": bool(before["admitted"]),
+                "after_admitted": bool(after["admitted"]),
+                "before_reasons": list(before["reasons"]),
+                "after_reasons": list(after["reasons"]),
+            })
+
+    return {
+        "validator_changed": validator_changed,
+        "validator_fingerprint_sha256": current_fp,
+        "prior_validator_fingerprint_sha256": prior_fp if isinstance(prior_fp, str) else None,
+        "gate_flips": gate_flips,
+        "division_admission_flips": division_admission_flips,
+        "unparseable_runs": unparseable_runs,
+    }
+
+
 GATES: dict[str, Callable[[Workspace], GateResult]] = {
     "G1": g1_contamination, "G2": g2_schema, "G3": g3_order, "G4": g4_rejection, "G5": g5_admission,
     "G6": g6_corroboration, "G7": g7_alias, "G8": g8_self_assess, "G9": g9_repro, "G10": g10_panel,
+    "G11": g11_gate_integrity,
 }
 
 
@@ -420,8 +768,11 @@ def run_gates(ws: Workspace, which: list[str] | None = None, write_report: bool 
             results.append(GATES[gid](ws))
         except Exception as e:  # noqa: BLE001 - a crashing gate is a FAIL, never a silent pass
             results.append(_res(gid, GATES[gid].__name__, False, {"error": f"{type(e).__name__}: {e}"}))
+    scores, unparseable = score_saved_runs(ws)
     report = {"ts_utc": utc_now_iso(), "prompt_sha8": (read_json(ws.run_meta)["prompt_sha8"] if ws.run_meta.exists() else None),
-              "all_pass": all(r["status"] == "PASS" for r in results), "gates": results}
+              "validator_fingerprint_sha256": validator_fingerprint_sha256(),
+              "all_pass": all(r["status"] == "PASS" for r in results), "gates": results,
+              "saved_run_scores": scores, "unparseable_runs": unparseable}
     if write_report and not which:
         write_json(ws.gates_report, report)
     return report

@@ -7,9 +7,12 @@ import io
 import json
 import os
 import re
+import unicodedata
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterable
+
+_ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\ufeff"))
 
 
 class BocgError(Exception):
@@ -26,6 +29,18 @@ def sha256_text(text: str) -> str:
 
 def sha256_file(path: Path) -> str:
     return sha256_bytes(Path(path).read_bytes())
+
+
+def strip_zero_width(text: str) -> str:
+    return text.translate(_ZERO_WIDTH)
+
+
+def normalize_scan_text(text: str) -> str:
+    return unicodedata.normalize("NFKC", strip_zero_width(text))
+
+
+def visible_anchor_text(value: str) -> str:
+    return strip_zero_width(value).strip()
 
 
 def utc_now_iso() -> str:

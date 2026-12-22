@@ -9,6 +9,7 @@ from typing import Any
 import jsonschema
 
 from .prompt import asset_text, find_self_assessment
+from .util import visible_anchor_text
 
 ARITH_TOLERANCE = 0.05  # >5% deviation => ARITH_MISMATCH
 
@@ -161,7 +162,16 @@ class Admission:
 
 
 def _nonnull_anchor(a: Any) -> bool:
-    return isinstance(a, list) and len(a) > 0
+    if not isinstance(a, list):
+        return False
+    for element in a:
+        if isinstance(element, str) and visible_anchor_text(element):
+            return True
+        if isinstance(element, dict):
+            for value in element.values():
+                if isinstance(value, str) and visible_anchor_text(value):
+                    return True
+    return False
 
 
 def recompute_seat_cost(a4: dict) -> float:

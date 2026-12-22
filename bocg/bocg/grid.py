@@ -1,6 +1,7 @@
 """§7 grid.json: axes + cells (division_key, tier, axis, anchors_verified, seat cost median, terminality count)."""
 from __future__ import annotations
 
+from .gates import validator_fingerprint_sha256
 from .util import BocgError, Workspace, read_json, write_json
 
 GRID_VERSION = "bocg.grid.v1"
@@ -42,6 +43,7 @@ def build_grid(mx: dict, corroboration_summary: dict | None) -> dict:
     cells.sort(key=lambda c: c["division_key"])
     return {"schema_version": GRID_VERSION, "prompt_sha8": mx["prompt_sha8"], "aliases_sha256": mx["aliases_sha256"],
             "n_models": mx["n_models"],
+            "validator_fingerprint_sha256": validator_fingerprint_sha256(),
             "axes": {k: sorted(v) for k, v in axes.items()},
             "cells": cells}
 
