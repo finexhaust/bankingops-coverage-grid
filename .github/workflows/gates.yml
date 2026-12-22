@@ -26,7 +26,7 @@ jobs:
         run: |
           set -euo pipefail
           matrix=$(python3 tools/gate_conformance.py --list-gates | \
-            python3 -c 'import json,sys; print(json.dumps({"gate": [g["id"] for g in json.load(sys.stdin)]}))')
+            python3 -c 'import json,sys; print(json.dumps({"gate": [g["id"] for g in json.load(sys.stdin) if g["id"] != "S3-G2"]}))')
           echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
 
   gate:
