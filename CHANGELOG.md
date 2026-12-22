@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- Gates enforced at check-in and on every pull request to main (#103). The 41
+  registered gate IDs in `tools/gate_conformance.py` (S3-G1..S5-G10, S7-G1..G7,
+  S8-G1..G4, S9-G1..G7, S10-G1, CB-DIV) are individually runnable with
+  `--only <ID>` and listed by `--list-gates`; the zero-argument aggregate run
+  (validation, release) is unchanged. `.github/workflows/gates.yml` runs each
+  registered gate as its own `gate/<ID>` check with no path filters, then
+  `gate/presence` fails unless every registered gate has a green check run
+  for the current head (missing, skipped, cancelled, neutral, stale or failed
+  all fail) and `gate/pr-corrections` requires every CHANGES_REQUESTED review
+  and resolved review thread to be mapped to a control ID and layer under
+  'Corrections and layers' in the PR body. `.pre-commit-config.yaml` +
+  `tools/pre_commit_gates.py` run the applicable registered gates on changed
+  files at check-in (same validators), reporting gate ID, invariant, first 50
+  item IDs and total/checked/failed counts. Overrides are named, off by
+  default and single-run: PR-body declarations validated by `gate/presence`
+  (reported OVERRIDDEN with attribution and reason, never PASS), plus the
+  existing CB-DIV CLI flags. Branch protection for main is recorded in
+  `docs/owner-settings.md`; drill evidence in
+  `docs/gate-enforcement-record-2026-12-22.md`.
+
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it
