@@ -42,7 +42,7 @@
   "sources": [
     {
       "path": "reference/financial-work-context-proposals.v1.json",
-      "sha256": "e2ac78c0d2f54a4c9585e679152143f7bd69102d6a3c7135e9922133c3f4273f"
+      "sha256": "b80cb18be8f4932de69d22d6b7f71555a0de05ca6816571884f00dacdb9c19b5"
     },
     {
       "path": "live-run-20260826/matrix.json",
@@ -609,7 +609,7 @@
           "reference_id": "domain:operations_servicing",
           "relation": "skos:broader",
           "status": "PROPOSED",
-          "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation."
+          "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models with readable content that mention it at any level: 7 of 7 on 26 Aug, 2 of 4 on 19 Oct (both excluded from the panel), 5 of 6 on 10 Nov. No eligible model named it in an admitted division title in any run. That count is not a consensus result."
         }
       ],
       "context_status": "PROPOSED",
@@ -620,7 +620,7 @@
         "ruled_on": "2026-12-21",
         "model_consensus": false,
         "statement": "Corporate actions is a function in the BOCG definition.",
-        "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation.",
+        "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models with readable content that mention it at any level: 7 of 7 on 26 Aug, 2 of 4 on 19 Oct (both excluded from the panel), 5 of 6 on 10 Nov. No eligible model named it in an admitted division title in any run. That count is not a consensus result.",
         "effect": "Adds a context area only. It changes no matrix, tier, anchor, control point or generation gate.",
         "scope": "Capture an issuer event on a security, establish who is entitled, obtain and send any election, and post the resulting cash or securities.",
         "includes": [
@@ -1962,5 +1962,5 @@
     "owner_ruled_areas": 1,
     "unplaced_areas": 0
   },
-  "context_sha256": "95f02cdb08e134ea6f736f4c8b84cfcf8605325923763dfaca592f8ebb022435"
+  "context_sha256": "b7084823db35a26668e3486da0e910af5f99d037236e42cb5995626f909c66f2"
 }

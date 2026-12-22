@@ -7,6 +7,12 @@
   snapshot binding. A consumer placement may now state the product its subject
   concerns. The matrix, tiers, anchors, control points and gates are unchanged.
 
+- `tools/count_stored_run_mentions.py` counts where the stored responses of
+  26 Aug, 19 Oct and 10 Nov mention a function: admitted division titles, seat
+  functions, terminality tasks and rejected candidates. No model call. The
+  `corporate_actions` ruling now cites that count. On 19 Oct, the current
+  taxonomy source, no eligible model mentions corporate actions at any level.
+
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it

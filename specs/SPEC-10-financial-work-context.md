@@ -68,6 +68,10 @@ ruling explicitly; the builder rejects a key that has both.
 elections and rights. Existing corporate-action control points keep their
 current division keys.
 
+`reference/stored-run-mentions.v1.json` counts where stored responses mention
+the function below division level. The ruling cites it. The count admits no
+area and is not a consensus result.
+
 A consumer placement may state `product` on an area touchpoint, using the
 SPEC-01 `axis.product` values. It names the instrument the work concerns, so
 one function can be read across products. It does not assert that a product desk

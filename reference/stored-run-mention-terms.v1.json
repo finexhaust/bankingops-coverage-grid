@@ -1,0 +1,8 @@
+{
+  "schema": "bocg.stored-run-mention-terms/v1",
+  "note": "Terms counted in stored model responses after the runs. No term here is ever sent to a model, and the prompt is unchanged.",
+  "runs": ["live-run-20260826", "live-run-20261019", "live-run-20261110"],
+  "terms": {
+    "corporate_actions": "corporate[- ]actions?"
+  }
+}

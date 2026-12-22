@@ -10892,14 +10892,14 @@
     "live-run-20261019/corroboration_summary.json": "d94700bcda8710e19d56c21993356455ccba68a2e2c9dbc05a4adbbcefbaad85",
     "live-run-20261019/gates_report.json": "378aa6bafa5d032603a3a28219286c8a6e3427eca5d088b5a53762c58c5c1497",
     "live-run-20261019/matrix.json": "d2deeb555871212905a22f91d8384019d5c2e64aca1223b3376a6e323589190f",
-    "reference/financial-work-context.v1.json": "c2bb27d31ffc49f1dae52d5fb7188b11085fbdf80ed0fbf8f84d1dac3cfcb19b",
+    "reference/financial-work-context.v1.json": "81f68dfc0a2be08b81f0eacfc04f09481752cb95d36ffb9d0c2f88ba93ef6cca",
     "reference/operating-catalogue.v1.json": "d4531d8eb50f71c0f5a2a9b06d1929536b675ccd3afb3971ca6c92f17c52a03b",
     "reference/regulatory-coverage-citations.v0.json": "d05914f3479c4759a6d693479f4155452c817b8cdf196b8e816d17dd64f624ce",
     "reference/regulatory-coverage-proposals.v0.json": "1763e0916a960c26dc18a6501532b80d1caa23eeef9c41977657a5a3368ae8da",
     "reference/regulatory-interpretations.v1.json": "ede70913f2d29911f46793ccabb9972ffef9f2c50ca93b71acb3b5308c8370df",
     "reference/taxonomy-source.json": "18da8a78ef9cabfd5bdef65598503c73bfdf7a3ef4e0c157432a426ae1cd25f2"
   },
-  "surface_sha256": "15bc6d5f9773b20e4c0ab27b937d3122ae637b03008578e8851332377c245643",
+  "surface_sha256": "b66376cf452fb511e490fe342460a0cc6e0dbc8b3dbf6b23ed04e97daed785a8",
   "taxonomy": {
     "historical_overlays": "Public-eval overlays retain their original pinned catalogue. They were not regenerated or rebased onto this release.",
     "run_dir": "live-run-20261019",
