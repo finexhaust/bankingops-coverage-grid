@@ -41,8 +41,63 @@ def _fmt_money(v) -> str:
     return "n/a" if v is None else f"{v:,.0f}"
 
 
-def render_coverage_statement(oc: dict, grid: dict) -> str:
+def _fmt_metric(v) -> str:
+    if v is None:
+        return "n/a"
+    if isinstance(v, bool):
+        return "true" if v else "false"
+    if isinstance(v, float):
+        return f"{v:.4f}"
+    return str(v)
+
+
+def _stability_map(matrix: dict | None) -> dict:
+    if not matrix:
+        return {}
+    if matrix.get("division_stability"):
+        return matrix["division_stability"]
+    out = {}
+    for row in matrix.get("rows") or []:
+        out[row["division_key"]] = {
+            "division_stability_pass_hat_k": row.get("division_stability_pass_hat_k"),
+            "division_stability_mean": row.get("division_stability_mean"),
+        }
+    return out
+
+
+def _reliability_lines(matrix: dict | None, corroboration: dict | None, division_keys: list[str] | None = None) -> list[str]:
+    mx = matrix or {}
+    corr = corroboration or {}
+    stability = _stability_map(matrix)
+    keys = division_keys if division_keys is not None else sorted(stability)
+    lines = [
+        "## Reliability and calibration",
+        "",
+        f"- **inter_vendor_fleiss_kappa:** {_fmt_metric(mx.get('inter_vendor_fleiss_kappa'))}",
+        f"- **inter_vendor_kappa_status:** {_fmt_metric(mx.get('inter_vendor_kappa_status'))}",
+        f"- **inter_corroborator_kappa:** {_fmt_metric(corr.get('inter_corroborator_kappa'))}",
+        f"- **inter_corroborator_kappa_status:** {_fmt_metric(corr.get('inter_corroborator_kappa_status') or corr.get('kappa_status'))}",
+        f"- **calibration_warning:** {_fmt_metric(corr.get('calibration_warning'))}",
+        "",
+        "| division_key | division_stability_pass_hat_k | division_stability_mean |",
+        "|---|---|---|",
+    ]
+    if not keys:
+        lines.append("| _none_ | n/a | n/a |")
+    for key in keys:
+        stab = stability.get(key) or {}
+        lines.append(
+            f"| `{key}` | {_fmt_metric(stab.get('division_stability_pass_hat_k'))} | "
+            f"{_fmt_metric(stab.get('division_stability_mean'))} |"
+        )
+    lines.append("")
+    return lines
+
+
+def render_coverage_statement(oc: dict, grid: dict, matrix: dict | None = None,
+                             corroboration: dict | None = None) -> str:
     cells = {c["division_key"]: c for c in grid["cells"]}
+    stability = _stability_map(matrix)
     out = ["# Coverage statement", "",
            f"Generated post hoc from `own_cell.json` and `grid.json` (prompt `{grid['prompt_sha8']}`, "
            f"alias table `{grid['aliases_sha256'][:8]}`). This statement makes claims **only** about the filled "
@@ -51,16 +106,19 @@ def render_coverage_statement(oc: dict, grid: dict) -> str:
            "scores in a later phase).", "",
            "## Cells addressed", "",
            "| division_key | tier | side | office | region | product | verified anchors (A1/A2/A3/A4) | "
-           "addressable seat cost (median) | terminality tasks |",
-           "|---|---|---|---|---|---|---|---|---|"]
+           "addressable seat cost (median) | terminality tasks | division_stability_pass_hat_k |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
     for k in oc["division_keys"]:
         c = cells[k]
         av = c["anchors_verified"]
         ax = c["axis"]
+        stab = (stability.get(k) or {}).get("division_stability_pass_hat_k")
         out.append(f"| `{k}` | {c['tier']} | {ax['side']} | {ax['office']} | {', '.join(ax['region'])} | "
                    f"{', '.join(ax['product'])} | {av['A1']}/{av['A2']}/{av['A3']}/{'yes' if av['A4'] else 'no'} | "
-                   f"{_fmt_money(c['addressable_seat_cost_median'])} | {c['terminality_count']} |")
-    out += ["", "## Corpus coverage per task cluster", "",
+                   f"{_fmt_money(c['addressable_seat_cost_median'])} | {c['terminality_count']} | "
+                   f"{_fmt_metric(stab)} |")
+    out += [""] + _reliability_lines(matrix, corroboration, list(oc["division_keys"]))
+    out += ["## Corpus coverage per task cluster", "",
             "Buckets are the seller's own declaration of what its corpus can and cannot speak to. They are not "
             "model outputs and were not elicited from any model.", ""]
     for cluster in sorted(oc["corpus_coverage"]):
@@ -84,20 +142,35 @@ def render_coverage_statement(oc: dict, grid: dict) -> str:
     return "\n".join(out)
 
 
-def render_divergence_report(oc: dict, grid: dict) -> str:
+def render_divergence_report(oc: dict, grid: dict, matrix: dict | None = None,
+                            corroboration: dict | None = None) -> str:
     cells = {c["division_key"]: c for c in grid["cells"]}
+    stability = _stability_map(matrix)
+    mx = matrix or {}
+    corr = corroboration or {}
     out = ["# Divergence report", "",
            "Where the practitioner view differs from the model consensus. Each divergence is published as a "
-           "finding; the consensus value in `grid.json` is **not** altered to match the practitioner.", ""]
+           "finding; the consensus value in `grid.json` is **not** altered to match the practitioner.", "",
+           f"- **inter_vendor_fleiss_kappa:** {_fmt_metric(mx.get('inter_vendor_fleiss_kappa'))}",
+           f"- **inter_corroborator_kappa:** {_fmt_metric(corr.get('inter_corroborator_kappa'))}",
+           ""]
     divs = oc["practitioner_divergences"]
     if not divs:
         out.append("_No divergences declared._")
+        out.append("")
+        out += _reliability_lines(matrix, corroboration, sorted(cells))
         return "\n".join(out) + "\n"
     for i, d in enumerate(sorted(divs, key=lambda x: x["division_key"]), 1):
         c = cells.get(d["division_key"], {})
+        stab = (stability.get(d["division_key"]) or {}).get("division_stability_pass_hat_k")
         out += [f"## {i}. `{d['division_key']}` (tier {c.get('tier', '?')}, model_support {c.get('model_support', '?')})",
                 "", f"- **Consensus view:** {d['consensus_view']}", f"- **Practitioner view:** {d['practitioner_view']}",
-                f"- **Evidence:** {d['evidence']}", ""]
+                f"- **Evidence:** {d['evidence']}",
+                f"- **division_stability_pass_hat_k:** {_fmt_metric(stab)}",
+                f"- **inter_vendor_fleiss_kappa:** {_fmt_metric(mx.get('inter_vendor_fleiss_kappa'))}",
+                f"- **inter_corroborator_kappa:** {_fmt_metric(corr.get('inter_corroborator_kappa'))}",
+                ""]
+    out += _reliability_lines(matrix, corroboration, sorted({d["division_key"] for d in divs}))
     return "\n".join(out)
 
 
@@ -111,6 +184,8 @@ def write_coverage(ws: Workspace, own_cell_path: Path, echo=print) -> None:
         raise BocgError("invalid own_cell.json: " + "; ".join(problems))
     if Path(own_cell_path).resolve() != ws.own_cell_json.resolve():
         shutil.copyfile(own_cell_path, ws.own_cell_json)
-    ws.coverage_md.write_text(render_coverage_statement(oc, grid), encoding="utf-8")
-    ws.divergence_md.write_text(render_divergence_report(oc, grid), encoding="utf-8")
+    matrix = read_json(ws.matrix_json) if ws.matrix_json.exists() else None
+    corroboration = read_json(ws.corroboration_summary) if ws.corroboration_summary.exists() else None
+    ws.coverage_md.write_text(render_coverage_statement(oc, grid, matrix, corroboration), encoding="utf-8")
+    ws.divergence_md.write_text(render_divergence_report(oc, grid, matrix, corroboration), encoding="utf-8")
     echo(f"[coverage] wrote {ws.coverage_md} and {ws.divergence_md}")
