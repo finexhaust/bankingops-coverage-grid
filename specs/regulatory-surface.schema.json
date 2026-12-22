@@ -1,5 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/thefazzer/bankingops-coverage-grid/blob/main/specs/regulatory-surface.schema.json",
   "title": "BOCG area regulatory surface",
   "type": "object",
   "additionalProperties": false,
