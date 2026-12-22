@@ -2,6 +2,30 @@
 
 ## Unreleased
 
+## v0.8.8 - 2026-12-22
+
+- SPEC-11 regulatory coverage by operating area. Every current BOCG area is
+  bound to dated provision evidence; gaps stay recorded rather than filled
+  from a neighbouring area. Artifacts:
+  `specs/SPEC-11-regulatory-surface.md`,
+  `specs/regulatory-surface.schema.json`,
+  `reference/regulatory-surface.v1.json`,
+  `reference/regulatory-interpretations.v1.json`. The release manifest pins
+  the surface, its builder and those sources.
+- CB-DIV check inventory (22 Dec). Every performed check in the ledger is
+  tagged with a stable ID, a division key from the pinned v0.7.0 release and
+  a layer (agent public-source checks L3, practitioner review L5): 136 checks
+  across the 25 divisions, 129 L3 and 7 L5. No division is four-eyes-only, so
+  the cheaper-control backlog is empty; 18 divisions carry automated coverage
+  only and no four-eyes review. The CB-DIV gate in `tools/gate_conformance.py`
+  fails closed on invalid mappings, inconsistent totals, missing evidence,
+  unreadable inputs or timeouts, and emits run evidence binding the release
+  pin, digests, status and duration. Artifacts:
+  `reference/check-inventory.v1.json`,
+  `reference/division-coverage-summary.v1.json`,
+  `reference/division-coverage-backlog.v1.json`. The release manifest now
+  pins those artifacts and `tools/build_check_inventory.py`, and refuses a
+  stale inventory. Record: `docs/cb-div-record-2026-12-22.md`.
 - Gates enforced at check-in and on every pull request to main (#103). The 41
   registered gate IDs in `tools/gate_conformance.py` (S3-G1..S5-G10, S7-G1..G7,
   S8-G1..G4, S9-G1..G7, S10-G1, CB-DIV) are individually runnable with
@@ -21,7 +45,30 @@
   existing CB-DIV CLI flags. Branch protection for main is recorded in
   `docs/owner-settings.md`; drill evidence in
   `docs/gate-enforcement-record-2026-12-22.md`.
+- BOCG generation hardening (#113, #114). Validator fingerprinting is
+  embedded in `gates_report.json` and `grid.json`; saved runs can be
+  rescored for gate and admission flips; G11 runs in-memory negative probes
+  for gate integrity. Panel runs record `Assessment.valid`; `matrix.json`
+  emits per-vendor pass^k and inter-vendor kappa; ledger rows project to
+  fail-closed binary corroboration guardrails; coverage outputs surface the
+  stability and kappa metrics.
+- LAT G9 holdout budget, rotation and readout parity (#112). Holdout
+  commitments track sequential gate uses, fail closed when the budget is
+  exhausted or the readout config does not match, and reject promotion
+  manifests that reuse a companion anchor set as the accept/reject gate.
+- Against v0.8.7 the manifest grows from 392 to 401 artifacts, pinning the
+  SPEC-11 surface and the CB-DIV inventory. G6 and G10 still fail. The
+  October run remains the taxonomy source.
 
+## v0.8.7 - 2026-11-30
+
+- Publishes eight proposed regulatory coverage cells: corporate-action
+  records, custody-position reconciliation, dividend entitlement, payment
+  approval, redress scope, valuation input control, FINRA duplicate-trade
+  report correction, and U.S. dividend-withholding rate control. Each cell
+  remains PROPOSED. The citation set is agent-sourced and the regulatory
+  mappings are provisional. The release manifest binds the eight cells and
+  the accompanying proposal index, provisional citations and draft manifest.
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it
@@ -30,19 +77,6 @@
   fully corroborated areas. Ledger totals: 86 VERIFIED, 12 PARTIAL, 12
   REFUTED, 181 UNVERIFIED. G6 still fails for the other 23 areas. Record:
   `docs/corroboration-a4-review-2026-11-28.md`.
-- CB-DIV check inventory (22 Dec). Every performed check in the ledger is
-  tagged with a stable ID, a division key from the pinned v0.7.0 release and
-  a layer (agent public-source checks L3, practitioner review L5): 136 checks
-  across the 25 divisions, 129 L3 and 7 L5. No division is four-eyes-only, so
-  the cheaper-control backlog is empty; 18 divisions carry automated coverage
-  only and no four-eyes review. The CB-DIV gate in `tools/gate_conformance.py`
-  fails closed on invalid mappings, inconsistent totals, missing evidence,
-  unreadable inputs or timeouts, and emits run evidence binding the release
-  pin, digests, status and duration. Artifacts:
-  `reference/check-inventory.v1.json`,
-  `reference/division-coverage-summary.v1.json`,
-  `reference/division-coverage-backlog.v1.json`. Record:
-  `docs/cb-div-record-2026-12-22.md`.
 - A2 filing check of the `live-run-20261019` ledger (27 Nov). The 89 A2 segment
   rows cite six 10-K filings; an agent matched each printed line-item label.
   59 rows are VERIFIED, 5 PARTIAL (different printed form) and 25 remain

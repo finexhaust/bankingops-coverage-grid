@@ -75,6 +75,10 @@ STATIC_ARTIFACTS = {
     "tools/build_regulatory_surface.py": "area-regulatory-surface-builder",
     "specs/SPEC-11-regulatory-surface.md": "normative-specification",
     "specs/regulatory-surface.schema.json": "json-schema",
+    "reference/check-inventory.v1.json": "division-check-inventory",
+    "reference/division-coverage-summary.v1.json": "division-coverage-summary",
+    "reference/division-coverage-backlog.v1.json": "division-coverage-backlog",
+    "tools/build_check_inventory.py": "check-inventory-builder",
     "reference/regulatory-coverage-draft-manifest.v0.json": "proposed-regulatory-coverage-manifest",
     "reference/regulatory-coverage-proposals.v0.json": "proposed-regulatory-coverage-definitions",
     "reference/regulatory-coverage-citations.v0.json": "provisional-regulatory-citations",
@@ -202,6 +206,10 @@ def build_manifest(
     surface = build_surface(root)
     if surface["taxonomy"]["run_dir"] != run_dir or (root / SURFACE).read_text(encoding="utf-8") != surface_json(surface):
         raise ValueError("area regulatory surface is stale or references another taxonomy")
+    from build_check_inventory import build_all as build_check_inventory, render as render_inventory
+    for relative, value in build_check_inventory(root).items():
+        if (root / relative).read_text(encoding="utf-8") != render_inventory(value):
+            raise ValueError("check inventory is stale")
     artifact_roles = dict(STATIC_ARTIFACTS)
     from release_snapshots import verified_archive_paths
     for relative in verified_archive_paths(root):
