@@ -1,0 +1,16 @@
+# Pre-commit hooks for the BOCG conformance gates (#103).
+#
+# Install once per checkout:
+#   pip install pre-commit && pre-commit install
+#
+# The hook runs the registered conformance gates that apply to the changed
+# files (same validators as CI and release). It never runs the test suites;
+# CI runs those on every push and pull request.
+repos:
+  - repo: local
+    hooks:
+      - id: bocg-conformance-gates
+        name: bocg conformance gates (applicable to the changed files)
+        entry: python3 tools/pre_commit_gates.py
+        language: system
+        pass_filenames: true
