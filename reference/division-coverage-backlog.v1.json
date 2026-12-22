@@ -1,0 +1,24 @@
+{
+  "schema": "bocg.division-coverage-backlog/v1",
+  "generated_from": {
+    "run_dir": "live-run-20261019",
+    "ledger_path": "live-run-20261019/corroboration.csv",
+    "ledger_sha256": "446ff4110680aebfe4a07a0b98be476f0a06a943ebe09d991534e87086a1e041",
+    "ledger_rows": 291,
+    "release_tag": "v0.7.0",
+    "release_manifest_sha256": "a301e598be8c7c9e53198bc2ae740057411ea7a1515658dfa3f2f99e43cba4a6"
+  },
+  "division_coverage_summary_path": "reference/division-coverage-summary.v1.json",
+  "prioritisation": "four-eyes-only divisions ordered by four-eyes check count (descending), then division_key (ascending)",
+  "counts": {
+    "four_eyes_only_divisions": 0,
+    "entries": 0
+  },
+  "cheaper_control_candidates": {
+    "A1": "check the cited provision against a public consolidated text of the named instrument",
+    "A2": "extend the named-filing line-item check to the remaining segment rows",
+    "A3": "test the market-size claim against the public source it names",
+    "A4": "extend the A2 named-filing check to the seat cost ranges: compute compensation expense per employee from the filing each claim names and test range overlap"
+  },
+  "entries": []
+}
