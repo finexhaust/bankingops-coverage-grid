@@ -1,0 +1,1258 @@
+{
+  "schema": "bocg.check-inventory/v1",
+  "generated_from": {
+    "run_dir": "live-run-20261019",
+    "ledger_path": "live-run-20261019/corroboration.csv",
+    "ledger_sha256": "446ff4110680aebfe4a07a0b98be476f0a06a943ebe09d991534e87086a1e041",
+    "ledger_rows": 291,
+    "release_tag": "v0.7.0",
+    "release_manifest_sha256": "a301e598be8c7c9e53198bc2ae740057411ea7a1515658dfa3f2f99e43cba4a6"
+  },
+  "check_rule": "A ledger row is a check when checked_by is non-empty or status is not UNVERIFIED. Rows with an empty checked_by and status UNVERIFIED were never checked and are not checks.",
+  "layer_rule": "A check whose checked_by names a practitioner reviewer (case-insensitive substring 'practitioner') is L5 four-eyes review, including rows co-credited to an agent. Every other check names an agent executing a public-source corroboration, a deterministic control check, so it is L3. No current ledger row maps to L1, L2 or L4.",
+  "layer_names": {
+    "L1": "structure",
+    "L2": "item reconciliation",
+    "L3": "control checks",
+    "L4": "rubric",
+    "L5": "four-eyes review"
+  },
+  "counts": {
+    "ledger_rows": 291,
+    "checks": 136,
+    "never_checked_rows": 155,
+    "checks_by_layer": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 129,
+      "L4": 0,
+      "L5": 7
+    }
+  },
+  "checks": [
+    {
+      "check_id": "chk-buyside_portfolio_management-a2-24b565f2518a",
+      "division_key": "buyside_portfolio_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-buyside_portfolio_management-a2-726776af7116",
+      "division_key": "buyside_portfolio_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-buyside_portfolio_management-a2-a92f597d7272",
+      "division_key": "buyside_portfolio_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-buyside_portfolio_management-a2-dec1d1aa3a9d",
+      "division_key": "buyside_portfolio_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-buyside_trading_execution-a1-aff9ff434322",
+      "division_key": "buyside_trading_execution",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-buyside_trading_execution-a2-1c16ba75989d",
+      "division_key": "buyside_trading_execution",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "PARTIAL",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-buyside_trading_execution-a4-6f5c11048b24",
+      "division_key": "buyside_trading_execution",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "UNVERIFIED",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-clearing_settlement_custody-a1-536cd84c3e3b",
+      "division_key": "clearing_settlement_custody",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "PARTIAL",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-clearing_settlement_custody-a1-fda3b49e25b0",
+      "division_key": "clearing_settlement_custody",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-clearing_settlement_custody-a2-0ca41aac0aa1",
+      "division_key": "clearing_settlement_custody",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-clearing_settlement_custody-a4-2ab26a53d93f",
+      "division_key": "clearing_settlement_custody",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "VERIFIED",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a1-76be29f25de2",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a1-a98799773cd0",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-181bee102c75",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-6811a7599bca",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-930c3d4d0993",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-da346d77f58a",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-e47b3118d0c7",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-commodities_trading-a2-f4c916e89bf3",
+      "division_key": "commodities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-0166f6dca6ab",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-01cf9922943f",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-1155d615191d",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-17a5f2a4f204",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-33f2a9f7b6ac",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-465aa607385d",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-4de2a6c4eebc",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-6d6c1c147fb1",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-77edef211057",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-7e6abd378d0b",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-e236a4d15567",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-e805761a80d3",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "PARTIAL",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a1-fc6ab5123ef2",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-2e0b35174e6c",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-3cdaebbccb00",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-7b3dde0d474a",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-88098c8efa19",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-b0740ff598f4",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-c43a0ce0245d",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-c82146f4a532",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-credit_trading-a2-d9fada7cd6ce",
+      "division_key": "credit_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-dcm_origination-a2-20503ecc7d43",
+      "division_key": "dcm_origination",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "PARTIAL",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-dcm_origination-a2-a93407e30450",
+      "division_key": "dcm_origination",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-ecm_origination-a2-3ffc95120d54",
+      "division_key": "ecm_origination",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-ecm_origination-a2-b67f662df8c5",
+      "division_key": "ecm_origination",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "PARTIAL",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-em_trading-a2-3015bbf9ada1",
+      "division_key": "em_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-em_trading-a2-61ec9f5c254b",
+      "division_key": "em_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-em_trading-a2-bf6d7dce4a91",
+      "division_key": "em_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-em_trading-a2-c3819363914f",
+      "division_key": "em_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a1-b98de375ccdb",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-02f628157e82",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-11ed94f6b20d",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-8e433d02bc6b",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-8e9fc32bba7f",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-b1faf66386d7",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-b316e9523149",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equities_trading-a2-b93e8eb6deb5",
+      "division_key": "equities_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-0a72e6755901",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-b287b560b6f5",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-d466cde1fa90",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-e51c178e5302",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-eeb3bdfbd658",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-equity_derivatives_structured-a2-ff4187eb6a38",
+      "division_key": "equity_derivatives_structured",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_cross_asset_combined-a1-b613309c8843",
+      "division_key": "fx_cross_asset_combined",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-fx_cross_asset_combined-a2-cce4f021e171",
+      "division_key": "fx_cross_asset_combined",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a1-b8030fa1f89b",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-020d0e1e48f8",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-36260bdda7db",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-4a626649c45c",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-b48d350b3168",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-d79586b792c2",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-fx_trading-a2-ee7a69d77457",
+      "division_key": "fx_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-global_banking_financing-a2-52150dc66ad7",
+      "division_key": "global_banking_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "PARTIAL",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-global_banking_financing-a4-8dfc22aa9ac0",
+      "division_key": "global_banking_financing",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "PARTIAL",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-global_financing_capital_markets-a2-61d60697df93",
+      "division_key": "global_financing_capital_markets",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-leveraged_finance_loan_capital_markets-a2-4cbffcc9f9dc",
+      "division_key": "leveraged_finance_loan_capital_markets",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-leveraged_finance_loan_capital_markets-a2-529be1b82ce2",
+      "division_key": "leveraged_finance_loan_capital_markets",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a1-15a0658384dc",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a1-7c1c94280d22",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a1-c92ab7a8d332",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a1-e98b4a2c47bb",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a2-7b9e01ef9144",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a2-965569e217c4",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a2-e20503d7cf60",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-listed_derivatives_client_clearing-a4-a92cf0bd12af",
+      "division_key": "listed_derivatives_client_clearing",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "PARTIAL",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-market_risk_management-a2-2b0083d1718e",
+      "division_key": "market_risk_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-market_risk_management-a2-925af0a1fdcc",
+      "division_key": "market_risk_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-market_risk_management-a2-c474ee251021",
+      "division_key": "market_risk_management",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "PARTIAL",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-091e5006cb4a",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-1f28dd9df1e7",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-481776ca516f",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-4a49df92e8ea",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-b590f381a2b5",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-b5fee9670503",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-c391e7b38919",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-d736fd449d57",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-prime_brokerage_financing-a2-e690c13d1011",
+      "division_key": "prime_brokerage_financing",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_fx_combined-a1-d7c222e19e37",
+      "division_key": "rates_fx_combined",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-rates_fx_combined-a2-29fd7cb4a76d",
+      "division_key": "rates_fx_combined",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a1-6287101f980e",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a1-9ab964dcbf24",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "REFUTED",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a2-139c013d6fe7",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a2-31d777e98e46",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a2-cc294c60f9d4",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a2-edecfbe14455",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-rates_trading-a2-fcbedf17e497",
+      "division_key": "rates_trading",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-regulatory_reporting_conduct_compliance-a1-050b73ef2c0a",
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "PARTIAL",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-regulatory_reporting_conduct_compliance-a1-0a21dde860f9",
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-regulatory_reporting_conduct_compliance-a1-97b44d05c3b5",
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-regulatory_reporting_conduct_compliance-a2-4741194dc246",
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-regulatory_reporting_conduct_compliance-a4-5cf301f960d7",
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "PARTIAL",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-1708914550f3",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-342c73cd7cc7",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-5454ba86b58c",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-5710b3d3ced3",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-b5e3108f2e15",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a1-f9c23dac32ef",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a2-220608f02f3d",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a2-2fedaa14d8b8",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a2-415bed0f2128",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a2-b7712431d5a6",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-repo_secfin_collateral-a4-27ea2e49b50e",
+      "division_key": "repo_secfin_collateral",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "VERIFIED",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-3ba488448c96",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-42ecbbbdc16a",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-7b416afeaf3b",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-95f003fe2498",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-b1280b1e853d",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-cc37aa7b1c10",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-cd1b58491233",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-securitised_products-a2-d4b2db094c62",
+      "division_key": "securitised_products",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-sellside_research-a2-68bc167c5839",
+      "division_key": "sellside_research",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-sellside_research-a2-82a5f5628661",
+      "division_key": "sellside_research",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "VERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-trade_lifecycle_operations-a1-34f3a26ba4b9",
+      "division_key": "trade_lifecycle_operations",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-trade_lifecycle_operations-a1-5038bb292495",
+      "division_key": "trade_lifecycle_operations",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "PARTIAL",
+      "checked_by": "OpenAI GPT-6 Astra Pro (agent, BOCG corroboration follow-up 2026-11-04)",
+      "checked_ts": "2026-11-04T04:40:22Z"
+    },
+    {
+      "check_id": "chk-trade_lifecycle_operations-a1-e2a5047353d7",
+      "division_key": "trade_lifecycle_operations",
+      "layer": "L3",
+      "anchor_type": "A1",
+      "status": "VERIFIED",
+      "checked_by": "claude-fable-5-1 (agent, BOCG session 2026-11-04; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-04T00:26:28Z"
+    },
+    {
+      "check_id": "chk-trade_lifecycle_operations-a2-b2273b416164",
+      "division_key": "trade_lifecycle_operations",
+      "layer": "L3",
+      "anchor_type": "A2",
+      "status": "UNVERIFIED",
+      "checked_by": "Claude Code agent (BOCG A2 filing check 2026-11-27; SPEC-01 I8 agent verification)",
+      "checked_ts": "2026-11-27T05:00:00Z"
+    },
+    {
+      "check_id": "chk-trade_lifecycle_operations-a4-18ea05e12f44",
+      "division_key": "trade_lifecycle_operations",
+      "layer": "L5",
+      "anchor_type": "A4",
+      "status": "VERIFIED",
+      "checked_by": "Paul Farrington (practitioner reviewer, owner; terminality tasks, 2026-11-28) and Claude Code agent (cost-range check against named filings, 2026-11-28)",
+      "checked_ts": "2026-11-28T02:00:00Z"
+    }
+  ]
+}
