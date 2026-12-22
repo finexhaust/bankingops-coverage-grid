@@ -101,11 +101,26 @@ def manifest():
 @click.option("--prev", type=click.Path(exists=True), default=None, help="previous manifest (superset/subset check)")
 @click.option("--allow-subset", is_flag=True)
 @click.option("--anchor/--no-anchor", default=True, help="write OpenTimestamps STUB proof")
-def manifest_build(workspace, prev, allow_subset, anchor):
+@click.option("--gating-holdout-id", default=None)
+@click.option("--companion-anchor-holdout-id", default=None)
+def manifest_build(workspace, prev, allow_subset, anchor, gating_holdout_id, companion_anchor_holdout_id):
     ws = Workspace(workspace)
     docs = ws.docs()
     prev_m = json.loads(Path(prev).read_text()) if prev else None
-    m = manifest_mod.build_manifest([d.doc_id for d in docs], prev_m, allow_subset)
+    items_obj = None
+    if (ws.source / "holdout_items.json").exists():
+        items_obj = json.loads((ws.source / "holdout_items.json").read_text(encoding="utf-8"))
+    if gating_holdout_id is None:
+        commit_path = ws.holdout_dir / "commit.json"
+        if commit_path.exists():
+            gating_holdout_id = json.loads(commit_path.read_text(encoding="utf-8")).get("holdout_id")
+        elif items_obj is not None:
+            gating_holdout_id = items_obj.get("holdout_id")
+    if companion_anchor_holdout_id is None and items_obj is not None:
+        companion_anchor_holdout_id = items_obj.get("companion_anchor_holdout_id")
+    m = manifest_mod.build_manifest([d.doc_id for d in docs], prev_m, allow_subset,
+                                    gating_holdout_id=gating_holdout_id,
+                                    companion_anchor_holdout_id=companion_anchor_holdout_id)
     mp, sp = manifest_mod.write_manifest(m, ws.root)
     if anchor:
         manifest_mod.write_anchor(m, ws.root)
@@ -288,7 +303,12 @@ def holdout():
 def holdout_commit(workspace, vault_key_file, items):
     ws = Workspace(workspace)
     obj = json.loads(Path(items or ws.source / "holdout_items.json").read_text(encoding="utf-8"))
-    public, secret = holdout_mod.make_commit(obj["holdout_id"], obj["items"])
+    commit_kw = {}
+    for key in ("max_gate_uses", "rotation_epoch", "readout_config_sha256", "readout_config",
+                "previous_rotation_epoch"):
+        if key in obj:
+            commit_kw[key] = obj[key]
+    public, secret = holdout_mod.make_commit(obj["holdout_id"], obj["items"], **commit_kw)
     ws.vault(vault_key_file, create=True).save_holdout(obj["holdout_id"], secret)
     p = holdout_mod.write_commit(public, ws.holdout_dir)
     click.echo(f"holdout {obj['holdout_id']}: {public['n_items']} items committed {public['items_commit'][:16]}… -> {p}")

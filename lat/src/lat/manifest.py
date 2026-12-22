@@ -21,12 +21,25 @@ def manifest_sha(manifest: dict) -> str:
     return sha256_hex(canonical_json(manifest))
 
 
+def holdout_tracks_conflict(gating_holdout_id, companion_anchor_holdout_id) -> bool:
+    return (gating_holdout_id is not None and companion_anchor_holdout_id is not None
+            and gating_holdout_id == companion_anchor_holdout_id)
+
+
 def build_manifest(doc_ids: list[str], prev: Optional[dict] = None, allow_subset: bool = False,
-                   created_utc: Optional[str] = None) -> dict:
+                   created_utc: Optional[str] = None, gating_holdout_id: Optional[str] = None,
+                   companion_anchor_holdout_id: Optional[str] = None) -> dict:
     """New manifest; if `prev` given it must be a superset, or an explicit subset (allow_subset) with diff log."""
     docs = sorted(set(doc_ids))
+    if gating_holdout_id is None and prev is not None:
+        gating_holdout_id = prev.get("gating_holdout_id")
+    if companion_anchor_holdout_id is None and prev is not None:
+        companion_anchor_holdout_id = prev.get("companion_anchor_holdout_id")
+    if holdout_tracks_conflict(gating_holdout_id, companion_anchor_holdout_id):
+        raise ValueError("gating_holdout_id must differ from companion_anchor_holdout_id")
     m = {"version": 1, "created_utc": created_utc or utc_now(), "docs": docs,
-         "merkle_root": manifest_merkle_root(docs).hex(), "anchor": None}
+         "merkle_root": manifest_merkle_root(docs).hex(), "anchor": None,
+         "gating_holdout_id": gating_holdout_id, "companion_anchor_holdout_id": companion_anchor_holdout_id}
     if prev is not None:
         prev_docs = set(prev.get("docs", []))
         added = sorted(set(docs) - prev_docs)
@@ -77,6 +90,8 @@ def verify_manifest(m: dict, sha: Optional[str], anchor_proof: Optional[dict] = 
         problems.append("docs not sorted/unique")
     if manifest_merkle_root(docs).hex() != m.get("merkle_root"):
         problems.append("merkle_root mismatch")
+    if holdout_tracks_conflict(m.get("gating_holdout_id"), m.get("companion_anchor_holdout_id")):
+        problems.append("gating_holdout_id reuses companion_anchor_holdout_id")
     anchor_status = "none"
     if anchor_proof is not None:
         ok, info = get_anchor_provider(anchor_proof.get("provider", "")).verify(bytes.fromhex(m["merkle_root"]),
