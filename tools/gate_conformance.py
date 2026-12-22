@@ -327,10 +327,10 @@ def gate_run_summary() -> None:
     Only the run named by reference/taxonomy-source.json is checked. The
     summary of a historical run stays as it was written.
     """
-    run, run_dir = _taxonomy_source_run("RUN-SUMMARY")
+    run, run_dir = _taxonomy_source_run("S7-G7 RUN-SUMMARY")
     if run is None:
         return
-    label = f"RUN-SUMMARY {run_dir}"
+    label = f"S7-G7 RUN-SUMMARY {run_dir}"
     try:
         summary = json.loads((run / "RUN_SUMMARY.json").read_text(encoding="utf-8"))
         report = json.loads((run / "gates_report.json").read_text(encoding="utf-8"))
@@ -1054,9 +1054,9 @@ def gate_schema_fixtures() -> None:
     }
     mapped = set(SCHEMA_FIXTURES)
     for missing in sorted(schemas - mapped):
-        fail(f"schema fixture gate has no fixture mapping: {missing}")
+        fail(f"S7-G6 schema fixture gate has no fixture mapping: {missing}")
     for unknown in sorted(mapped - schemas):
-        fail(f"schema fixture gate refers to unknown schema: {unknown}")
+        fail(f"S7-G6 schema fixture gate refers to unknown schema: {unknown}")
     ids: dict[str, str] = {}
     schema_ids: dict[str, str] = {}
     for relative in sorted(schemas & mapped):
@@ -1064,20 +1064,20 @@ def gate_schema_fixtures() -> None:
             schema = json.loads((ROOT / relative).read_text(encoding="utf-8"))
             jsonschema.Draft202012Validator.check_schema(schema)
         except (OSError, UnicodeError, ValueError, jsonschema.SchemaError) as exc:
-            fail(f"schema fixture gate cannot load schema {relative}: {exc}")
+            fail(f"S7-G6 schema fixture gate cannot load schema {relative}: {exc}")
             continue
         schema_id = schema.get("$id")
         if not isinstance(schema_id, str) or not schema_id:
-            fail(f"schema fixture gate requires a nonempty $id: {relative}")
+            fail(f"S7-G6 schema fixture gate requires a nonempty $id: {relative}")
         elif schema_id in ids:
-            fail(f"duplicate schema $id {schema_id}: {ids[schema_id]} and {relative}")
+            fail(f"S7-G6 duplicate schema $id {schema_id}: {ids[schema_id]} and {relative}")
         else:
             ids[schema_id] = relative
         contract_id = (schema.get("properties") or {}).get("schema", {}).get("const")
         if isinstance(contract_id, str):
             if contract_id in schema_ids:
                 fail(
-                    f"duplicate schema contract identifier {contract_id}: "
+                    f"S7-G6 duplicate schema contract identifier {contract_id}: "
                     f"{schema_ids[contract_id]} and {relative}"
                 )
             else:
@@ -1089,10 +1089,10 @@ def gate_schema_fixtures() -> None:
             try:
                 fixture = json.loads((ROOT / fixture_path).read_text(encoding="utf-8"))
             except (OSError, UnicodeError, ValueError) as exc:
-                fail(f"schema fixture gate cannot load {fixture_path}: {exc}")
+                fail(f"S7-G6 schema fixture gate cannot load {fixture_path}: {exc}")
                 continue
             for err in validator.iter_errors(fixture):
-                fail(f"{fixture_path} against {relative}: {err.message[:120]}")
+                fail(f"S7-G6 {fixture_path} against {relative}: {err.message[:120]}")
 
 
 def gate_scenario_run_ledger() -> None:
@@ -1738,6 +1738,217 @@ def _cbdiv_emit_evidence(evidence: dict) -> None:
             fail(f"CB-DIV evidence could not be written to {CBDIV_EVIDENCE_OUT}: {exc}")
 
 
+# ---------------------------------------------------------------------------
+# Gate registry (#103): one entry per gate ID the CI runs as its own
+# gate/<ID> check run. `runners` are the existing validator functions; a
+# function shared by several IDs is registered once per ID, and
+# `attribution` decides how the failures a runner appends map onto this ID:
+#   "filter"  - only failures whose message starts with this gate ID count.
+#               The validators already label every failure with its gate ID.
+#   "inherit" - every failure the runners produced counts for this ID; the
+#               shared validator labels its failures with another gate ID.
+# The zero-argument aggregate run does not iterate the registry: it runs
+# AGGREGATE_RUNNERS, the same functions in the same order main() always has,
+# so its output and exit code are unchanged. _verify_registry() fails loudly
+# if the registry and the aggregate sequence drift apart.
+
+AGGREGATE_RUNNERS: tuple = (
+    gate_financial_context_version,
+    gate_cells,
+    gate_run_summary,
+    gate_deny,
+    gate_conformance_doc,
+    gate_common_semantics,
+    gate_release_manifest,
+    gate_insight_construction,
+    gate_worked_sample_calendar,
+    gate_compliance_scenarios,
+    gate_replayable_compliance_scenario,
+    gate_scenario_run_ledger,
+    gate_schema_fixtures,
+    gate_task_concepts,
+    gate_public_eval_overlay,
+    gate_meridian_seed,
+    gate_check_inventory,
+)
+
+GATE_REGISTRY: list[tuple[str, tuple, str, str]] = [
+    ("S3-G1", (gate_cells,), "filter",
+     "control-point cells are schema-valid with real citations"),
+    ("S3-G2", (gate_cells,), "filter",
+     "consequence anchors carry a public source without invented precision"),
+    ("S3-G3", (gate_deny,), "filter",
+     "the deny scan keeps forbidden tokens out of every pinned artifact"),
+    ("S3-G4", (gate_conformance_doc,), "filter",
+     "CONFORMANCE.md statused rows stay intact, numbered and at baseline"),
+    ("S3-G5", (gate_cells,), "filter",
+     "cell division keys are admitted by the named taxonomy run"),
+    ("S4-G1", (gate_common_semantics,), "filter",
+     "common semantic profile identity, ceiling and occurrence-claim ban hold"),
+    ("S4-G2", (gate_common_semantics,), "filter",
+     "standards and mappings use declared authorities, HTTPS URIs and allowed relations"),
+    ("S4-G3", (gate_common_semantics,), "filter",
+     "field mappings resolve existing schema paths and cover required SPEC-03 fields"),
+    ("S4-G4", (gate_common_semantics,), "filter",
+     "the relation vocabulary only relates known semantic objects"),
+    ("S4-G5", (gate_release_manifest,), "filter",
+     "a release publishes one self-consistent, deterministically ordered hash manifest"),
+    ("S4-G6", (gate_common_semantics,), "filter",
+     "canonical entity semantics and contextual relationship invariants hold"),
+    ("S5-G1", (gate_insight_construction,), "filter",
+     "the insight-construction profile is layered, definitions-only and readable"),
+    ("S5-G2", (gate_insight_construction,), "filter",
+     "lifecycle states stay separated and inference fails closed"),
+    ("S5-G3", (gate_insight_construction,), "filter",
+     "insight schemas define Atom/Trace/Episode without asserting execution"),
+    ("S5-G4", (gate_insight_construction,), "filter",
+     "the episode feasibility rubric is diagnostic-only with versioned classes"),
+    ("S5-G5", (gate_insight_construction,), "filter",
+     "the Five Families vocabulary and rubric version are intact"),
+    ("S5-G6", (gate_insight_construction, gate_worked_sample_calendar), "filter",
+     "composed-object lifecycle, review states and worked-sample calendar dates hold"),
+    ("S5-G7", (gate_insight_construction,), "filter",
+     "adjudication basis and content-origin vocabularies are complete"),
+    ("S5-G8", (gate_insight_construction,), "filter",
+     "rejections are reasoned, attributed and reopenable; open questions are typed"),
+    ("S5-G9", (gate_insight_construction,), "filter",
+     "the significant-unmapped status and the INDETERMINATE verdict exist"),
+    ("S5-G10", (gate_insight_construction,), "filter",
+     "insight-construction fixtures validate against the published schemas"),
+    ("S7-G1", (gate_compliance_scenarios, gate_scenario_run_ledger), "filter",
+     "compliance scenarios and the scenario-run ledger are schema-valid with stable identity"),
+    ("S7-G2", (gate_compliance_scenarios, gate_scenario_run_ledger), "filter",
+     "scenario release bindings and ledger row digests resolve"),
+    ("S7-G3", (gate_compliance_scenarios, gate_scenario_run_ledger), "filter",
+     "expected verdicts fail closed and stay in the five-families vocabulary"),
+    ("S7-G4", (gate_compliance_scenarios,), "filter",
+     "scenario controls include NEGATIVE_CONTROL and EVIDENCE_ABLATION"),
+    ("S7-G5", (gate_compliance_scenarios, gate_replayable_compliance_scenario), "filter",
+     "replayable scenario hashes and release references resolve"),
+    ("S7-G6", (gate_schema_fixtures,), "filter",
+     "every published schema has a unique identity and a validated fixture"),
+    ("S7-G7", (gate_run_summary,), "filter",
+     "the taxonomy run's RUN_SUMMARY reconciles with its gate report and ledger"),
+    ("S8-G1", (gate_task_concepts,), "filter",
+     "task concepts reproduce from the catalogue and rulings and are schema-valid"),
+    ("S8-G2", (gate_task_concepts,), "filter",
+     "released functions and tasks partition exactly once into concepts"),
+    ("S8-G3", (gate_task_concepts,), "filter",
+     "reviewed divisions and concepts carry named, dated, argued rulings"),
+    ("S8-G4", (gate_task_concepts,), "filter",
+     "the episode-surface fixture obeys the depth rule and its schema"),
+    ("S9-G1", (gate_public_eval_overlay,), "filter",
+     "the public-eval overlay validates against its schema"),
+    ("S9-G2", (gate_public_eval_overlay,), "filter",
+     "the overlay paint rules hold"),
+    ("S9-G3", (gate_deny,), "inherit",
+     "the deny list covers the public-eval inventory, map, prereg, ledger, rubric, prompt and fixture"),
+    ("S9-G4", (gate_deny,), "inherit",
+     "public-eval overlay artifacts stay above the SPEC-03 deny floor"),
+    ("S9-G5", (gate_public_eval_overlay,), "filter",
+     "the LLMAJ prereg, ledger and promote-gate hold"),
+    ("S9-G6", (gate_public_eval_overlay,), "filter",
+     "the public-eval observatory cleanroom pin holds"),
+    ("S9-G7", (gate_meridian_seed,), "filter",
+     "the Meridian seed reproduces"),
+    ("S10-G1", (gate_financial_context_version, gate_common_semantics), "filter",
+     "financial-work context version declarations match the proposal source"),
+    (CBDIV_GATE_ID, (gate_check_inventory,), "filter",
+     "check inventory, coverage summary, backlog and run evidence reconcile (I1-I6)"),
+]
+
+GATE_REGISTRY_BY_ID: dict[str, tuple[str, tuple, str, str]] = {
+    entry[0]: entry for entry in GATE_REGISTRY
+}
+
+
+def _verify_registry() -> None:
+    """Fail loudly if the registry and the aggregate run drift apart."""
+    registered = {runner for _, runners, _, _ in GATE_REGISTRY for runner in runners}
+    aggregate = set(AGGREGATE_RUNNERS)
+    if len(GATE_REGISTRY) != len(GATE_REGISTRY_BY_ID):
+        raise RuntimeError("the gate registry repeats a gate ID")
+    if registered != aggregate:
+        missing = sorted(f"{fn.__name__}" for fn in aggregate - registered)
+        unknown = sorted(f"{fn.__name__}" for fn in registered - aggregate)
+        raise RuntimeError(
+            f"the gate registry and the aggregate run drift apart "
+            f"(validators missing from the registry: {missing}; "
+            f"registry validators not run in the aggregate: {unknown})"
+        )
+
+
+_verify_registry()
+
+
+def _run_only(gate_ids: list[str]) -> int:
+    """Run exactly the named gates; exit non-zero when any of them fails.
+
+    A gate fails when its validators fail (or crash) for it; failures the
+    shared validators attribute to a different gate ID do not fail this gate,
+    because that other gate/<ID> check reports them.
+    """
+    unknown = [gid for gid in gate_ids if gid not in GATE_REGISTRY_BY_ID]
+    if unknown:
+        print(
+            f"unknown gate(s) {unknown}; known gates: "
+            f"{[entry[0] for entry in GATE_REGISTRY]}",
+            file=sys.stderr,
+        )
+        return 2
+    failed = False
+    for gid in gate_ids:
+        _, runners, attribution, _description = GATE_REGISTRY_BY_ID[gid]
+        before = len(FAILURES)
+        for runner in runners:
+            try:
+                result = runner()
+            except Exception as exc:  # a crashing validator is a failure, never a pass
+                fail(f"{gid} validator {getattr(runner, '__name__', runner)} crashed: "
+                     f"{type(exc).__name__}: {exc}")
+                result = None
+            if gid == CBDIV_GATE_ID:
+                evidence = result if isinstance(result, dict) else _cbdiv_stub_evidence()
+                _cbdiv_emit_evidence(evidence)
+        produced = FAILURES[before:]
+        if attribution == "filter":
+            mine = [message for message in produced if message.startswith(f"{gid} ")]
+        else:
+            mine = [f"[{gid}] {message}" for message in produced]
+        if gid == CBDIV_GATE_ID and CBDIV_FAILURES and CBDIV_OVERRIDE is not None:
+            print(f"gate {gid}: OVERRIDDEN by {CBDIV_OVERRIDE['by']}: {CBDIV_OVERRIDE['reason']}")
+            for message in CBDIV_FAILURES:
+                print("   ", message)
+            print(f"gate {gid} failures were overridden for this run only; none is marked passed.")
+            continue
+        if mine:
+            failed = True
+            print(f"gate {gid}: FAILED ({len(mine)} failure(s))")
+            for message in mine:
+                print("   ", message)
+        elif produced:
+            print(f"gate {gid}: PASS "
+                  f"({len(produced)} failure(s) from this validator are attributed to other gate IDs)")
+        else:
+            print(f"gate {gid}: PASS")
+    return 1 if failed else 0
+
+
+def _cbdiv_stub_evidence() -> dict:
+    """Evidence record for a CB-DIV run whose validator could not complete."""
+    return {
+        "gate": CBDIV_GATE_ID,
+        "gate_version": CBDIV_VERSION,
+        "grid_release": None,
+        "check_inventory": {"path": CBDIV_INVENTORY_PATH, "sha256": None},
+        "invariants": ["I1", "I2", "I3", "I4", "I5", "I6"],
+        "status": None,
+        "duration_ms": None,
+        "override": CBDIV_OVERRIDE,
+        "failures": [],
+    }
+
+
 def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
         description="Run the conformance gates, including the CB-DIV check-inventory gate."
@@ -1755,9 +1966,23 @@ def _parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--override-by",
         help="attribution (who accepted the risk) for a single-execution CB-DIV override",
     )
+    parser.add_argument(
+        "--list-gates",
+        action="store_true",
+        help="print the registered gate IDs with descriptions as JSON and exit",
+    )
+    parser.add_argument(
+        "--only",
+        nargs="+",
+        metavar="GATE",
+        help="run exactly the named registered gates (e.g. --only CB-DIV S3-G1); "
+             "an unknown gate ID is an error",
+    )
     args = parser.parse_args(argv)
     if bool(args.override_reason) != bool(args.override_by):
         parser.error("--override-reason and --override-by must be supplied together")
+    if args.list_gates and args.only:
+        parser.error("--list-gates and --only are mutually exclusive")
     return args
 
 
@@ -1769,24 +1994,29 @@ def main(argv: list[str] | None = None) -> int:
         if args.override_reason else None
     )
     CBDIV_EVIDENCE_OUT = args.evidence_out
-    gate_financial_context_version()
-    gate_cells()
-    gate_run_summary()
-    deny_scanned = gate_deny()
-    gate_conformance_doc()
-    gate_common_semantics()
-    gate_release_manifest()
-    gate_insight_construction()
-    gate_worked_sample_calendar()
-    pinned_cell = gate_compliance_scenarios()
-    gate_replayable_compliance_scenario()
-    gate_scenario_run_ledger()
-    gate_schema_fixtures()
-    gate_task_concepts()
-    gate_public_eval_overlay()
-    gate_meridian_seed()
-    cbdiv_evidence = gate_check_inventory()
-    _cbdiv_emit_evidence(cbdiv_evidence)
+    if args.list_gates:
+        print(json.dumps(
+            [
+                {"id": gate_id, "description": description}
+                for gate_id, _runners, _attribution, description in GATE_REGISTRY
+            ],
+            indent=2,
+        ))
+        return 0
+    if args.only:
+        return _run_only(args.only)
+    deny_scanned = 0
+    pinned_cell = None
+    cbdiv_evidence = None
+    for runner in AGGREGATE_RUNNERS:
+        result = runner()
+        if runner is gate_deny:
+            deny_scanned = result
+        elif runner is gate_compliance_scenarios:
+            pinned_cell = result
+        elif runner is gate_check_inventory:
+            cbdiv_evidence = result
+    _cbdiv_emit_evidence(cbdiv_evidence if isinstance(cbdiv_evidence, dict) else _cbdiv_stub_evidence())
     if CBDIV_FAILURES and CBDIV_OVERRIDE is not None:
         print(f"CB-DIV OVERRIDDEN by {CBDIV_OVERRIDE['by']}: {CBDIV_OVERRIDE['reason']}")
         for message in CBDIV_FAILURES:
