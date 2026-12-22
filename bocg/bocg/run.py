@@ -95,6 +95,7 @@ def run_sample(provider: Provider, fp: FrozenPrompt, panel: Panel, idx: int, pro
                              "provider_cold_guarantee": bool(provider.cold_guarantee)}},
         "response_raw": "", "response_sha256": sha256_text(""), "ts_utc": utc_now_iso(), "usage": {},
         "status": "ERROR", "invalid_reasons": [], "repair_pass": None, "error": None, "extra": {},
+        "assessment_valid": False,
     }
     try:
         res = _one_call(provider, system, user, params, idx)
@@ -104,6 +105,7 @@ def run_sample(provider: Provider, fp: FrozenPrompt, panel: Panel, idx: int, pro
     record.update(response_raw=res.raw_text, response_sha256=sha256_text(res.raw_text), usage=res.usage,
                   model_id=res.model_id, extra=res.extra, ts_utc=utc_now_iso())
     a = assess(res.raw_text, schema=None)
+    record["assessment_valid"] = bool(a.valid)
     if a.schema_valid:
         record["status"] = "OK"
         return record
@@ -115,6 +117,7 @@ def run_sample(provider: Provider, fp: FrozenPrompt, panel: Panel, idx: int, pro
         record.update(response_raw=res2.raw_text, response_sha256=sha256_text(res2.raw_text), usage=res2.usage,
                       model_id=res2.model_id, extra=res2.extra, ts_utc=utc_now_iso())
         a2 = assess(res2.raw_text, schema=None)
+        record["assessment_valid"] = bool(a2.valid)
         record["repair_pass"] = {"attempted": True, "first_attempt": first, "second_valid": a2.schema_valid}
         if a2.schema_valid:
             record["status"] = "OK"
@@ -125,6 +128,7 @@ def run_sample(provider: Provider, fp: FrozenPrompt, panel: Panel, idx: int, pro
         record["repair_pass"] = {"attempted": True, "first_attempt": first, "error": f"{type(e).__name__}: {e}"}
         record["status"] = "INVALID"
         record["invalid_reasons"] = a.invalid_reasons()
+        record["assessment_valid"] = False
     return record
 
 
@@ -202,12 +206,33 @@ def run_panel(ws: Workspace, panel: Panel, fixtures_dir: Path | None = None, fp:
                                   "model_dir": model_dir_name, "k": k, "ok": 0})
         e["model_dir"] = model_dir_name
         e["ok"] += rec["status"] == "OK"
+        e["valid"] = e.get("valid", 0) + int(bool(rec.get("assessment_valid")))
     meta_models = list(seen.values())
+    vendor_reliability = _vendor_validity_reliability(results)
     meta = {"prompt_sha256": fp.prompt_sha256, "prompt_sha8": fp.prompt_sha8,
             "fixtures_dir": (str(Path(fixtures_dir).resolve()) if fixtures_dir else None),
-            "panel": panel.to_dict(), "models": meta_models, "ts_utc": utc_now_iso()}
+            "panel": panel.to_dict(), "models": meta_models, "ts_utc": utc_now_iso(),
+            "vendor_reliability": vendor_reliability}
     write_json(ws.run_meta, meta)
     return meta
+
+
+def _vendor_validity_reliability(results: list[tuple[tuple, dict]]) -> dict:
+    by_vendor: dict[str, list[dict]] = {}
+    for (_prov, _pname, vendor, _idx, _k), rec in results:
+        family = vendor or rec.get("vendor") or rec.get("model_id")
+        by_vendor.setdefault(family, []).append(rec)
+    out = {}
+    for vendor in sorted(by_vendor):
+        recs = by_vendor[vendor]
+        k = len(recs)
+        valid_n = sum(1 for rec in recs if rec.get("assessment_valid"))
+        out[vendor] = {
+            "k": k,
+            "vendor_validity_pass_hat_k": 1.0 if k > 0 and valid_n == k else 0.0,
+            "mean_validity_rate": round((valid_n / k) if k else 0.0, 6),
+        }
+    return out
 
 
 def load_runs(ws: Workspace, prompt_sha8: str | None = None) -> list[dict]:
@@ -222,5 +247,10 @@ def load_runs(ws: Workspace, prompt_sha8: str | None = None) -> list[dict]:
             rec = read_json(f)
             rec["_path"] = str(f)
             rec["_model_dir"] = mdir.name
+            if "assessment_valid" not in rec:
+                if rec.get("status") == "ERROR" or not rec.get("response_raw"):
+                    rec["assessment_valid"] = False
+                else:
+                    rec["assessment_valid"] = bool(assess(rec["response_raw"], schema=None).valid)
             recs.append(rec)
     return recs
