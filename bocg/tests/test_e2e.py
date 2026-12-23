@@ -38,7 +38,7 @@ def test_end_to_end_fixture_pipeline(tmp_path):
         r = _cli(s, w)
         assert r.exit_code == 0, f"{s}: {r.output}\n{r.exception}"
     rep = json.loads((w / "gates_report.json").read_text())
-    assert rep["all_pass"] and len(rep["gates"]) == 10
+    assert rep["all_pass"] and len(rep["gates"]) == 11
     sha8 = json.loads((w / "run_meta.json").read_text())["prompt_sha8"]
     b = w / "bundle" / f"bocg-bundle-{sha8}-20250101"
     for f in ["prompt.txt", "system.txt", "prompt.sha256", "schema.json", "aliases.yaml", "aliases.sha256",

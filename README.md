@@ -7,6 +7,8 @@ derived corpus machine-verifiable by a party who never sees the source material.
 `live-run-20261019/` is the current regeneration: 25 business areas from two eligible model families, with every attempt retained. The four-vendor requirement is not met; this release is provisional. The earlier five-vendor run remains in `live-run-20260826/`.
 It is **provisional** — the anchor-corroboration gate has not been satisfied. On 2026-11-04, `claude-fable-5-1` (agent) checked 31 regulatory (A1) anchors for the six ISDA-adjacent areas: 24 VERIFIED, 4 PARTIAL, 3 REFUTED. A subsequent OpenAI GPT-6 Astra Pro agent source check refuted nine further occurrences of the same incorrect citations. On 2026-11-27 an agent check of the six named 10-K filings resolved the A2 segment anchors: 59 VERIFIED, 5 PARTIAL and 25 still UNVERIFIED where the filing tables could not be reached. On 2026-11-28 a practitioner review of terminality tasks and a cost-range check against the named filings resolved the A4 seat rows of seven areas: 3 VERIFIED, 3 PARTIAL and 1 still UNVERIFIED. The ledger now contains 86 VERIFIED, 12 PARTIAL, 12 REFUTED and 181 UNVERIFIED rows. Two of the 25 areas are fully corroborated: `clearing_settlement_custody` and `repo_secfin_collateral`. The other 23 are not, so G6 still fails. See the [A2 filing check](docs/corroboration-a2-filings-2026-11-27.md) and the [A4 review](docs/corroboration-a4-review-2026-11-28.md).
 
+Each performed ledger check is tagged with a stable ID, a division key from the pinned v0.7.0 release and a layer (agent public-source checks L3, practitioner review L5) in the [check inventory](reference/check-inventory.v1.json); the [coverage summary](reference/division-coverage-summary.v1.json) and [four-eyes-only backlog](reference/division-coverage-backlog.v1.json) are rebuilt from it (`python3 tools/build_check_inventory.py --check`). No division is four-eyes-only; 18 of 25 carry automated coverage only. The CB-DIV gate in `python3 tools/gate_conformance.py` fails closed on invalid mappings or totals and emits run evidence binding the release pin and digests. Record: [CB-DIV, 22 Dec](docs/cb-div-record-2026-12-22.md).
+
 The grid is a model-consensus prior, not a validated map. `docs/downstream-evidence.md` records how its division keys
 have been exercised by a preregistered downstream evaluation lane; those results are calibration evidence from a private
 corpus (one institution, not released) and are not validation of the grid.
@@ -134,6 +136,72 @@ lat keygen --out examiner.key
 lat verify --mode examiner --package pkg-P001 --vault vault --sample 50 --seed 7 --examiner-key examiner.key --gazetteers gazetteers
 ```
 Point LAT at the real corpus by replacing `lat fixtures generate` with your own `docs/` + `gazetteers/`; import the existing BTC-anchored hash set with `lat manifest build --import-v0 <hashes.txt>`.
+
+## Conformance gates: check-in, CI and release (#103)
+
+The registered gates in `tools/gate_conformance.py` run in three places with
+the same code: at check-in (pre-commit), on every push and pull request (CI),
+and before publication (`tools/gate_conformance.py` on the target commit in
+the Release workflow).
+
+```bash
+pip install 'jsonschema[format-nongpl]' PyYAML   # gate dependencies
+python3 tools/gate_conformance.py                # all gates (validation, release)
+python3 tools/gate_conformance.py --list-gates    # registered gate IDs, JSON
+python3 tools/gate_conformance.py --only CB-DIV  # exactly these gates
+```
+
+Check-in enforcement (install once per checkout):
+
+```bash
+pip install pre-commit && pre-commit install
+```
+
+The hook (`tools/pre_commit_gates.py`, wired by `.pre-commit-config.yaml`)
+runs the gates that apply to the changed files — e.g. `cells/*.json` runs the
+S3 cell gates, `CONFORMANCE.md` runs S3-G4, the check inventory and coverage
+summary run CB-DIV, `tools/gate_conformance.py` itself byte-compiles and runs
+the aggregate. A rejection lists the gate ID, the invariant, up to 50
+offending item IDs and the total/checked/failed counts.
+
+In CI (`.github/workflows/gates.yml`, no path filters) every registered gate
+runs as its own `gate/<ID>` check. `gate/presence` then fails unless every
+registered gate has a green check run for the current head revision —
+missing, skipped, cancelled, neutral, stale or failed results all fail.
+`gate/pr-corrections` requires every CHANGES_REQUESTED review and resolved
+review thread on a PR to be mapped to a control ID and a layer
+(L1 structure, L2 reconciliation, L3 controls, L4 rubric, L5 human review)
+under `## Corrections and layers` in the PR body:
+
+```
+## Corrections and layers
+
+- review <REVIEW-ID>: control S3-G1, layer L1 structure
+- thread <THREAD-ID>: control CB-DIV, layer L3 controls
+```
+
+A gate override is named, off by default and limited to one run: declare it
+in the PR body under `## Overrides`, bound to one head revision — the gate
+must still run and fail for that head; `gate/presence` then reports it as
+OVERRIDDEN with attribution and reason, never as PASS, and it never covers a
+missing, skipped, cancelled or neutral check. (For a local single execution,
+CB-DIV keeps `--override-reason` + `--override-by`.)
+
+```
+## Overrides
+
+- gate: S3-G1
+  head: <full 40-character SHA the override applies to>
+  by: <who accepted the risk>
+  reason: <why>
+```
+
+The owner settings for `main` — required checks (every `gate/<ID>`,
+`gate/presence`, `gate/pr-corrections`, the catalogue/concepts reproduction
+jobs and both test suites), up-to-date branches, stale-approval dismissal,
+last-push approval, administrators included, no bypass, direct pushes, force
+pushes or deletion — are recorded with the exact API payload in
+`docs/owner-settings.md`.
 
 ## Known deviations from spec (documented in each package README)
 - BOCG: the frozen prompt's own negative instructions contain "under-served"; an explicit allowlist of those sentences is stripped before G1/G8 scanning (otherwise the spec's own prompt could never pass its own gate).

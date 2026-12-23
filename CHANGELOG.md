@@ -2,6 +2,26 @@
 
 ## Unreleased
 
+- Gates enforced at check-in and on every pull request to main (#103). The 41
+  registered gate IDs in `tools/gate_conformance.py` (S3-G1..S5-G10, S7-G1..G7,
+  S8-G1..G4, S9-G1..G7, S10-G1, CB-DIV) are individually runnable with
+  `--only <ID>` and listed by `--list-gates`; the zero-argument aggregate run
+  (validation, release) is unchanged. `.github/workflows/gates.yml` runs each
+  registered gate as its own `gate/<ID>` check with no path filters, then
+  `gate/presence` fails unless every registered gate has a green check run
+  for the current head (missing, skipped, cancelled, neutral, stale or failed
+  all fail) and `gate/pr-corrections` requires every CHANGES_REQUESTED review
+  and resolved review thread to be mapped to a control ID and layer under
+  'Corrections and layers' in the PR body. `.pre-commit-config.yaml` +
+  `tools/pre_commit_gates.py` run the applicable registered gates on changed
+  files at check-in (same validators), reporting gate ID, invariant, first 50
+  item IDs and total/checked/failed counts. Overrides are named, off by
+  default and single-run: PR-body declarations validated by `gate/presence`
+  (reported OVERRIDDEN with attribution and reason, never PASS), plus the
+  existing CB-DIV CLI flags. Branch protection for main is recorded in
+  `docs/owner-settings.md`; drill evidence in
+  `docs/gate-enforcement-record-2026-12-22.md`.
+
 - Financial-work context 0.2.0 (draft). `corporate_actions` is added as an area
   by owner ruling of 21 Dec 2026, marked `model_consensus: false`, with no
   snapshot binding. A consumer placement may now state the product its subject
@@ -26,6 +46,19 @@
   fully corroborated areas. Ledger totals: 86 VERIFIED, 12 PARTIAL, 12
   REFUTED, 181 UNVERIFIED. G6 still fails for the other 23 areas. Record:
   `docs/corroboration-a4-review-2026-11-28.md`.
+- CB-DIV check inventory (22 Dec). Every performed check in the ledger is
+  tagged with a stable ID, a division key from the pinned v0.7.0 release and
+  a layer (agent public-source checks L3, practitioner review L5): 136 checks
+  across the 25 divisions, 129 L3 and 7 L5. No division is four-eyes-only, so
+  the cheaper-control backlog is empty; 18 divisions carry automated coverage
+  only and no four-eyes review. The CB-DIV gate in `tools/gate_conformance.py`
+  fails closed on invalid mappings, inconsistent totals, missing evidence,
+  unreadable inputs or timeouts, and emits run evidence binding the release
+  pin, digests, status and duration. Artifacts:
+  `reference/check-inventory.v1.json`,
+  `reference/division-coverage-summary.v1.json`,
+  `reference/division-coverage-backlog.v1.json`. Record:
+  `docs/cb-div-record-2026-12-22.md`.
 - A2 filing check of the `live-run-20261019` ledger (27 Nov). The 89 A2 segment
   rows cite six 10-K filings; an agent matched each printed line-item label.
   59 rows are VERIFIED, 5 PARTIAL (different printed form) and 25 remain

@@ -1,0 +1,583 @@
+{
+  "schema": "bocg.division-coverage-summary/v1",
+  "generated_from": {
+    "run_dir": "live-run-20261019",
+    "ledger_path": "live-run-20261019/corroboration.csv",
+    "ledger_sha256": "446ff4110680aebfe4a07a0b98be476f0a06a943ebe09d991534e87086a1e041",
+    "ledger_rows": 291,
+    "release_tag": "v0.7.0",
+    "release_manifest_sha256": "a301e598be8c7c9e53198bc2ae740057411ea7a1515658dfa3f2f99e43cba4a6"
+  },
+  "check_inventory_path": "reference/check-inventory.v1.json",
+  "check_rule": "A ledger row is a check when checked_by is non-empty or status is not UNVERIFIED. Rows with an empty checked_by and status UNVERIFIED were never checked and are not checks.",
+  "layer_rule": "A check whose checked_by names a practitioner reviewer (case-insensitive substring 'practitioner') is L5 four-eyes review, including rows co-credited to an agent. Every other check names an agent executing a public-source corroboration, a deterministic control check, so it is L3. No current ledger row maps to L1, L2 or L4.",
+  "layers": [
+    "L1",
+    "L2",
+    "L3",
+    "L4",
+    "L5"
+  ],
+  "layer_names": {
+    "L1": "structure",
+    "L2": "item reconciliation",
+    "L3": "control checks",
+    "L4": "rubric",
+    "L5": "four-eyes review"
+  },
+  "counts": {
+    "pinned_divisions": 25,
+    "zero_check_divisions": 0,
+    "divisions_with_checks": 25,
+    "four_eyes_only_divisions": 0,
+    "automated_only_divisions": 18,
+    "four_eyes_and_automated_divisions": 7,
+    "total_checks": 136,
+    "checks_by_layer": {
+      "L1": 0,
+      "L2": 0,
+      "L3": 129,
+      "L4": 0,
+      "L5": 7
+    }
+  },
+  "zero_check_divisions": [],
+  "divisions": [
+    {
+      "division_key": "buyside_portfolio_management",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 4,
+      "review_coverage": 0,
+      "automated_coverage": 4,
+      "check_ids": [
+        "chk-buyside_portfolio_management-a2-24b565f2518a",
+        "chk-buyside_portfolio_management-a2-726776af7116",
+        "chk-buyside_portfolio_management-a2-a92f597d7272",
+        "chk-buyside_portfolio_management-a2-dec1d1aa3a9d"
+      ]
+    },
+    {
+      "division_key": "buyside_trading_execution",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 3,
+      "review_coverage": 1,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-buyside_trading_execution-a1-aff9ff434322",
+        "chk-buyside_trading_execution-a2-1c16ba75989d",
+        "chk-buyside_trading_execution-a4-6f5c11048b24"
+      ]
+    },
+    {
+      "division_key": "clearing_settlement_custody",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 4,
+      "review_coverage": 1,
+      "automated_coverage": 3,
+      "check_ids": [
+        "chk-clearing_settlement_custody-a1-536cd84c3e3b",
+        "chk-clearing_settlement_custody-a1-fda3b49e25b0",
+        "chk-clearing_settlement_custody-a2-0ca41aac0aa1",
+        "chk-clearing_settlement_custody-a4-2ab26a53d93f"
+      ]
+    },
+    {
+      "division_key": "commodities_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 8,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 8,
+      "review_coverage": 0,
+      "automated_coverage": 8,
+      "check_ids": [
+        "chk-commodities_trading-a1-76be29f25de2",
+        "chk-commodities_trading-a1-a98799773cd0",
+        "chk-commodities_trading-a2-181bee102c75",
+        "chk-commodities_trading-a2-6811a7599bca",
+        "chk-commodities_trading-a2-930c3d4d0993",
+        "chk-commodities_trading-a2-da346d77f58a",
+        "chk-commodities_trading-a2-e47b3118d0c7",
+        "chk-commodities_trading-a2-f4c916e89bf3"
+      ]
+    },
+    {
+      "division_key": "credit_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 21,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 21,
+      "review_coverage": 0,
+      "automated_coverage": 21,
+      "check_ids": [
+        "chk-credit_trading-a1-0166f6dca6ab",
+        "chk-credit_trading-a1-01cf9922943f",
+        "chk-credit_trading-a1-1155d615191d",
+        "chk-credit_trading-a1-17a5f2a4f204",
+        "chk-credit_trading-a1-33f2a9f7b6ac",
+        "chk-credit_trading-a1-465aa607385d",
+        "chk-credit_trading-a1-4de2a6c4eebc",
+        "chk-credit_trading-a1-6d6c1c147fb1",
+        "chk-credit_trading-a1-77edef211057",
+        "chk-credit_trading-a1-7e6abd378d0b",
+        "chk-credit_trading-a1-e236a4d15567",
+        "chk-credit_trading-a1-e805761a80d3",
+        "chk-credit_trading-a1-fc6ab5123ef2",
+        "chk-credit_trading-a2-2e0b35174e6c",
+        "chk-credit_trading-a2-3cdaebbccb00",
+        "chk-credit_trading-a2-7b3dde0d474a",
+        "chk-credit_trading-a2-88098c8efa19",
+        "chk-credit_trading-a2-b0740ff598f4",
+        "chk-credit_trading-a2-c43a0ce0245d",
+        "chk-credit_trading-a2-c82146f4a532",
+        "chk-credit_trading-a2-d9fada7cd6ce"
+      ]
+    },
+    {
+      "division_key": "dcm_origination",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-dcm_origination-a2-20503ecc7d43",
+        "chk-dcm_origination-a2-a93407e30450"
+      ]
+    },
+    {
+      "division_key": "ecm_origination",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-ecm_origination-a2-3ffc95120d54",
+        "chk-ecm_origination-a2-b67f662df8c5"
+      ]
+    },
+    {
+      "division_key": "em_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 4,
+      "review_coverage": 0,
+      "automated_coverage": 4,
+      "check_ids": [
+        "chk-em_trading-a2-3015bbf9ada1",
+        "chk-em_trading-a2-61ec9f5c254b",
+        "chk-em_trading-a2-bf6d7dce4a91",
+        "chk-em_trading-a2-c3819363914f"
+      ]
+    },
+    {
+      "division_key": "equities_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 8,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 8,
+      "review_coverage": 0,
+      "automated_coverage": 8,
+      "check_ids": [
+        "chk-equities_trading-a1-b98de375ccdb",
+        "chk-equities_trading-a2-02f628157e82",
+        "chk-equities_trading-a2-11ed94f6b20d",
+        "chk-equities_trading-a2-8e433d02bc6b",
+        "chk-equities_trading-a2-8e9fc32bba7f",
+        "chk-equities_trading-a2-b1faf66386d7",
+        "chk-equities_trading-a2-b316e9523149",
+        "chk-equities_trading-a2-b93e8eb6deb5"
+      ]
+    },
+    {
+      "division_key": "equity_derivatives_structured",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 6,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 6,
+      "review_coverage": 0,
+      "automated_coverage": 6,
+      "check_ids": [
+        "chk-equity_derivatives_structured-a2-0a72e6755901",
+        "chk-equity_derivatives_structured-a2-b287b560b6f5",
+        "chk-equity_derivatives_structured-a2-d466cde1fa90",
+        "chk-equity_derivatives_structured-a2-e51c178e5302",
+        "chk-equity_derivatives_structured-a2-eeb3bdfbd658",
+        "chk-equity_derivatives_structured-a2-ff4187eb6a38"
+      ]
+    },
+    {
+      "division_key": "fx_cross_asset_combined",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-fx_cross_asset_combined-a1-b613309c8843",
+        "chk-fx_cross_asset_combined-a2-cce4f021e171"
+      ]
+    },
+    {
+      "division_key": "fx_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 7,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 7,
+      "review_coverage": 0,
+      "automated_coverage": 7,
+      "check_ids": [
+        "chk-fx_trading-a1-b8030fa1f89b",
+        "chk-fx_trading-a2-020d0e1e48f8",
+        "chk-fx_trading-a2-36260bdda7db",
+        "chk-fx_trading-a2-4a626649c45c",
+        "chk-fx_trading-a2-b48d350b3168",
+        "chk-fx_trading-a2-d79586b792c2",
+        "chk-fx_trading-a2-ee7a69d77457"
+      ]
+    },
+    {
+      "division_key": "global_banking_financing",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 2,
+      "review_coverage": 1,
+      "automated_coverage": 1,
+      "check_ids": [
+        "chk-global_banking_financing-a2-52150dc66ad7",
+        "chk-global_banking_financing-a4-8dfc22aa9ac0"
+      ]
+    },
+    {
+      "division_key": "global_financing_capital_markets",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 1,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 1,
+      "review_coverage": 0,
+      "automated_coverage": 1,
+      "check_ids": [
+        "chk-global_financing_capital_markets-a2-61d60697df93"
+      ]
+    },
+    {
+      "division_key": "leveraged_finance_loan_capital_markets",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-leveraged_finance_loan_capital_markets-a2-4cbffcc9f9dc",
+        "chk-leveraged_finance_loan_capital_markets-a2-529be1b82ce2"
+      ]
+    },
+    {
+      "division_key": "listed_derivatives_client_clearing",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 7,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 8,
+      "review_coverage": 1,
+      "automated_coverage": 7,
+      "check_ids": [
+        "chk-listed_derivatives_client_clearing-a1-15a0658384dc",
+        "chk-listed_derivatives_client_clearing-a1-7c1c94280d22",
+        "chk-listed_derivatives_client_clearing-a1-c92ab7a8d332",
+        "chk-listed_derivatives_client_clearing-a1-e98b4a2c47bb",
+        "chk-listed_derivatives_client_clearing-a2-7b9e01ef9144",
+        "chk-listed_derivatives_client_clearing-a2-965569e217c4",
+        "chk-listed_derivatives_client_clearing-a2-e20503d7cf60",
+        "chk-listed_derivatives_client_clearing-a4-a92cf0bd12af"
+      ]
+    },
+    {
+      "division_key": "market_risk_management",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 3,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 3,
+      "review_coverage": 0,
+      "automated_coverage": 3,
+      "check_ids": [
+        "chk-market_risk_management-a2-2b0083d1718e",
+        "chk-market_risk_management-a2-925af0a1fdcc",
+        "chk-market_risk_management-a2-c474ee251021"
+      ]
+    },
+    {
+      "division_key": "prime_brokerage_financing",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 9,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 9,
+      "review_coverage": 0,
+      "automated_coverage": 9,
+      "check_ids": [
+        "chk-prime_brokerage_financing-a2-091e5006cb4a",
+        "chk-prime_brokerage_financing-a2-1f28dd9df1e7",
+        "chk-prime_brokerage_financing-a2-481776ca516f",
+        "chk-prime_brokerage_financing-a2-4a49df92e8ea",
+        "chk-prime_brokerage_financing-a2-b590f381a2b5",
+        "chk-prime_brokerage_financing-a2-b5fee9670503",
+        "chk-prime_brokerage_financing-a2-c391e7b38919",
+        "chk-prime_brokerage_financing-a2-d736fd449d57",
+        "chk-prime_brokerage_financing-a2-e690c13d1011"
+      ]
+    },
+    {
+      "division_key": "rates_fx_combined",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-rates_fx_combined-a1-d7c222e19e37",
+        "chk-rates_fx_combined-a2-29fd7cb4a76d"
+      ]
+    },
+    {
+      "division_key": "rates_trading",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 7,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 7,
+      "review_coverage": 0,
+      "automated_coverage": 7,
+      "check_ids": [
+        "chk-rates_trading-a1-6287101f980e",
+        "chk-rates_trading-a1-9ab964dcbf24",
+        "chk-rates_trading-a2-139c013d6fe7",
+        "chk-rates_trading-a2-31d777e98e46",
+        "chk-rates_trading-a2-cc294c60f9d4",
+        "chk-rates_trading-a2-edecfbe14455",
+        "chk-rates_trading-a2-fcbedf17e497"
+      ]
+    },
+    {
+      "division_key": "regulatory_reporting_conduct_compliance",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 5,
+      "review_coverage": 1,
+      "automated_coverage": 4,
+      "check_ids": [
+        "chk-regulatory_reporting_conduct_compliance-a1-050b73ef2c0a",
+        "chk-regulatory_reporting_conduct_compliance-a1-0a21dde860f9",
+        "chk-regulatory_reporting_conduct_compliance-a1-97b44d05c3b5",
+        "chk-regulatory_reporting_conduct_compliance-a2-4741194dc246",
+        "chk-regulatory_reporting_conduct_compliance-a4-5cf301f960d7"
+      ]
+    },
+    {
+      "division_key": "repo_secfin_collateral",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 10,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 11,
+      "review_coverage": 1,
+      "automated_coverage": 10,
+      "check_ids": [
+        "chk-repo_secfin_collateral-a1-1708914550f3",
+        "chk-repo_secfin_collateral-a1-342c73cd7cc7",
+        "chk-repo_secfin_collateral-a1-5454ba86b58c",
+        "chk-repo_secfin_collateral-a1-5710b3d3ced3",
+        "chk-repo_secfin_collateral-a1-b5e3108f2e15",
+        "chk-repo_secfin_collateral-a1-f9c23dac32ef",
+        "chk-repo_secfin_collateral-a2-220608f02f3d",
+        "chk-repo_secfin_collateral-a2-2fedaa14d8b8",
+        "chk-repo_secfin_collateral-a2-415bed0f2128",
+        "chk-repo_secfin_collateral-a2-b7712431d5a6",
+        "chk-repo_secfin_collateral-a4-27ea2e49b50e"
+      ]
+    },
+    {
+      "division_key": "securitised_products",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 8,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 8,
+      "review_coverage": 0,
+      "automated_coverage": 8,
+      "check_ids": [
+        "chk-securitised_products-a2-3ba488448c96",
+        "chk-securitised_products-a2-42ecbbbdc16a",
+        "chk-securitised_products-a2-7b416afeaf3b",
+        "chk-securitised_products-a2-95f003fe2498",
+        "chk-securitised_products-a2-b1280b1e853d",
+        "chk-securitised_products-a2-cc37aa7b1c10",
+        "chk-securitised_products-a2-cd1b58491233",
+        "chk-securitised_products-a2-d4b2db094c62"
+      ]
+    },
+    {
+      "division_key": "sellside_research",
+      "coverage": "automated_only",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 2,
+        "L4": 0,
+        "L5": 0
+      },
+      "total_checks": 2,
+      "review_coverage": 0,
+      "automated_coverage": 2,
+      "check_ids": [
+        "chk-sellside_research-a2-68bc167c5839",
+        "chk-sellside_research-a2-82a5f5628661"
+      ]
+    },
+    {
+      "division_key": "trade_lifecycle_operations",
+      "coverage": "four_eyes_and_automated",
+      "layers": {
+        "L1": 0,
+        "L2": 0,
+        "L3": 4,
+        "L4": 0,
+        "L5": 1
+      },
+      "total_checks": 5,
+      "review_coverage": 1,
+      "automated_coverage": 4,
+      "check_ids": [
+        "chk-trade_lifecycle_operations-a1-34f3a26ba4b9",
+        "chk-trade_lifecycle_operations-a1-5038bb292495",
+        "chk-trade_lifecycle_operations-a1-e2a5047353d7",
+        "chk-trade_lifecycle_operations-a2-b2273b416164",
+        "chk-trade_lifecycle_operations-a4-18ea05e12f44"
+      ]
+    }
+  ]
+}

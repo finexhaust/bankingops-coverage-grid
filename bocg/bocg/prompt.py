@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from importlib import resources
 from pathlib import Path
 
-from .util import sha256_bytes, sha256_text
+from .util import normalize_scan_text, sha256_bytes, sha256_text
 
 DEFAULT_PARAMS = {"THRESHOLD_USD": 200000, "CURRENCY": "USD", "AS_OF_YEAR": 2025}
 PLACEHOLDERS = ("{THRESHOLD_USD}", "{CURRENCY}", "{AS_OF_YEAR}")
@@ -143,7 +143,8 @@ def find_hashed(text: str, entries: list[str]) -> list[dict]:
 
 def find_forbidden(text: str, tokens: list[str] | None = None, apply_allowlist: bool = True) -> list[dict]:
     """Return [{token, count, sample}] for every forbidden token present in text (after allowlist stripping)."""
-    scan = strip_allowlisted(text) if apply_allowlist else text
+    scan = normalize_scan_text(text)
+    scan = strip_allowlisted(scan) if apply_allowlist else scan
     entries = tokens if tokens is not None else forbidden_tokens()
     hits = []
     for tok in entries:

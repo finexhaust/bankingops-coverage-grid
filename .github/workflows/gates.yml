@@ -1,20 +1,139 @@
 name: gates
 on: [push, pull_request]
+
+permissions:
+  contents: read
+  actions: read
+  checks: read
+  pull-requests: read
+
 jobs:
-  gates:
+  # One registry job computes the gate matrix from the tree being tested, so
+  # a gate added to tools/gate_conformance.py becomes its own gate/<ID> check
+  # without touching this file. No path filters anywhere: every push and
+  # every PR runs every gate over the full tree.
+  registry:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.gates.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install PyYAML
+      - id: gates
+        run: |
+          set -euo pipefail
+          matrix=$(python3 tools/gate_conformance.py --list-gates | \
+            python3 -c 'import json,sys; print(json.dumps({"gate": [g["id"] for g in json.load(sys.stdin)]}))')
+          echo "matrix=$matrix" >> "$GITHUB_OUTPUT"
+
+  gate:
+    needs: registry
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJson(needs.registry.outputs.matrix) }}
+    name: gate/${{ matrix.gate }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install 'jsonschema[format-nongpl]' PyYAML
+      - name: Run gate ${{ matrix.gate }}
+        run: python3 tools/gate_conformance.py --only ${{ matrix.gate }}
+
+  # Every registered gate must have a green check run for the current head
+  # revision. Missing, skipped, cancelled, neutral, stale or failed results
+  # all fail; only a failed-for-this-head gate with a valid single-run
+  # override declared in the PR body is reported OVERRIDDEN, never PASS.
+  presence:
+    name: gate/presence
+    needs: gate
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install PyYAML
+      - run: python3 tools/gate_presence.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          # On pull_request events the check runs attach to the PR head SHA,
+          # not the merge SHA github.sha names.
+          GITHUB_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+
+  # Every CHANGES_REQUESTED review and every resolved review thread on a PR
+  # must be mapped to a control ID and layer under 'Corrections and layers'
+  # in the PR body. On non-PR events the job exists and passes with a note,
+  # so gate/presence and branch protection can require it.
+  pr-corrections:
+    name: gate/pr-corrections
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install PyYAML
+      - name: Check corrections and layers
+        if: github.event_name == 'pull_request'
+        run: python3 tools/pr_corrections.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+      - name: Note non-PR event
+        if: github.event_name != 'pull_request'
+        run: echo "gate/pr-corrections applies only to pull requests; nothing to check on a ${{ github.event_name }} event."
+
+  operating-catalogue:
+    name: Operating reference catalogue reproduces
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install 'jsonschema[format-nongpl]' PyYAML
+      - run: python3 tools/build_operating_catalogue.py --check
+
+  task-concepts:
+    name: Task concepts reproduce
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install 'jsonschema[format-nongpl]' PyYAML
+      - run: python3 tools/build_task_concepts.py --check
+
+  bocg-tests:
+    name: BOCG test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: pip install 'jsonschema[format-nongpl]' PyYAML pytest
-      - name: SPEC-03 gates (cells, deny, conformance)
-        run: python3 tools/gate_conformance.py
-      - name: Operating reference catalogue reproduces
-        run: python3 tools/build_operating_catalogue.py --check
-      - name: Task concepts reproduce
-        run: python3 tools/build_task_concepts.py --check
-      - name: BOCG test suite
-        run: pip install -e bocg && (cd bocg && pytest -q)
-      - name: LAT test suite
-        run: pip install -e lat && (cd lat && pytest -q)
+      - run: pip install -e bocg && (cd bocg && pytest -q)
+
+  lat-tests:
+    name: LAT test suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install 'jsonschema[format-nongpl]' PyYAML pytest
+      - run: pip install -e lat && (cd lat && pytest -q)

@@ -21,7 +21,7 @@ from .crypto import commitment
 from .encoding import canonical_json, pretty_json, sha256_hex
 from .holdout import near_dups_against_sketches
 from .lineage import check_lineage
-from .manifest import utc_now, verify_manifest
+from .manifest import holdout_tracks_conflict, utc_now, verify_manifest
 from .models import MODE_SYNTHESISE, REDACT
 from .pkgio import Package
 from .ratios import compute_ratios
@@ -49,6 +49,16 @@ def _overall(checks: list[Check]) -> str:
 
 # =============================================================================== buyer V1..V7
 
+def promotion_holdout_conflict(manifest: Optional[dict], meta: Optional[dict] = None) -> bool:
+    manifest = manifest or {}
+    meta = meta or {}
+    gating = meta.get("gating_holdout_id") or manifest.get("gating_holdout_id") or meta.get("holdout_id")
+    companion = meta.get("companion_anchor_holdout_id")
+    if companion is None:
+        companion = manifest.get("companion_anchor_holdout_id")
+    return holdout_tracks_conflict(gating, companion)
+
+
 def v1_manifest(pkg: Package) -> Check:
     m, sha = pkg.manifest()
     if m is None:
@@ -56,9 +66,19 @@ def v1_manifest(pkg: Package) -> Check:
     r = verify_manifest(m, sha, pkg.anchor())
     roots = pkg.load_roots() if pkg.exists("roots.json") else {"docs": {}}
     missing = sorted(d for d in roots["docs"] if d not in set(m["docs"]))
-    ev = {"n_docs_manifest": r["n_docs"], "sha": r["sha"], "anchor": r["anchor"], "problems": r["problems"],
-          "package_docs_not_in_manifest": missing[:10]}
-    return Check("V1", PASS if r["ok"] and not missing else FAIL, ev)
+    problems = list(r["problems"])
+    meta = pkg.meta or {}
+    gating = meta.get("gating_holdout_id") or m.get("gating_holdout_id") or meta.get("holdout_id")
+    companion = meta.get("companion_anchor_holdout_id")
+    if companion is None:
+        companion = m.get("companion_anchor_holdout_id")
+    conflict = promotion_holdout_conflict(m, meta)
+    if conflict:
+        problems.append("gating_holdout_id reuses companion_anchor_holdout_id")
+    ev = {"n_docs_manifest": r["n_docs"], "sha": r["sha"], "anchor": r["anchor"], "problems": problems,
+          "package_docs_not_in_manifest": missing[:10], "gating_holdout_id": gating,
+          "companion_anchor_holdout_id": companion}
+    return Check("V1", PASS if r["ok"] and not missing and not conflict else FAIL, ev)
 
 
 def v2_roots(pkg: Package) -> Check:
@@ -241,6 +261,9 @@ def v7_vault_absent(pkg: Package) -> Check:
     hc = pkg.holdout_commit()
     if hc:
         known.add(hc.get("items_commit", ""))
+        known.add(hc.get("readout_config_sha256") or "")
+    meta = pkg.meta or {}
+    known.add(meta.get("readout_config_sha256") or "")
     for p in pkg.all_files():
         rel = p.relative_to(pkg.path).as_posix()
         data = p.read_bytes()

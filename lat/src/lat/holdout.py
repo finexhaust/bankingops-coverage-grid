@@ -11,11 +11,13 @@ import regex as re
 from datasketch import MinHash
 
 from .crypto import holdout_commit
-from .encoding import pretty_json
+from .encoding import canonical_json, pretty_json, sha256_hex
 from .manifest import utc_now
 
 NUM_PERM = 64
 NEAR_DUP_THRESHOLD = 0.8
+DEFAULT_MAX_GATE_USES = 10
+DEFAULT_ROTATION_EPOCH = 1
 
 
 def shingles(text: str, k: int = 3) -> set[str]:
@@ -53,15 +55,46 @@ def committed_payload(items: list[dict]) -> list[dict]:
                     "source_doc_ids": sorted(i.get("source_doc_ids", []))} for i in items), key=lambda x: x["item_id"])
 
 
+def readout_config_digest(spec: dict) -> str:
+    return sha256_hex(canonical_json(spec))
+
+
+def _require_int_ge(name: str, value: int, minimum: int) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise ValueError(f"{name} must be an integer >= {minimum}")
+    if value < minimum:
+        raise ValueError(f"{name} must be >= {minimum}")
+    return value
+
+
 def make_commit(holdout_id: str, items: list[dict], nonce_h: Optional[bytes] = None,
-                created_utc: Optional[str] = None) -> tuple[dict, dict]:
+                created_utc: Optional[str] = None, max_gate_uses: int = DEFAULT_MAX_GATE_USES,
+                rotation_epoch: int = DEFAULT_ROTATION_EPOCH,
+                readout_config_sha256: Optional[str] = None,
+                readout_config: Optional[dict] = None,
+                previous_rotation_epoch: Optional[int] = None) -> tuple[dict, dict]:
     """Returns (public commit.json object, secret reveal object)."""
+    max_gate_uses = _require_int_ge("max_gate_uses", max_gate_uses, 1)
+    rotation_epoch = _require_int_ge("rotation_epoch", rotation_epoch, 1)
+    if previous_rotation_epoch is not None:
+        previous_rotation_epoch = _require_int_ge("previous_rotation_epoch", previous_rotation_epoch, 1)
+        if rotation_epoch <= previous_rotation_epoch:
+            raise ValueError("rotation_epoch must be monotonically increasing")
+    if readout_config is not None:
+        digest = readout_config_digest(readout_config)
+        if readout_config_sha256 is not None and readout_config_sha256 != digest:
+            raise ValueError("readout_config_sha256 does not match readout_config")
+        readout_config_sha256 = digest
+    if readout_config_sha256 is not None and not isinstance(readout_config_sha256, str):
+        raise ValueError("readout_config_sha256 must be a string or None")
     nonce_h = nonce_h or os.urandom(32)
     payload = committed_payload(items)
     c = holdout_commit(payload, nonce_h).hex()
     public = {"holdout_id": holdout_id, "items_commit": c, "created_utc": created_utc or utc_now(), "anchor": None,
               "n_items": len(payload), "item_ids": [i["item_id"] for i in payload],
-              "task_minhash": {"num_perm": NUM_PERM, "sketches": [sketch_values(i["task_text"]) for i in payload]}}
+              "task_minhash": {"num_perm": NUM_PERM, "sketches": [sketch_values(i["task_text"]) for i in payload]},
+              "max_gate_uses": max_gate_uses, "rotation_epoch": rotation_epoch,
+              "readout_config_sha256": readout_config_sha256}
     secret = {"holdout_id": holdout_id, "nonce_h": nonce_h.hex(), "items": payload, "items_commit": c}
     return public, secret
 

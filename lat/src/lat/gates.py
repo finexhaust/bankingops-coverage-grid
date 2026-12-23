@@ -8,7 +8,7 @@ from typing import Optional
 
 from .canary import Registry
 from .classes import Gazetteer, TOKEN_RE
-from .holdout import near_dups_against_items
+from .holdout import DEFAULT_MAX_GATE_USES, DEFAULT_ROTATION_EPOCH, near_dups_against_items, readout_config_digest
 from .lineage import check_modes
 from .manifest import utc_now
 from .models import MODE_SYNTHESISE, SourceDoc
@@ -34,6 +34,7 @@ class GateContext:
     gazetteer: Optional[Gazetteer] = None
     detector: Optional[Detector] = None
     holdout_items: Optional[list[dict]] = None   # resolved from vault if None and vault given
+    readout_config_sha256: Optional[str] = None
 
 
 def _holdout_items(pkg: Package, ctx: GateContext) -> Optional[list[dict]]:
@@ -174,6 +175,51 @@ def _parse_ts(s: str) -> Optional[_dt.datetime]:
         return None
 
 
+def _as_int(value, default=None):
+    if value is None:
+        return default
+    if isinstance(value, bool):
+        return default
+    if isinstance(value, int):
+        return value
+    try:
+        return int(value)
+    except (TypeError, ValueError):
+        return default
+
+
+def _pkg_readout_sha256(pkg: Package, ctx: GateContext) -> Optional[str]:
+    if ctx.readout_config_sha256:
+        return ctx.readout_config_sha256
+    meta = pkg.meta or {}
+    if meta.get("readout_config_sha256"):
+        return meta.get("readout_config_sha256")
+    for rel in ("readout_config.json", "holdout/readout_config.json", "inference/readout_config.json"):
+        obj = pkg.read_json(rel)
+        if isinstance(obj, dict):
+            if obj.get("readout_config_sha256"):
+                return obj.get("readout_config_sha256")
+            return readout_config_digest(obj)
+    return None
+
+
+def _gate_use_count(audit_log: list[dict], holdout_id) -> int:
+    seen = set()
+    count = 0
+    for e in audit_log:
+        if e.get("event") not in ("holdout_gate_eval", "release_gate_check"):
+            continue
+        if e.get("holdout_id") != holdout_id:
+            continue
+        eid = e.get("event_id")
+        if eid is not None:
+            if eid in seen:
+                continue
+            seen.add(eid)
+        count += 1
+    return count
+
+
 def g9_holdout(pkg: Package, ctx: GateContext) -> Check:
     c = pkg.holdout_commit()
     if c is None:
@@ -185,10 +231,51 @@ def g9_holdout(pkg: Package, ctx: GateContext) -> Check:
                if e.get("event") == "external_review" or "external_review_ts" in e]
     reviews = [r for r in reviews if r]
     earliest = min(reviews) if reviews else None
-    ok = created is not None and (earliest is None or created < earliest)
-    return Check("G9", PASS if ok else FAIL, {"holdout_created_utc": c.get("created_utc"),
-                                             "earliest_external_review_ts": earliest.isoformat() if earliest else None,
-                                             "n_external_reviews": len(reviews)})
+    temporal_ok = created is not None and (earliest is None or created < earliest)
+    holdout_id = c.get("holdout_id")
+    legacy_budget_defaulted = "max_gate_uses" not in c or c.get("max_gate_uses") is None
+    max_gate_uses = _as_int(c.get("max_gate_uses"), DEFAULT_MAX_GATE_USES if legacy_budget_defaulted else None)
+    if max_gate_uses is None:
+        max_gate_uses = 0
+    rotation_epoch = _as_int(c.get("rotation_epoch"), DEFAULT_ROTATION_EPOCH)
+    if rotation_epoch is None or rotation_epoch < 1:
+        rotation_epoch = DEFAULT_ROTATION_EPOCH
+    gate_use_count = _gate_use_count(ctx.audit_log, holdout_id)
+    remaining_budget = max_gate_uses - gate_use_count
+    budget_invalid = max_gate_uses <= 0
+    budget_exhausted = (not budget_invalid) and gate_use_count >= max_gate_uses
+    warn_threshold = max(1, max_gate_uses // 5) if max_gate_uses > 0 else 1
+    if budget_invalid or budget_exhausted or remaining_budget <= 0:
+        selection_bias_status = "EXHAUSTED"
+    elif remaining_budget <= warn_threshold:
+        selection_bias_status = "WARN_ROTATE_SOON"
+    else:
+        selection_bias_status = "OK"
+    commit_readout = c.get("readout_config_sha256")
+    pkg_readout_sha256 = _pkg_readout_sha256(pkg, ctx)
+    both_readouts = bool(pkg_readout_sha256) and bool(commit_readout)
+    readout_parity_ok = (not both_readouts) or (pkg_readout_sha256 == commit_readout)
+    reasons = []
+    if not temporal_ok:
+        reasons.append("HOLDOUT_TEMPORAL_ORDER")
+    if budget_invalid or budget_exhausted:
+        reasons.append("HOLDOUT_BUDGET_EXHAUSTED")
+    if not readout_parity_ok:
+        reasons.append("READOUT_CONFIG_MISMATCH")
+    evidence = {"holdout_id": holdout_id, "rotation_epoch": rotation_epoch, "gate_use_count": gate_use_count,
+                "max_gate_uses": max_gate_uses, "remaining_budget": remaining_budget,
+                "selection_bias_status": selection_bias_status, "readout_parity_ok": readout_parity_ok,
+                "holdout_created_utc": c.get("created_utc"),
+                "earliest_external_review_ts": earliest.isoformat() if earliest else None,
+                "n_external_reviews": len(reviews), "pkg_readout_sha256": pkg_readout_sha256,
+                "readout_config_sha256": commit_readout}
+    if legacy_budget_defaulted:
+        evidence["legacy_budget_defaulted"] = True
+    if reasons:
+        evidence["reasons"] = reasons
+        evidence["reason"] = reasons[0]
+    ok = temporal_ok and not budget_invalid and not budget_exhausted and readout_parity_ok
+    return Check("G9", PASS if ok else FAIL, evidence)
 
 
 GATES = [g1_leakage, g2_canary, g3_manifest, g4_class_floor, g5_residual, g6_vault, g7_mode, g8_determinism, g9_holdout]
