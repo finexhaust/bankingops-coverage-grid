@@ -38,6 +38,7 @@ The benchmark that sits in the seller's own cell is the **PB-Ops Eval**; it is d
 [SPEC-10](specs/SPEC-10-financial-work-context.md) widens BOCG's reference model
 with a shared institutional-finance root, five proposed domains and nine
 optional capability descriptors. The [context catalogue](reference/financial-work-context.v1.json)
+adds corporate actions by owner ruling, not model consensus, and
 retains all 48 distinct area keys across the historical 42-area and current
 25-area generations, including historical-only M&A. It preserves each source
 binding; absence from a later run never silently retires an area. The context

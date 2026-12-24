@@ -3,7 +3,7 @@
   "version": "1.1.0",
   "optional_context": {
     "catalogue_path": "reference/financial-work-context.v1.json",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "version_source": "reference/financial-work-context-proposals.v1.json",
     "status": "PROPOSED",
     "placement_schema_path": "specs/financial-work-placement.schema.json",

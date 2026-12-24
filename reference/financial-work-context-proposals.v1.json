@@ -1,6 +1,6 @@
 {
   "schema": "bocg.financial-work-context-proposals/v1",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "status": "PROPOSED",
   "method": {
     "basis": "owner_requested_model_assisted_context_proposal",
@@ -514,6 +514,38 @@
         "domain:risk_control"
       ],
       "basis": "Proposed contextual grouping of the existing public area name and its recorded aliases; no occurrence or competence is inferred."
+    }
+  },
+  "owner_ruled_areas": {
+    "corporate_actions": {
+      "label": "corporate actions",
+      "scope": "Capture an issuer event on a security, establish who is entitled, obtain and send any election, and post the resulting cash or securities.",
+      "includes": [
+        "dividends",
+        "coupons",
+        "elections",
+        "rights"
+      ],
+      "office": "back",
+      "product": [
+        "multi"
+      ],
+      "domains": [
+        "domain:operations_servicing"
+      ],
+      "related": [
+        "division:clearing_settlement_custody",
+        "division:custody_asset_servicing",
+        "division:trade_lifecycle_operations"
+      ],
+      "ruling": {
+        "ruled_by": "owner",
+        "ruled_on": "2026-12-21",
+        "model_consensus": false,
+        "statement": "Corporate actions is a function in the BOCG definition.",
+        "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models with readable content that mention it at any level: 7 of 7 on 26 Aug, 2 of 4 on 19 Oct (both excluded from the panel), 5 of 6 on 10 Nov. No eligible model named it in an admitted division title in any run. That count is not a consensus result.",
+        "effect": "Adds a context area only. It changes no matrix, tier, anchor, control point or generation gate."
+      }
     }
   }
 }

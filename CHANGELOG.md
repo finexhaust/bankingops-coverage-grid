@@ -69,6 +69,23 @@
   remains PROPOSED. The citation set is agent-sourced and the regulatory
   mappings are provisional. The release manifest binds the eight cells and
   the accompanying proposal index, provisional citations and draft manifest.
+
+- Financial-work context 0.2.0 (draft). `corporate_actions` is added as an area
+  by owner ruling of 21 Dec 2026, marked `model_consensus: false`, with no
+  snapshot binding. A consumer placement may now state the product its subject
+  concerns. The matrix, tiers, anchors, control points and gates are unchanged.
+
+- `tools/count_stored_run_mentions.py` counts where the stored responses of
+  26 Aug, 19 Oct and 10 Nov mention a function: admitted division titles, seat
+  functions, terminality tasks and rejected candidates. No model call. The
+  `corporate_actions` ruling now cites that count. On 19 Oct, the current
+  taxonomy source, no eligible model mentions corporate actions at any level.
+
+- SPEC-01 section 11 proposes amendment v0.2 (draft, not in force): seat cost
+  is recorded and no longer rejects a division, and every division lists its
+  functions. Draft prompt at `specs/prompts/elicitation.v2-draft.txt`. Prompt
+  `efd90b74`, its assets and every stored run are unchanged.
+
 - A4 practitioner review of the `live-run-20261019` ledger (28 Nov). The owner
   judged the terminality tasks of seven areas as the named practitioner
   reviewer; an agent checked each claimed cost range against the filing it

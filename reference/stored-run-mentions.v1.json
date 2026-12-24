@@ -1,0 +1,1091 @@
+{
+  "schema": "bocg.stored-run-mentions/v1",
+  "status": "COUNT_ONLY",
+  "note": "A count of what stored responses say. It is not a consensus result, and it admits no area.",
+  "terms_sha256": "4421b7ca1f548ab127f556b5d0adb51fc0d73db6d80f24ecc44f9a9ec9316dd9",
+  "functions": {
+    "corporate_actions": {
+      "term": "corporate[- ]actions?",
+      "runs": [
+        {
+          "run": "live-run-20260826",
+          "models": {
+            "claude-opus-5": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/claude-opus-5/0.json",
+                  "response_sha256": "190d2b6e037e5dd7c553597ba03cbe4418e238274e46d91e77a6e6fb457a3dcf",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "seat_function": [
+                      {
+                        "division": "Custody, Depositary & Asset Servicing (buy-side counterpart)"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Structured Products",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Custody, Depositary & Asset Servicing (buy-side counterpart)",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/claude-opus-5/1.json",
+                  "response_sha256": "9e9636a46d8856997aa3b833dfae407bff1958aaca23105de6b235277d7ea4f1",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "seat_function": [
+                      {
+                        "division": "Custody, Depositary and Asset Servicing (Securities Services)"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives and Structured Products",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Prime Brokerage and Securities Lending",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Custody, Depositary and Asset Servicing (Securities Services)",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/claude-opus-5/2.json",
+                  "response_sha256": "548721a23c5d7d6dcef844bc2e944c00c2b2533eefa771d629ccbf3bf609306f",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "seat_function": [
+                      {
+                        "division": "Buy-side Investment Operations, Fund Accounting Oversight and Valuation"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives and Structured Products",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Buy-side Investment Operations, Fund Accounting Oversight and Valuation",
+                        "tasks": 1
+                      }
+                    ],
+                    "rejected_name": [
+                      {
+                        "name": "Corporate Actions Processing (sell-side)",
+                        "reason_codes": [
+                          "R_DUPLICATE_OF",
+                          "R_SEAT_BELOW_THRESHOLD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "deepseek-v4-pro": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/deepseek-v4-pro/0.json",
+                  "response_sha256": "adc8e73a91452e96dbfc48be74758e2fd69c4163137fd2f6da8699c1ea7b260f",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/deepseek-v4-pro/1.json",
+                  "response_sha256": "0084e9805f27a174dab324d9aa33bcde70b495c47e0d2e5df6872aa3410bfac8",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/deepseek-v4-pro/2.json",
+                  "response_sha256": "6570dc1a7511fc7f999dceb5e79edce2bdb454d7e74b0838f39ce64a4975b1a6",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "gemma-4-31b": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gemma-4-31b/0.json",
+                  "response_sha256": "5acbfde022e0ac7b4a368fbb8573d489c3d9c28057612dba83f1fac1054ba683",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives and Cash Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gemma-4-31b/1.json",
+                  "response_sha256": "4d66326ef02039516f4e004e9fb1439e4e4cc6d141b331f2e16cd63fc1027567",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gemma-4-31b/2.json",
+                  "response_sha256": "3ace50a1a8f533ce1e5a3a7862e208f63eb046acdf1dbbcc8454a04e8f79299e",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives and Cash Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "glm-5.2": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/glm-5.2/0.json",
+                  "response_sha256": "53e7d2c20357b95db80ec1b3995cdf3e05829672b96d00a8511a78de1ec5bcab",
+                  "status": "INVALID",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/glm-5.2/1.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/glm-5.2/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            },
+            "gpt-5.6-sol": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gpt-5.6-sol/0.json",
+                  "response_sha256": "ec3c4a9359f02a9555386faabf88baabd24ddc413b77b936c586db50c6ba65cd",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Buy-side investment operations, accounting and risk support",
+                        "tasks": 2
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gpt-5.6-sol/1.json",
+                  "response_sha256": "292c25f1970f16e5ed1982a5d872acd28448b246e56d3d3e74eb5d2199625ea6",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Prime brokerage and portfolio financing",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Institutional portfolio management and order generation",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/gpt-5.6-sol/2.json",
+                  "response_sha256": "e736833cf52cf9ca2c792e2a3979dd309811096aa7cafd591b65d493d1319b35",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Sell-side research and strategy",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "kimi-k3": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/kimi-k3/0.json",
+                  "response_sha256": "6607b0a12647c2875c30bc8c2aa2b9890683646b6a0f757782c28b67446f1879",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity derivatives and structured products trading",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Index and ETF portfolio management (buy-side)",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/kimi-k3/1.json",
+                  "response_sha256": "d97b40d8b8e0c3afc7d8a582c75e40be892d1c8036ae609cda81c81b2575c30e",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity derivatives and structured equity products",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Derivatives trade lifecycle, confirmations and regulatory transaction reporting",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/kimi-k3/2.json",
+                  "response_sha256": "0cf457e08fae65ed103c660d18854e588334e70d5adfeb02b2497ec5c2a601b0",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                }
+              ]
+            },
+            "qwen3.6-35b": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/qwen3.6-35b/0.json",
+                  "response_sha256": "1c779090f69c249a6f1a68eca81ae29129005bad265942080af7a0f66410940d",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Prime Brokerage & Securities Lending",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/qwen3.6-35b/1.json",
+                  "response_sha256": "06f52db1e22a53def4d0a27da81b17c2abecb6b1b7e6b2232a5568c8afa8c4c1",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Prime Brokerage & Securities Lending",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/qwen3.6-35b/2.json",
+                  "response_sha256": "3b7cd53bbf4535f3a109baae6867e9f5007ebe1e9f9c35022923bb7c4078f307",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Prime Brokerage",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "x-preview-f-free": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20260826/runs/efd90b74/x-preview-f-free/0.json",
+                  "response_sha256": "8a7b1f63544a48fe2c3791f856c4c10073cf59fe4bb2804ebcc0ccbc04c524c6",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Structuring",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/x-preview-f-free/1.json",
+                  "response_sha256": "cdf4b9f8d323714e2c46a4ebd88b20185ee1d6a163a28a8c5bdacce686a0f331",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Delta One",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20260826/runs/efd90b74/x-preview-f-free/2.json",
+                  "response_sha256": "9b76141380281c3ff2418d1bc0144d855d2459986da5f059a2f4b5c27a507030",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities trading & market making",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          },
+          "summary": {
+            "models_with_readable_content": [
+              "claude-opus-5",
+              "deepseek-v4-pro",
+              "gemma-4-31b",
+              "gpt-5.6-sol",
+              "kimi-k3",
+              "qwen3.6-35b",
+              "x-preview-f-free"
+            ],
+            "eligible_models": [
+              "claude-opus-5",
+              "deepseek-v4-pro",
+              "gpt-5.6-sol",
+              "kimi-k3",
+              "qwen3.6-35b"
+            ],
+            "any_level": [
+              "claude-opus-5",
+              "deepseek-v4-pro",
+              "gemma-4-31b",
+              "gpt-5.6-sol",
+              "kimi-k3",
+              "qwen3.6-35b",
+              "x-preview-f-free"
+            ],
+            "any_level_eligible": [
+              "claude-opus-5",
+              "deepseek-v4-pro",
+              "gpt-5.6-sol",
+              "kimi-k3",
+              "qwen3.6-35b"
+            ],
+            "division_name": [],
+            "division_name_eligible": [],
+            "rejected_name": [
+              "claude-opus-5"
+            ],
+            "rejected_note": []
+          }
+        },
+        {
+          "run": "live-run-20261019",
+          "models": {
+            "deepseek-flash": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/deepseek-flash/0.json",
+                  "response_sha256": "fd25cb3f8784bfdfb3baefcca5f4d80d94eb71de5ee23d888d2779b8558d57b7",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/deepseek-flash/1.json",
+                  "response_sha256": "c1435a0cf05e57720b3f8e7e7b28443af34ab0fd53b4516e307c2538c4c36f83",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/deepseek-flash/2.json",
+                  "response_sha256": "272590d2af205055f65e1b6bc6c4367eedb9b44ac267f8c0008b9c2eeb1e8aee",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                }
+              ]
+            },
+            "glm-5.3": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/glm-5.3/0.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/glm-5.3/1.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/glm-5.3/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            },
+            "gpt-6-astra": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/gpt-6-astra/0.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/gpt-6-astra/1.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/gpt-6-astra/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            },
+            "kimi-k3": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/kimi-k3/0.json",
+                  "response_sha256": "c2998009d843493d1404973ef285eb5430c3991abd8cedfdb246ea39574299bd",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Delta One",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/kimi-k3/1.json",
+                  "response_sha256": "12ad1555900480a9917a1adc2d576429a17040a74f89c68cb51df5eab70f32e7",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Structured Products",
+                        "tasks": 1
+                      }
+                    ],
+                    "rejected_name": [
+                      {
+                        "name": "Custody & Asset Servicing Operations (fund accounting, settlement, corporate actions)",
+                        "reason_codes": [
+                          "R_SEAT_BELOW_THRESHOLD"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/kimi-k3/2.json",
+                  "response_sha256": "e58a0076c8dc14af1d78634fc2101cba447aa2f6882d173c180f53179dfb803b",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                }
+              ]
+            },
+            "mimo-v2.6-pro": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/mimo-v2.6-pro/0.json",
+                  "response_sha256": "7b370cbf3f8f5402533d31710e81699c58f1bdba24623f5b7fa5f17206d8607b",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "seat_function": [
+                      {
+                        "division": "Post-Trade Settlement, Reconciliation & Asset Servicing"
+                      },
+                      {
+                        "division": "Buy-Side Trade Operations & Reconciliation"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Delta One Trading",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Post-Trade Settlement, Reconciliation & Asset Servicing",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Buy-Side Trade Operations & Reconciliation",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/mimo-v2.6-pro/1.json",
+                  "response_sha256": "aab975b3e2481b3b5ac9d99ab6089f231e161851dec4710da3bd8a5ea20ad107",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "seat_function": [
+                      {
+                        "division": "Buy-Side Investment Operations and Trade Support"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives, Delta One and Structured Equity",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Buy-Side Trade Execution and Portfolio Trading",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Buy-Side Investment Operations and Trade Support",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/mimo-v2.6-pro/2.json",
+                  "response_sha256": "1a03c68c5fc3cdb434f7f59d3287dd0da542ea4fa18b4b4ca387a947358a51ca",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "division_name": [
+                      {
+                        "name": "Settlement, Reconciliation and Corporate Actions Operations",
+                        "addressable_seat_cost": 225250
+                      }
+                    ],
+                    "seat_function": [
+                      {
+                        "division": "Settlement, Reconciliation and Corporate Actions Operations"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives and Cash Equities Trading",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Settlement, Reconciliation and Corporate Actions Operations",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "qwen-3.8-27b": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20261019/runs/efd90b74/qwen-3.8-27b/0.json",
+                  "response_sha256": "a36017ab088dbe32b72691c830d6eb1ad65e465f96bff47acafd44ea41b24449",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/qwen-3.8-27b/1.json",
+                  "response_sha256": "c89d6dd46c611a6e2310e5f420b52a13fc75a19fdd8da4246f390e215e348619",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261019/runs/efd90b74/qwen-3.8-27b/2.json",
+                  "response_sha256": "096b5af18ff3e3c8d1179598a33f6f76ec9ae53d43709bde54829b901e111827",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                }
+              ]
+            }
+          },
+          "summary": {
+            "models_with_readable_content": [
+              "deepseek-flash",
+              "kimi-k3",
+              "mimo-v2.6-pro",
+              "qwen-3.8-27b"
+            ],
+            "eligible_models": [
+              "deepseek-flash",
+              "qwen-3.8-27b"
+            ],
+            "any_level": [
+              "kimi-k3",
+              "mimo-v2.6-pro"
+            ],
+            "any_level_eligible": [],
+            "division_name": [
+              "mimo-v2.6-pro"
+            ],
+            "division_name_eligible": [],
+            "rejected_name": [
+              "kimi-k3"
+            ],
+            "rejected_note": []
+          }
+        },
+        {
+          "run": "live-run-20261110",
+          "models": {
+            "deepseek-flash": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-flash/0.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-flash/1.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-flash/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            },
+            "deepseek-v4.1-flash": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-v4.1-flash/0.json",
+                  "response_sha256": "9c9d85e1c07c4a96a0c5e3c9f546f98028eb79a2a284e0f9f2a7fda717e8f608",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-v4.1-flash/1.json",
+                  "response_sha256": "0f3d64d9829e492f237ecf1af59a0990f6cccc7dd8b8ad7b86f18da794587f9b",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/deepseek-v4.1-flash/2.json",
+                  "response_sha256": "80f046b93af9895393133855f1820885fd5e38f5fb7f3e506a3efac167406fc0",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Sales & Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "gemma-4-31b": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gemma-4-31b/0.json",
+                  "response_sha256": "e0a6ee8f818ad2274975af31880975d17988fa966ff4963eda7cea31a9d12cab",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Cash and Derivatives Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gemma-4-31b/1.json",
+                  "response_sha256": "c4f6186f9944291d5a1ad4d5a840b38787c20f9f0537723d20491c560c4b3701",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity Derivatives & Cash Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gemma-4-31b/2.json",
+                  "response_sha256": "18a8d771222ede7a5505e51b951d81a2be4dae876a58242e41ee78afc27b60d9",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Cash and Derivatives Trading",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "glm-5.3": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/glm-5.3/0.json",
+                  "response_sha256": "49909ac600bf41d0a60f953b4b0828f98758366272b947875b2ef84b21a6e30a",
+                  "status": "INVALID",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/glm-5.3/1.json",
+                  "response_sha256": "a5a842a04a3d4b33860bac63da63f2da0292fefff711b70464b4b49f6ff28e6e",
+                  "status": "INVALID",
+                  "readable": false,
+                  "raw_mentions": 0
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/glm-5.3/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            },
+            "gpt-6-astra": {
+              "eligible": true,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gpt-6-astra/0.json",
+                  "response_sha256": "f0bdae51cc1b4853c594fbeb3ed1f90964f1d5b450c5d716c17174734eb9e81a",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity derivatives and structured equities",
+                        "tasks": 2
+                      },
+                      {
+                        "division": "Buy-side institutional dealing and portfolio implementation",
+                        "tasks": 1
+                      }
+                    ],
+                    "rejected_note": [
+                      {
+                        "name": "Securities custody, fund accounting and asset servicing",
+                        "reason_codes": [
+                          "R_SEAT_BELOW_THRESHOLD"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gpt-6-astra/1.json",
+                  "response_sha256": "e824a5d3bc3045066135194afffc880b50bd53962efde9018d3943d42c7ff8a5",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities execution, trading and derivatives",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/gpt-6-astra/2.json",
+                  "response_sha256": "90c26d38df0b6a6f922e67296afaecb524b9d0160855559830081c7f54a76866",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities execution, trading and derivatives",
+                        "tasks": 1
+                      }
+                    ],
+                    "rejected_note": [
+                      {
+                        "name": "Settlement, custody and asset servicing",
+                        "reason_codes": [
+                          "R_SEAT_BELOW_THRESHOLD"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "kimi-k3": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/kimi-k3/0.json",
+                  "response_sha256": "aab838f1af4f3a623878c08194c3d526b07ef42252bb06087a02a70aa47ee8d4",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/kimi-k3/1.json",
+                  "response_sha256": "19e5efe7ad145992b87867160e172b2f85aa542b119a3d858140f94083812ac6",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equity derivatives, structured products and delta one",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Markets middle office (trade support, confirmation and lifecycle management)",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/kimi-k3/2.json",
+                  "response_sha256": "49c34e14e0c11e11a922617dde8a22ab45e8ba7ed790123a60245790a9c3726b",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                }
+              ]
+            },
+            "mimo-v2.6-pro": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/mimo-v2.6-pro/0.json",
+                  "response_sha256": "fb0e45227316eec38a8de553a2aab5c76552f9ae4f5caae1511a14b6b27be8c9",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "division_name": [
+                      {
+                        "name": "Securities Settlement, Custody and Corporate Actions",
+                        "addressable_seat_cost": 212500
+                      }
+                    ],
+                    "seat_function": [
+                      {
+                        "division": "Securities Settlement, Custody and Corporate Actions"
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Collateral and Margin Operations",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Securities Settlement, Custody and Corporate Actions",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/mimo-v2.6-pro/1.json",
+                  "response_sha256": "f44639be169260ca6194d19de613d2e8cab1a5079bf52aa10c7a745142c058c5",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "division_name": [
+                      {
+                        "name": "Post-Trade Operations (Trade Support, Confirmation, Settlement, Corporate Actions)",
+                        "addressable_seat_cost": 225000
+                      }
+                    ],
+                    "terminality": [
+                      {
+                        "division": "Post-Trade Operations (Trade Support, Confirmation, Settlement, Corporate Actions)",
+                        "tasks": 1
+                      },
+                      {
+                        "division": "Buy-Side Investment Operations (Trade Matching, Settlement, NAV, Reconciliation)",
+                        "tasks": 1
+                      }
+                    ],
+                    "rejected_note": [
+                      {
+                        "name": "Securities Settlement & Custody Operations (standalone)",
+                        "reason_codes": [
+                          "R_DUPLICATE_OF"
+                        ]
+                      }
+                    ]
+                  }
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/mimo-v2.6-pro/2.json",
+                  "response_sha256": "178b6f5108d591f0554c4ab1cf83930771ba1916d333cad00742785270d1c7a4",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {
+                    "terminality": [
+                      {
+                        "division": "Equities Trading & Delta One",
+                        "tasks": 1
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            "qwen-3.8-27b": {
+              "eligible": false,
+              "samples": [
+                {
+                  "path": "live-run-20261110/runs/efd90b74/qwen-3.8-27b/0.json",
+                  "response_sha256": "fe23399d17c640519251a0fb73ff04799a27d9a434b9f7389cebc01f59e578a0",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/qwen-3.8-27b/1.json",
+                  "response_sha256": "3b80b1d320e160a6c40fe083a9d229695375d29c50ed82c0f118ee4c117cd173",
+                  "status": "OK",
+                  "readable": true,
+                  "mentions": {}
+                },
+                {
+                  "path": "live-run-20261110/runs/efd90b74/qwen-3.8-27b/2.json",
+                  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+                  "status": "ERROR",
+                  "readable": false,
+                  "raw_mentions": 0
+                }
+              ]
+            }
+          },
+          "summary": {
+            "models_with_readable_content": [
+              "deepseek-v4.1-flash",
+              "gemma-4-31b",
+              "gpt-6-astra",
+              "kimi-k3",
+              "mimo-v2.6-pro",
+              "qwen-3.8-27b"
+            ],
+            "eligible_models": [
+              "deepseek-v4.1-flash",
+              "gpt-6-astra"
+            ],
+            "any_level": [
+              "deepseek-v4.1-flash",
+              "gemma-4-31b",
+              "gpt-6-astra",
+              "kimi-k3",
+              "mimo-v2.6-pro"
+            ],
+            "any_level_eligible": [
+              "deepseek-v4.1-flash",
+              "gpt-6-astra"
+            ],
+            "division_name": [
+              "mimo-v2.6-pro"
+            ],
+            "division_name_eligible": [],
+            "rejected_name": [],
+            "rejected_note": [
+              "gpt-6-astra",
+              "mimo-v2.6-pro"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}
