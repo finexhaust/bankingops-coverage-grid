@@ -49,6 +49,19 @@ def test_worked_sample_is_pinned_as_documentation():
     assert row["sha256"] == hashlib.sha256((ROOT / "WORKED-SAMPLE.md").read_bytes()).hexdigest()
 
 
+def test_check_inventory_artifacts_are_pinned():
+    rows = {row["path"]: row for row in _manifest()["artifacts"]}
+    expected = {
+        "reference/check-inventory.v1.json": "division-check-inventory",
+        "reference/division-coverage-summary.v1.json": "division-coverage-summary",
+        "reference/division-coverage-backlog.v1.json": "division-coverage-backlog",
+        "tools/build_check_inventory.py": "check-inventory-builder",
+    }
+    for path, role in expected.items():
+        assert rows[path]["role"] == role
+        assert rows[path]["sha256"] == hashlib.sha256((ROOT / path).read_bytes()).hexdigest()
+
+
 def test_existing_roles_are_not_overridden_by_the_run_sweep():
     rows = {row["path"]: row for row in _manifest()["artifacts"]}
     # The current run's named artifacts keep their specific roles.
