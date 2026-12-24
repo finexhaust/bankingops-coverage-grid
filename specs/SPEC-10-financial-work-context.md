@@ -1,6 +1,6 @@
 # SPEC-10 — Financial-work context
 
-Version 0.1.1. Status: **PROPOSED**. This extends BOCG's public reference model;
+Version 0.2.0. Status: **PROPOSED**. This extends BOCG's public reference model;
 it does not constitute a new independently elicited or ratified coverage grid.
 
 ## Purpose
@@ -33,7 +33,8 @@ There is no requirement to demonstrate every capability and no admission filter.
 - `tools/build_financial_work_context.py` builds, resolves or projects context.
 
 The builder reads the public 42-area and 25-area matrix generations. Their union
-contains 48 distinct division keys: 25 current and 23 historical-only. No
+contains 48 distinct division keys: 25 current and 23 historical-only. One
+further area, `corporate_actions`, rests on an owner ruling (see below). No
 division is renamed, merged or declared retired. In particular, M&A remains
 resolvable through its historical binding. Similar names and combined labels
 never create an equivalence or automatic upgrade of an earlier reference.
@@ -52,6 +53,29 @@ catalogue, proposal inputs, schemas, builder and both source matrices. Definitio
 and membership changes require a new context revision and digest. Existing
 operating-catalogue, task, control-point and evidence references retain their
 original versions and meanings.
+
+## Owner-ruled areas
+
+An owner may add an area that no taxonomy generation names. The proposals file
+lists it under `owner_ruled_areas` with its scope, its ruling and
+`model_consensus: false`. The builder gives it `current_presence: owner_ruled`
+and no snapshot binding, so it cannot be read as an elicited or corroborated
+result. It adds no matrix row, tier, anchor or control point, and it changes no
+generation gate. A later generation that names the same key must replace the
+ruling explicitly; the builder rejects a key that has both.
+
+`corporate_actions` is the first such area. It covers dividends, coupons,
+elections and rights. Existing corporate-action control points keep their
+current division keys.
+
+`reference/stored-run-mentions.v1.json` counts where stored responses mention
+the function below division level. The ruling cites it. The count admits no
+area and is not a consensus result.
+
+A consumer placement may state `product` on an area touchpoint, using the
+SPEC-01 `axis.product` values. It names the instrument the work concerns, so
+one function can be read across products. It does not assert that a product desk
+did the work.
 
 ## Semantic contract
 

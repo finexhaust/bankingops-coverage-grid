@@ -67,6 +67,26 @@ def build_context(root=ROOT):
                     'status': 'PROPOSED', 'basis': placement['basis']})
         # Absence in a later run has no retirement, identity or equivalence semantics.
         area['absence_means_retired'] = False
+    for key, ruled in proposals.get('owner_ruled_areas', {}).items():
+        if key in areas:
+            raise ValueError('Owner-ruled area already has a public snapshot binding: ' + key)
+        if ruled['ruling']['model_consensus'] is not False:
+            raise ValueError('An owner ruling cannot claim model consensus: ' + key)
+        for domain in ruled['domains']:
+            if domain not in domain_ids:
+                raise ValueError('Unknown contextual domain: ' + domain)
+        for ref in ruled['related']:
+            if ref.removeprefix('division:') not in areas:
+                raise ValueError('Owner-ruled area relates to an unknown area: ' + ref)
+    # Checked against the generations first, so that one ruling cannot rest on another.
+    for key, ruled in proposals.get('owner_ruled_areas', {}).items():
+        areas[key] = {'reference_id': 'division:'+key, 'division_key': key,
+            'labels_by_snapshot': {}, 'snapshot_bindings': [], 'label': ruled['label'],
+            'domain_links': [{'reference_id': d, 'relation': 'skos:broader', 'status': 'PROPOSED',
+                              'basis': ruled['ruling']['basis']} for d in ruled['domains']],
+            'context_status': 'PROPOSED', 'current_presence': 'owner_ruled', 'absence_means_retired': False,
+            'owner_ruling': {**ruled['ruling'], **{k: ruled[k] for k in
+                             ('scope', 'includes', 'office', 'product', 'related')}}}
     stale = sorted(set(proposals['area_placements']) - set(areas))
     if stale:
         raise ValueError('Context proposal has no public snapshot binding: ' + ', '.join(stale))
@@ -80,6 +100,7 @@ def build_context(root=ROOT):
             'capabilities': len(proposals['capabilities']),
             'current_areas': sum(a['current_presence']=='present' for a in areas.values()),
             'historical_only_areas': sum(a['current_presence']=='historical_only' for a in areas.values()),
+            'owner_ruled_areas': sum(a['current_presence']=='owner_ruled' for a in areas.values()),
             'unplaced_areas': sum(not a['domain_links'] for a in areas.values())}}
     context['context_sha256'] = digest(canonical(context))
     return context

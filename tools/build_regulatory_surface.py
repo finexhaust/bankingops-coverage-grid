@@ -164,7 +164,8 @@ def build(root=ROOT):
         raise ValueError("Operating and regulatory denominators differ")
     current, historical, nodes, sources_by_id = {}, {}, {}, {}
     for area, desc in sorted(retained.items()):
-        if area not in areas:
+        # An owner-ruled area has no generation, so it is neither current nor historical here.
+        if area not in areas and desc["current_presence"] != "owner_ruled":
             historical[area] = {"reference": desc["reference_id"], "presence": desc["current_presence"],
                                 "definition": hash_of(desc)}
     # The direction matters. Start with every admitted area, even when it has
