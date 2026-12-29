@@ -87,3 +87,8 @@ the named issuer. It cannot close another authority’s position or extinguish
 an accrued duty by implication. Day-resolution records are unsuitable for
 an intraday decision. No public projection establishes what a firm or
 analyst saw, grants a mandate or proves a breach.
+
+When two recorded provisions bear on the same point, [SPEC-12](SPEC-12-regulatory-precedence.md)
+fixes the precedence rubric: harmonisation first, explicit overrides, then
+deference across legal orders or lex superior, lex specialis and lex
+posterior within one, and unresolved otherwise.

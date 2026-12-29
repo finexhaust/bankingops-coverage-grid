@@ -334,6 +334,24 @@
           "additionalProperties": {
             "type": "object"
           }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/precedence_override"
+          }
+        },
+        "deference": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/precedence_deference"
+          }
+        },
+        "conflicts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/precedence_conflict"
+          }
         }
       },
       "required": [
@@ -344,7 +362,86 @@
         "sources",
         "spans",
         "timelines",
-        "editions"
+        "editions",
+        "overrides",
+        "deference",
+        "conflicts"
+      ]
+    },
+    "precedence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rubric": {
+          "const": "bocg.regulatory-precedence/v1"
+        },
+        "rank_ladders": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "provisions": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "legal_order": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "rank": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "binding_force": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "minLength": 1
+              },
+              "basis_documents": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "legal_order",
+              "rank",
+              "binding_force",
+              "basis_documents"
+            ]
+          }
+        },
+        "counts": {
+          "type": "object"
+        }
+      },
+      "required": [
+        "rubric",
+        "rank_ladders",
+        "provisions",
+        "counts"
       ]
     }
   },
@@ -365,12 +462,146 @@
     "unallocated_layers",
     "unallocated_clocks",
     "counts",
-    "interpretations"
+    "interpretations",
+    "precedence"
   ],
   "$defs": {
     "sha": {
       "type": "string",
       "pattern": "^[0-9a-f]{64}$"
+    },
+    "precedence_override": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "over": {
+          "type": "string",
+          "minLength": 1
+        },
+        "under": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "over",
+        "under",
+        "basis",
+        "note"
+      ]
+    },
+    "precedence_deference": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "kind": {
+          "enum": [
+            "equivalence",
+            "substituted_compliance",
+            "recognition",
+            "passporting"
+          ]
+        },
+        "home": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "minLength": 1
+        },
+        "basis": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "home",
+        "host",
+        "basis",
+        "note"
+      ]
+    },
+    "precedence_conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "provisions": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "interaction": {
+          "enum": [
+            "genuine_conflict",
+            "comply_together"
+          ]
+        },
+        "more_specific": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1
+        },
+        "basis": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "provisions",
+        "interaction",
+        "more_specific",
+        "basis",
+        "note"
+      ]
     }
   }
 }

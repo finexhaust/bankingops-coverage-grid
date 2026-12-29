@@ -13,6 +13,117 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = "reference/regulatory-surface.v1.json"
 SCHEMA = "bocg.regulatory-surface/v1"
+PRECEDENCE = "bocg.regulatory-precedence/v1"
+
+# SPEC-12 rank ladders, ordered superior first. Rank describes the recorded
+# basis document, never the ultimate instrument a provision summarises.
+RANK_LADDERS = {
+    "US": ["primary_legislation", "secondary_legislation", "sro_rule", "guidance"],
+    "EU": ["eu_act", "guidance"],
+    "international": ["international_standard", "guidance"],
+    "private": ["contract"],
+}
+
+# SPEC-12 classification of every recorded source type, from the issuer's own
+# markings captured at fetch time. "celex" derives the instrument force from
+# the EUR-Lex CELEX document-type letter (R regulation, L directive). An
+# issuer news release carries no marked class and stays unknown.
+DOCUMENT_PRECEDENCE = {
+    "US Code, 2024 edition": ("US", "primary_legislation", "statute"),
+    "CFR annual edition": ("US", "secondary_legislation", "regulation"),
+    "Federal Register 78 FR 17766": ("US", "guidance", "guidance"),
+    "FINRA rulebook": ("US", "sro_rule", "sro_rule"),
+    "Joint supervisory FAQs, original PDF": ("US", "guidance", "guidance"),
+    "Board supervisory notice": ("US", "guidance", "guidance"),
+    "Joint release": (None, None, None),
+    "Joint release 2025-119": (None, None, None),
+    "OFAC programme directory": ("US", "guidance", "guidance"),
+    "Official Journal, original text": ("EU", "eu_act", "celex"),
+    "EUR-Lex consolidated text": ("EU", "eu_act", "celex"),
+    "ESMA interactive rulebook": ("EU", "eu_act", None),
+    "BCBS standard": ("international", "international_standard", "standard"),
+    "BCBS and IOSCO standard": ("international", "international_standard", "standard"),
+    "ISDA documentation index": ("private", "contract", "contract_terms"),
+    "DC rules index": ("private", "contract", "contract_terms"),
+}
+
+
+def document_precedence(doc):
+    """(legal_order, rank, binding_force) of one recorded source document."""
+    if doc["type"] not in DOCUMENT_PRECEDENCE:
+        raise ValueError("Unranked regulatory source type: " + repr(doc["type"]))
+    order, rank, force = DOCUMENT_PRECEDENCE[doc["type"]]
+    if force == "celex":
+        code = doc["url"].rsplit("CELEX:", 1)[-1][:6]
+        force = {"R": "regulation", "L": "directive"}.get(code[5]) if len(code) == 6 else None
+    return order, rank, force
+
+
+def validate_precedence(book):
+    """Check the SPEC-12 registers and return the source spans they commit."""
+    def check(ok, message):
+        if not ok:
+            raise ValueError("Regulatory precedence: " + message)
+
+    provisions, spans = set(book["provisions"]), set(book["spans"])
+    evidence, ids = set(), set()
+
+    def register(name, entries):
+        for entry in entries:
+            check(isinstance(entry, dict), f"{name} entry is not an object")
+            check(bool(entry.get("id", "").strip()) and entry["id"] not in ids, "missing or repeated precedence id")
+            ids.add(entry["id"])
+            check(set(entry.get("basis", [])) <= spans and entry["note"].strip(),
+                  f"detached basis or unexplained {name}")
+            evidence.update(entry["basis"])
+            yield entry
+
+    for entry in register("override", book.get("overrides", [])):
+        check(entry["over"] in provisions and entry["under"] in provisions and
+              entry["over"] != entry["under"], "unknown or repeated override provision")
+    for entry in register("deference", book.get("deference", [])):
+        check(entry["kind"] in {"equivalence", "substituted_compliance", "recognition", "passporting"}
+              and entry["home"].strip() and entry["host"].strip() and entry["home"] != entry["host"],
+              "unsupported deference determination")
+    for entry in register("conflict", book.get("conflicts", [])):
+        pair = entry["provisions"]
+        check(len(pair) == 2 and len(set(pair)) == 2 and set(pair) <= provisions, "invalid conflict pair")
+        check(entry["interaction"] in {"genuine_conflict", "comply_together"}, "unsupported interaction")
+        check(entry.get("more_specific") is None or entry["more_specific"] in pair, "detached specialisation")
+    return evidence
+
+
+def derive_precedence(book):
+    """Project legal order, rank and binding force for every provision."""
+    provisions = {}
+    for pid, rule in book["provisions"].items():
+        documents = sorted({book["spans"][span]["document"] for span in rule["basis"]})
+        rows = [document_precedence(book["sources"][name]) for name in documents]
+        orders = {order for order, _, _ in rows if order}
+        legal_order = orders.pop() if len(orders) == 1 else "mixed" if orders else None
+        ladder = RANK_LADDERS.get(legal_order, [])
+        # A provision takes the most superior rank its own legal order's
+        # recorded basis establishes; an unranked basis does not lower it.
+        positions = [ladder.index(rank) for order, rank, _ in rows
+                     if order == legal_order and rank in ladder]
+        forces = {force for _, _, force in rows if force}
+        provisions[pid] = {
+            "legal_order": legal_order,
+            "rank": ladder[min(positions)] if positions else None,
+            "binding_force": forces.pop() if len(forces) == 1 else None,
+            "basis_documents": documents,
+        }
+    return {"rubric": PRECEDENCE, "rank_ladders": RANK_LADDERS, "provisions": provisions,
+            "counts": {"provisions": len(provisions),
+                       "provisions_by_legal_order": dict(Counter(
+                           v["legal_order"] or "unknown" for v in provisions.values())),
+                       "provisions_by_rank": dict(Counter(
+                           v["rank"] or "unknown" for v in provisions.values())),
+                       "provisions_by_binding_force": dict(Counter(
+                           v["binding_force"] or "unknown" for v in provisions.values())),
+                       "overrides": len(book.get("overrides", [])),
+                       "deference": len(book.get("deference", [])),
+                       "conflicts": len(book.get("conflicts", []))}}
 
 
 def canonical(obj):
@@ -122,6 +233,7 @@ def validate_interpretations(book, areas, nodes):
             check(issued(old) < issued(k), "backwards edition")
             evidence.add(old)
     check(evidence == set(spans), "missing or unused source location")
+    validate_precedence(book)
     return {"interpreted_areas": len(covered), "area_provisions": sum(covered.values()),
             "provision_templates": len(rules), "source_documents": len(sources),
             "source_spans": len(spans), "version_pairs": sum(bool(r["previous"]) for r in book["editions"].values())}
@@ -250,6 +362,7 @@ def build(root=ROOT):
         "areas_with_proposals": sum("no_mapped_obligation" not in a["gaps"] for a in current.values())}
     interpretations = load("reference/regulatory-interpretations.v1.json")
     counts.update(validate_interpretations(interpretations, current, nodes))
+    precedence = derive_precedence(interpretations)
     body = {"schema": SCHEMA, "interpretations": interpretations, "taxonomy": taxonomy, "all_grid_gates_pass": gates["all_pass"],
             "semantic_ceiling": "candidate_context", "institution_instances": False,
             "sources": sources, "areas": current, "historical": historical, "references": nodes,
@@ -258,7 +371,7 @@ def build(root=ROOT):
             "citation_register": citations, "control_citations": sources_by_id,
             "unallocated_layers": sorted(set(catalogue["layers"]) - {o["layer_id"] for o in obligations.values()}),
             "unallocated_clocks": sorted(set(catalogue["clocks"]) - {o["clock_id"] for o in obligations.values()}),
-            "counts": counts}
+            "counts": counts, "precedence": precedence}
     return {**body, "surface_sha256": hash_of(body)}
 
 
