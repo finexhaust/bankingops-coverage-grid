@@ -141,27 +141,46 @@ def test_owner_ruled_area_is_never_read_as_model_consensus():
     context = build_context(ROOT)
     assert context == json.loads((ROOT / 'reference/financial-work-context.v1.json').read_text())
     ruled = {a['division_key']: a for a in context['areas'] if a['current_presence'] == 'owner_ruled'}
-    assert set(ruled) == {'corporate_actions'}
-    area = ruled['corporate_actions']
-    assert area['snapshot_bindings'] == [] and area['owner_ruling']['model_consensus'] is False
+    assert ruled == {}
+    assert 'corporate_actions' not in {a['division_key'] for a in context['areas']}
+    concern = next(c for c in context['cross_cutting_concerns'] if c['concern_key'] == 'corporate_actions')
+    assert concern['status'] == 'OWNER_RULED' and concern['model_consensus'] is False
+    assert concern['ruling']['supersedes'] == 'owner-ruling-2026-12-21-corporate-actions-area'
+    assert context['superseded_rulings'][0]['former_key'] == 'corporate_actions'
     assert context['counts']['current_areas'] == 25 and context['counts']['historical_only_areas'] == 23
     surface = json.loads((ROOT / 'reference/regulatory-surface.v1.json').read_text())
     assert 'corporate_actions' not in surface['areas'] | surface['historical']
     schema = json.loads((ROOT / 'specs/financial-work-context.schema.json').read_text())
     validator = Draft202012Validator(schema)
     validator.validate(context)
-    for change in ({'current_presence': 'present'}, {'owner_ruling': {**area['owner_ruling'], 'model_consensus': True}}):
-        altered = copy.deepcopy(context)
-        next(a for a in altered['areas'] if a['division_key'] == 'corporate_actions').update(change)
-        assert not validator.is_valid(altered)
+    altered = copy.deepcopy(context)
+    next(c for c in altered['cross_cutting_concerns'] if c['concern_key'] == 'corporate_actions')['model_consensus'] = True
+    assert not validator.is_valid(altered)
 
 
 def test_owner_ruling_cannot_shadow_a_generated_area(tmp_path):
     for path in [PROPOSALS] + [s['path'] for s in json.loads((ROOT / PROPOSALS).read_text())['snapshots']]:
         (tmp_path / path).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / path, tmp_path / path)
+    shutil.copytree(ROOT / 'cells', tmp_path / 'cells')
     proposals = json.loads((tmp_path / PROPOSALS).read_text())
-    proposals['owner_ruled_areas']['rates_trading'] = proposals['owner_ruled_areas']['corporate_actions']
+    proposals['owner_ruled_areas']['rates_trading'] = {
+        'label': 'rates trading overlay',
+        'scope': 'A synthetic owner-ruled area used only to prove a generated key cannot be shadowed.',
+        'includes': ['rates'],
+        'office': 'front',
+        'product': ['rates'],
+        'domains': ['domain:markets_financing'],
+        'related': ['division:rates_trading'],
+        'ruling': {
+            'ruled_by': 'owner',
+            'ruled_on': '2026-12-29',
+            'model_consensus': False,
+            'statement': 'Synthetic shadow ruling.',
+            'basis': 'Test fixture.',
+            'effect': 'Must be rejected.',
+        },
+    }
     (tmp_path / PROPOSALS).write_text(json.dumps(proposals))
     with pytest.raises(ValueError, match='already has a public snapshot binding'):
         build_context(tmp_path)
@@ -170,7 +189,10 @@ def test_owner_ruling_cannot_shadow_a_generated_area(tmp_path):
 def test_placement_product_uses_the_grid_vocabulary():
     schema = json.loads((ROOT / 'specs/financial-work-placement.schema.json').read_text())
     placement = json.loads((ROOT / 'specs/fixtures/financial-work-placement-synthetic.json').read_text())
-    touch = {'division_key': 'corporate_actions', 'mapping_status': 'PROPOSED', 'evidence_refs': [], 'product': ['equities']}
+    touch = {'division_key': 'clearing_settlement_custody', 'mapping_status': 'PROPOSED', 'evidence_refs': [],
+             'product': ['equities'], 'cross_cutting_concern': 'corporate_actions', 'facet': 'equities'}
     validator = Draft202012Validator(schema)
     validator.validate({**placement, 'area_touchpoints': [touch]})
     assert not validator.is_valid({**placement, 'area_touchpoints': [{**touch, 'product': ['fixed income']}]})
+    missing_facet = {k: v for k, v in touch.items() if k != 'facet'}
+    assert not validator.is_valid({**placement, 'area_touchpoints': [missing_facet]})
