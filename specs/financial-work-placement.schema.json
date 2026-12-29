@@ -94,7 +94,31 @@
               ]
             },
             "description": "Optional. The SPEC-01 axis.product values of the instrument the subject concerns. It says nothing about which desk did the work."
+          },
+          "cross_cutting_concern": {
+            "type": "string",
+            "pattern": "^[a-z0-9_]+$",
+            "description": "Optional. Concern key from the pinned context, for example corporate_actions. The task remains placed on division_key."
+          },
+          "facet": {
+            "enum": [
+              "equities",
+              "credit",
+              "governance",
+              "multi"
+            ],
+            "description": "Required when cross_cutting_concern is present. Equity, debt, corporate governance, or more than one of those."
           }
+        },
+        "if": {
+          "required": [
+            "cross_cutting_concern"
+          ]
+        },
+        "then": {
+          "required": [
+            "facet"
+          ]
         }
       }
     },
@@ -137,5 +161,5 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/thefazzer/bankingops-coverage-grid/blob/main/specs/financial-work-placement.schema.json",
   "title": "Consumer-owned optional BOCG context placement",
-  "description": "An optional sidecar to an existing pinned evidence surface; no source text or personal identifiers. Empty area/capability lists and unresolved areas remain valid. Context does not adjudicate the source claims or increase evidence depth."
+  "description": "An optional sidecar to an existing pinned evidence surface; no source text or personal identifiers. Empty area/capability lists and unresolved areas remain valid. A task is placed on its division_key and may be tagged with a cross-cutting concern and facet. Context does not adjudicate the source claims or increase evidence depth."
 }

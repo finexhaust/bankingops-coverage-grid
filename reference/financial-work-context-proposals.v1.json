@@ -1,6 +1,6 @@
 {
   "schema": "bocg.financial-work-context-proposals/v1",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "status": "PROPOSED",
   "method": {
     "basis": "owner_requested_model_assisted_context_proposal",
@@ -516,9 +516,18 @@
       "basis": "Proposed contextual grouping of the existing public area name and its recorded aliases; no occurrence or competence is inferred."
     }
   },
-  "owner_ruled_areas": {
-    "corporate_actions": {
-      "label": "corporate actions",
+  "owner_ruled_areas": {},
+  "superseded_rulings": [
+    {
+      "id": "owner-ruling-2026-12-21-corporate-actions-area",
+      "ruled_by": "owner",
+      "ruled_on": "2026-12-21",
+      "model_consensus": false,
+      "former_kind": "owner_ruled_area",
+      "former_key": "corporate_actions",
+      "statement": "Corporate actions is a function in the BOCG definition.",
+      "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models with readable content that mention it at any level: 7 of 7 on 26 Aug, 2 of 4 on 19 Oct (both excluded from the panel), 5 of 6 on 10 Nov. No eligible model named it in an admitted division title in any run. That count is not a consensus result.",
+      "effect": "Adds a context area only. It changes no matrix, tier, anchor, control point or generation gate.",
       "scope": "Capture an issuer event on a security, establish who is entitled, obtain and send any election, and post the resulting cash or securities.",
       "includes": [
         "dividends",
@@ -530,22 +539,515 @@
       "product": [
         "multi"
       ],
-      "domains": [
-        "domain:operations_servicing"
-      ],
       "related": [
         "division:clearing_settlement_custody",
         "division:custody_asset_servicing",
         "division:trade_lifecycle_operations"
       ],
+      "domains": [
+        "domain:operations_servicing"
+      ],
+      "label": "corporate actions",
+      "superseded_on": "2026-12-29",
+      "superseded_by": "concern:corporate_actions",
+      "supersession_note": "The 21 Dec 2026 owner ruling added corporate_actions as a standalone context area. The 29 Dec 2026 owner ruling recasts the same commercial territory as a cross-cutting concern. The earlier ruling remains recorded and is not a current area."
+    }
+  ],
+  "cross_cutting_concerns": {
+    "corporate_actions": {
+      "label": "corporate actions",
+      "status": "OWNER_RULED",
+      "model_consensus": false,
+      "scope": "Capture an issuer or contract event on a security or related instrument, establish who is entitled, obtain and send any election or governance instruction, and post or adjust the resulting cash, securities or derivative terms.",
+      "includes": [
+        "dividends",
+        "coupons",
+        "elections",
+        "rights",
+        "splits",
+        "tenders",
+        "redemptions",
+        "proxy voting"
+      ],
+      "facets": [
+        {
+          "id": "equities",
+          "label": "Equity",
+          "definition": "Issuer or contract events on equity securities and equity-linked instruments, including dividends, splits, rights and equity-derivative adjustments."
+        },
+        {
+          "id": "credit",
+          "label": "Debt",
+          "definition": "Issuer events on debt securities, including coupons, calls, redemptions and related income or principal postings."
+        },
+        {
+          "id": "governance",
+          "label": "Corporate governance",
+          "definition": "Holder instructions on issuer governance events, including voluntary elections, rights and proxy voting."
+        },
+        {
+          "id": "multi",
+          "label": "More than one facet",
+          "definition": "Work that carries corporate actions across equity, debt or governance without a single facet."
+        }
+      ],
+      "product_axes": [
+        "equities",
+        "credit",
+        "multi"
+      ],
       "ruling": {
         "ruled_by": "owner",
-        "ruled_on": "2026-12-21",
+        "ruled_on": "2026-12-29",
         "model_consensus": false,
-        "statement": "Corporate actions is a function in the BOCG definition.",
-        "basis": "Owner ruling, not a model-consensus result. No division key of either taxonomy generation names this function. The ruling followed a review of the owner's own task set, so it is not an unseeded elicitation. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models with readable content that mention it at any level: 7 of 7 on 26 Aug, 2 of 4 on 19 Oct (both excluded from the panel), 5 of 6 on 10 Nov. No eligible model named it in an admitted division title in any run. That count is not a consensus result.",
-        "effect": "Adds a context area only. It changes no matrix, tier, anchor, control point or generation gate."
-      }
+        "statement": "Corporate actions are genuine commercial territory. They are a cross-cutting concern spanning equity, debt and corporate governance, not a standalone division.",
+        "basis": "Owner ruling of 29 Dec 2026, superseding the 21 Dec 2026 standalone-area ruling. No division key of either taxonomy generation names corporate actions. Stored responses mention the function below division level; reference/stored-run-mentions.v1.json counts them. Models place the work under custody and asset servicing, settlement and trade lifecycle, prime brokerage, equity derivatives, cash equities, buy-side investment operations and portfolio management. That count is not a consensus result. The mapping onto existing divisions uses the grid's own function and task definitions.",
+        "effect": "Removes the owner-ruled context area corporate_actions. Adds concern:corporate_actions. Existing corporate-action control points keep their current division keys and are linked to the concern. It changes no matrix, tier, anchor or generation gate.",
+        "supersedes": "owner-ruling-2026-12-21-corporate-actions-area"
+      },
+      "spans": [
+        {
+          "division_key": "clearing_settlement_custody",
+          "facets": [
+            "equities",
+            "credit",
+            "multi"
+          ],
+          "functions": [
+            "Clearing, settlement, and custody operations"
+          ],
+          "tasks": [
+            "Reconcile custody to subcustodian",
+            "Update custody safekeeping record"
+          ],
+          "basis": "Current-generation custody and settlement definition. Corporate-action control points for custody-position reconciliation and dividend entitlement already bind to this key."
+        },
+        {
+          "division_key": "trade_lifecycle_operations",
+          "facets": [
+            "equities",
+            "credit",
+            "multi"
+          ],
+          "functions": [
+            "Trade operations, settlement, and reconciliation"
+          ],
+          "tasks": [
+            "Reconcile positions",
+            "Process lifecycle events (resets, fixings, exercises, corporate actions) per contract definitions"
+          ],
+          "basis": "Current-generation trade-lifecycle definition, plus the historical-generation task that names corporate actions among lifecycle events. Control points for authoritative records and valuation-input control bind to this key."
+        },
+        {
+          "division_key": "custody_asset_servicing",
+          "facets": [
+            "equities",
+            "credit",
+            "governance"
+          ],
+          "functions": [
+            "Asset servicing / corporate actions and income processing analyst, custody client operations",
+            "Asset servicing specialist — corporate actions, income/tax, proxy and depositary oversight (onshore hubs: New York, London, Dublin, Luxembourg, Hong Kong)"
+          ],
+          "tasks": [
+            "Calculate and post income entitlements (dividends, coupons) with correct tax withholding and reclaims",
+            "Capture a corporate action announcement, scrub it across sources and notify clients with the correct deadline",
+            "Create a golden-copy corporate action record from multiple sources, compute entitlements and post proceeds to client accounts",
+            "Process client elections for voluntary events and submit to the depository before the deadline",
+            "Transmit client proxy voting instructions before the market/agent deadline"
+          ],
+          "basis": "Historical-generation custody and asset-servicing functions and tasks name corporate actions, income entitlements, elections and proxy transmission. Stored responses place corporate-action seat functions on this division."
+        },
+        {
+          "division_key": "prime_brokerage_financing",
+          "facets": [
+            "equities",
+            "multi"
+          ],
+          "functions": [
+            "Prime brokerage, securities lending, and financing",
+            "Prime Brokerage Operations Analyst"
+          ],
+          "tasks": [
+            "Corporate action processing",
+            "Reconcile client positions and corporate actions",
+            "Reconcile corporate action payouts",
+            "Process stock loan recall before record date"
+          ],
+          "basis": "Historical-generation prime-brokerage tasks name corporate-action processing, payout reconciliation and stock-loan recall before record date. Stored responses mention corporate actions on prime-brokerage terminality tasks."
+        },
+        {
+          "division_key": "product_control_ipv",
+          "facets": [
+            "equities",
+            "credit",
+            "multi"
+          ],
+          "functions": [
+            "Product controller / independent price verification and valuation control analyst",
+            "Product controller / valuation control (IPV, P&L attribution, prudent valuation AVA)"
+          ],
+          "tasks": [
+            "Perform independent price verification and compute valuation adjustments",
+            "Produce and sign off daily desk P&L reconciling flash to actual and to the general ledger"
+          ],
+          "basis": "Historical-generation product-control definition covers independent marks and accruals. The public control point for corporate-action marks and accruals is the same valuation-control concern, currently bound to trade_lifecycle_operations because product_control_ipv is historical-only."
+        },
+        {
+          "division_key": "market_risk_valuation_control",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Valuation control, product control & model risk (product controllers, valuation reviewers, model validators)"
+          ],
+          "tasks": [
+            "Independently verify trading-book prices",
+            "Perform independent price verification"
+          ],
+          "basis": "Historical-generation valuation-control definition independently verifies trading-book prices that corporate-action marks and accruals affect."
+        },
+        {
+          "division_key": "buyside_portfolio_management",
+          "facets": [
+            "equities",
+            "multi"
+          ],
+          "functions": [
+            "Buy-side portfolio managers",
+            "Portfolio management and investment operations"
+          ],
+          "tasks": [
+            "Rebalance portfolio",
+            "Equitise cash and reinvest dividends to minimize cash drag",
+            "Rebalance the portfolio at index review against announced index changes"
+          ],
+          "basis": "Current-generation portfolio rebalance tasks, plus historical-generation tasks that reinvest dividends and rebalance at index review. Stored responses mention corporate actions on portfolio-management terminality."
+        },
+        {
+          "division_key": "buyside_investment_operations",
+          "facets": [
+            "equities",
+            "credit",
+            "governance"
+          ],
+          "functions": [
+            "Buy-side investment operations / NAV and fund accounting oversight analyst (administrator oversight, reconciliation, corporate actions, pricing challenge)"
+          ],
+          "tasks": [
+            "Corporate action election and entitlement capture",
+            "Process corporate actions and derivative lifecycle events"
+          ],
+          "basis": "Historical-generation buy-side investment-operations function and tasks name corporate-action election, entitlement capture and processing."
+        },
+        {
+          "division_key": "equity_derivatives_structured",
+          "facets": [
+            "equities"
+          ],
+          "functions": [
+            "Equity derivatives trader / structurer",
+            "Equity derivatives trader (listed/OTC options, equity swaps, structured notes, dividend and volatility products)"
+          ],
+          "tasks": [
+            "Mark dividend and volatility inputs",
+            "Apply corporate action adjustments to equity swaps and structured notes",
+            "Apply corporate action adjustments to listed and OTC option strikes and ratios",
+            "Process corporate actions on OTC equity swaps and forwards"
+          ],
+          "basis": "Current-generation task marks dividend inputs. Historical-generation tasks apply corporate-action adjustments to equity derivatives. Stored responses repeatedly place corporate-action terminality on equity derivatives."
+        },
+        {
+          "division_key": "equities_trading",
+          "facets": [
+            "equities"
+          ],
+          "functions": [
+            "Cash equities traders and institutional equity sales"
+          ],
+          "tasks": [
+            "Reconcile equity positions to custodian",
+            "Corporate action position adjustment"
+          ],
+          "basis": "Historical-generation cash-equities task adjusts positions for corporate actions. Current-generation tasks reconcile equity positions to the custodian. Stored responses mention corporate actions on equities-trading terminality."
+        },
+        {
+          "division_key": "regulatory_reporting_conduct_compliance",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Regulatory reporting and market conduct compliance analysts"
+          ],
+          "tasks": [
+            "Retain books and records"
+          ],
+          "basis": "Current-generation conduct and books-and-records definition. Corporate-action payment-approval and redress-scope control points bind to this key."
+        }
+      ],
+      "control_point_cells": [
+        {
+          "cell_id": "cp_corporate_action_custody_position_reconciliation",
+          "division_key": "clearing_settlement_custody",
+          "facet": "multi"
+        },
+        {
+          "cell_id": "cp_corporate_action_dividend_entitlement",
+          "division_key": "clearing_settlement_custody",
+          "facet": "equities"
+        },
+        {
+          "cell_id": "cp_corporate_action_authoritative_records",
+          "division_key": "trade_lifecycle_operations",
+          "facet": "multi"
+        },
+        {
+          "cell_id": "cp_corporate_action_valuation_input_control",
+          "division_key": "trade_lifecycle_operations",
+          "facet": "multi"
+        },
+        {
+          "cell_id": "cp_corporate_action_payment_approval",
+          "division_key": "regulatory_reporting_conduct_compliance",
+          "facet": "multi"
+        },
+        {
+          "cell_id": "cp_corporate_action_redress_scope",
+          "division_key": "regulatory_reporting_conduct_compliance",
+          "facet": "multi"
+        }
+      ]
+    },
+    "client_onboarding_kyc": {
+      "label": "client onboarding and KYC",
+      "status": "PROPOSED",
+      "model_consensus": false,
+      "scope": "Establish and refresh that a markets client may be onboarded, classified and served, including KYC, sanctions and eligibility checks that sit inside origination, financing, clearing and sales work.",
+      "includes": [
+        "KYC file completion",
+        "periodic KYC refresh",
+        "client classification",
+        "sanctions and eligibility screening"
+      ],
+      "facets": [
+        {
+          "id": "equities",
+          "label": "Equity",
+          "definition": "Onboarding and eligibility work for equity issuance, sales or financing."
+        },
+        {
+          "id": "credit",
+          "label": "Debt",
+          "definition": "Onboarding and eligibility work for debt issuance, syndication or loan transfer."
+        },
+        {
+          "id": "governance",
+          "label": "Corporate governance",
+          "definition": "Not a primary facet of this concern; recorded so the facet vocabulary stays shared."
+        },
+        {
+          "id": "multi",
+          "label": "More than one facet",
+          "definition": "Onboarding or KYC work that is not confined to one product axis."
+        }
+      ],
+      "product_axes": [
+        "equities",
+        "credit",
+        "financing",
+        "multi"
+      ],
+      "proposal": {
+        "proposed_on": "2026-12-29",
+        "model_consensus": false,
+        "statement": "Client onboarding and KYC is proposed as a cross-cutting concern. The historical division client_lifecycle_kyc remains resolvable and is not retired.",
+        "basis": "Proposed from public grid definitions and stored responses, not an owner ruling and not a consensus result. The 26 Aug generation admitted client_lifecycle_kyc. The 19 Oct generation does not. Stored responses still place KYC and onboarding tasks under prime brokerage, institutional sales, debt syndicate and loan trading, and several models offered standalone KYC divisions that were not admitted. The historical area key is retained.",
+        "effect": "Adds concern:client_onboarding_kyc only. It does not restore a current division, change a matrix, or retire the historical area."
+      },
+      "spans": [
+        {
+          "division_key": "client_lifecycle_kyc",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Client lifecycle management / KYC analyst and onboarding documentation specialist for institutional trading clients"
+          ],
+          "tasks": [
+            "Complete the KYC file for a new institutional client including beneficial ownership identification and screening",
+            "Execute periodic (risk-based) KYC refresh before the due date",
+            "Collect and validate regulatory classifications and protocol adherences (LEI, MiFID client categorisation, CFTC/EMIR representations, tax forms)"
+          ],
+          "basis": "Historical-generation division whose functions and tasks are the KYC and classification work itself."
+        },
+        {
+          "division_key": "prime_brokerage_financing",
+          "facets": [
+            "equities",
+            "multi"
+          ],
+          "functions": [
+            "Prime brokerage client service and margin operations"
+          ],
+          "tasks": [
+            "Validate client eligibility for rehypothecation of collateral"
+          ],
+          "basis": "Stored responses place client onboarding and KYC on prime brokerage. Historical prime tasks validate client eligibility."
+        },
+        {
+          "division_key": "listed_derivatives_client_clearing",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Client clearing specialist / margin analyst"
+          ],
+          "tasks": [
+            "Determine client clearing eligibility"
+          ],
+          "basis": "Current-generation clearing task determines client clearing eligibility before the client is served."
+        },
+        {
+          "division_key": "dcm_origination",
+          "facets": [
+            "credit"
+          ],
+          "functions": [
+            "Debt capital markets bankers and syndicate"
+          ],
+          "tasks": [
+            "Price and allocate new bond issue"
+          ],
+          "basis": "Stored responses place KYC and sanctions clearance on debt-syndicate allocation. The current-generation DCM task prices and allocates the new bond issue."
+        },
+        {
+          "division_key": "leveraged_finance_loan_capital_markets",
+          "facets": [
+            "credit"
+          ],
+          "functions": [
+            "Leveraged finance bankers and loan syndicate"
+          ],
+          "tasks": [],
+          "basis": "Stored responses place assignee KYC and eligibility checks on syndicated-loan trading and leveraged finance. The current-generation division retains that commercial territory."
+        },
+        {
+          "division_key": "institutional_sales_coverage",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Institutional salesperson"
+          ],
+          "tasks": [
+            "Verify client classification and product suitability against regulatory profile"
+          ],
+          "basis": "Historical-generation sales task verifies client classification. Stored responses place client-eligibility checks on institutional sales."
+        }
+      ],
+      "control_point_cells": []
+    },
+    "reference_static_data": {
+      "label": "reference and static data",
+      "status": "PROPOSED",
+      "model_consensus": false,
+      "scope": "Maintain and validate the instrument, counterparty and settlement attributes that booking, lifecycle processing and regulatory reporting consume.",
+      "includes": [
+        "instrument reference data",
+        "counterparty identifiers",
+        "standing settlement instructions",
+        "security-master attributes"
+      ],
+      "facets": [
+        {
+          "id": "equities",
+          "label": "Equity",
+          "definition": "Reference attributes of equity instruments used in booking or reporting."
+        },
+        {
+          "id": "credit",
+          "label": "Debt",
+          "definition": "Reference attributes of debt instruments, including tax status used at booking."
+        },
+        {
+          "id": "governance",
+          "label": "Corporate governance",
+          "definition": "Not a primary facet of this concern; recorded so the facet vocabulary stays shared."
+        },
+        {
+          "id": "multi",
+          "label": "More than one facet",
+          "definition": "Reference-data work that crosses product axes."
+        }
+      ],
+      "product_axes": [
+        "equities",
+        "credit",
+        "rates",
+        "multi"
+      ],
+      "proposal": {
+        "proposed_on": "2026-12-29",
+        "model_consensus": false,
+        "statement": "Reference and static data is proposed as a cross-cutting concern, not a division.",
+        "basis": "Proposed from public grid definitions and stored responses, not an owner ruling and not a consensus result. No taxonomy generation admits a reference-data division. Stored responses place static-data validation on trade support and lifecycle operations, LEI and golden-source checks on regulatory reporting, and security-master tax-status checks on municipal trading. Standalone reference-data candidates were rejected.",
+        "effect": "Adds concern:reference_static_data only. It changes no matrix, tier, anchor or control point."
+      },
+      "spans": [
+        {
+          "division_key": "trade_lifecycle_operations",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Trade operations, settlement, and reconciliation",
+            "Trade support / middle office analyst (trade capture validation, confirmation and affirmation, lifecycle events)"
+          ],
+          "tasks": [
+            "Capture trade",
+            "Validate and correct trade capture exceptions (economics, static data, booking model) before end of day"
+          ],
+          "basis": "Historical-generation lifecycle task validates static data before booking. Current-generation lifecycle work captures the trade into the book of record. Stored responses place static-data maintenance on trade lifecycle operations."
+        },
+        {
+          "division_key": "regulatory_transaction_reporting",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Regulatory reporting operations / transaction reporting control analyst (onshore hubs)"
+          ],
+          "tasks": [
+            "Generate and pair Unique Transaction Identifiers and validate counterparty LEIs before submission"
+          ],
+          "basis": "Historical-generation reporting task validates counterparty LEIs. Stored responses place reference-data maintenance used in regulatory reports on this work."
+        },
+        {
+          "division_key": "regulatory_reporting_conduct_compliance",
+          "facets": [
+            "multi"
+          ],
+          "functions": [
+            "Regulatory reporting and market conduct compliance analysts"
+          ],
+          "tasks": [
+            "Prepare MiFIR transaction report"
+          ],
+          "basis": "Current-generation reporting definition consumes instrument and counterparty attributes when a transaction report is prepared."
+        },
+        {
+          "division_key": "municipal_public_finance",
+          "facets": [
+            "credit"
+          ],
+          "functions": [
+            "Municipal securities trader and underwriter (tax-exempt and taxable munis)"
+          ],
+          "tasks": [],
+          "basis": "Stored responses place security-master tax-status checks on municipal trading. The historical-generation division retains that commercial territory."
+        }
+      ],
+      "control_point_cells": []
     }
   }
 }

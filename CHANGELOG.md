@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Financial-work context 0.3.0 (draft). Owner direction of 29 Dec 2026 recasts
+  `corporate_actions` as a cross-cutting concern spanning equity, debt and
+  corporate governance, not a standalone division. The 21 Dec 2026 owner-ruled
+  area remains recorded under `superseded_rulings`. The concern maps onto
+  existing current and historical divisions and links the six corporate-action
+  control-point cells without changing their division keys. Proposed concerns
+  `client_onboarding_kyc` and `reference_static_data` use the same concept and
+  are labelled PROPOSED, not model consensus. A consumer placement stays on
+  `division_key` and may tag `cross_cutting_concern` and `facet`. The frozen
+  prompt, stored runs, matrix, tiers and anchors are unchanged.
+
 ## v0.8.8 - 2026-12-22
 
 - SPEC-11 regulatory coverage by operating area. Every current BOCG area is

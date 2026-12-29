@@ -36,14 +36,15 @@ The benchmark that sits in the seller's own cell is the **PB-Ops Eval**; it is d
 ### Financial-work context (proposed extension)
 
 [SPEC-10](specs/SPEC-10-financial-work-context.md) widens BOCG's reference model
-with a shared institutional-finance root, five proposed domains and nine
-optional capability descriptors. The [context catalogue](reference/financial-work-context.v1.json)
-adds corporate actions by owner ruling, not model consensus, and
-retains all 48 distinct area keys across the historical 42-area and current
-25-area generations, including historical-only M&A. It preserves each source
-binding; absence from a later run never silently retires an area. The context
-is a model-assisted proposal over public definitions, not an independently
-elicited or adjudicated result. It contains no corpus or benchmark placement.
+with a shared institutional-finance root, five proposed domains, nine
+optional capability descriptors and cross-cutting concerns. The [context catalogue](reference/financial-work-context.v1.json)
+records corporate actions as an owner-ruled concern spanning existing
+divisions, not as a standalone area, and retains all 48 distinct area keys
+across the historical 42-area and current 25-area generations, including
+historical-only M&A. It preserves each source binding; absence from a later
+run never silently retires an area. The context is a model-assisted proposal
+over public definitions, not an independently elicited or adjudicated result.
+It contains no corpus or benchmark placement.
 Run `python3 tools/build_financial_work_context.py --resolve ma_advisory`
 to see the contextual parents and retained bindings. Contextual proximity does
 not establish comparable task difficulty or coverage. No tests or model calls
