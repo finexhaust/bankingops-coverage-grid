@@ -1629,6 +1629,8 @@
       "question": "What actually differs between the records, which terms were agreed, which notices remain due and who has a mandate to amend?"
     }
   },
+  "conflicts": [],
+  "deference": [],
   "editions": {
     "advisers206": {
       "basis": "advisers206",
@@ -2076,6 +2078,7 @@
       "previous": "ucitsBase@5"
     }
   },
+  "overrides": [],
   "provisions": {
     "advertising": {
       "action": "Check misleading statements, material omissions and the presentation of gross and net performance before dissemination.",

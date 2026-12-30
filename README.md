@@ -16,7 +16,7 @@ corpus (one institution, not released) and are not validation of the grid.
 provisional live run touches ISDA standards and governance processes. The note
 does not claim validated consensus.
 
-[Regulatory coverage by area](specs/SPEC-11-regulatory-surface.md) connects every current division to its A1 anchors, corroboration, control points and cited provisions. The [generated index](reference/regulatory-surface.v1.json) preserves open questions, including areas without a control point. Legal applicability requires a separate determination.
+[Regulatory coverage by area](specs/SPEC-11-regulatory-surface.md) connects every current division to its A1 anchors, corroboration, control points and cited provisions. The [generated index](reference/regulatory-surface.v1.json) preserves open questions, including areas without a control point. Legal applicability requires a separate determination. [Regulatory precedence](specs/SPEC-12-regulatory-precedence.md) fixes how BOCG resolves a conflict between two recorded provisions at an operating date: harmonisation first, then deference across legal orders or lex superior, lex specialis, lex posterior within one — otherwise unresolved.
 
 | Artifact | Spec | Package | CLI | Tests |
 |---|---|---|---|---|

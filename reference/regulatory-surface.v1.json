@@ -4120,6 +4120,8 @@
         "question": "What actually differs between the records, which terms were agreed, which notices remain due and who has a mandate to amend?"
       }
     },
+    "conflicts": [],
+    "deference": [],
     "editions": {
       "advisers206": {
         "basis": "advisers206",
@@ -4567,6 +4569,7 @@
         "previous": "ucitsBase@5"
       }
     },
+    "overrides": [],
     "provisions": {
       "advertising": {
         "action": "Check misleading statements, material omissions and the presentation of gross and net performance before dissemination.",
@@ -8323,6 +8326,699 @@
       }
     }
   },
+  "precedence": {
+    "counts": {
+      "conflicts": 0,
+      "deference": 0,
+      "overrides": 0,
+      "provisions": 78,
+      "provisions_by_binding_force": {
+        "contract_terms": 1,
+        "directive": 3,
+        "guidance": 3,
+        "regulation": 50,
+        "sro_rule": 2,
+        "standard": 3,
+        "statute": 3,
+        "unknown": 13
+      },
+      "provisions_by_legal_order": {
+        "EU": 25,
+        "US": 49,
+        "international": 3,
+        "private": 1
+      },
+      "provisions_by_rank": {
+        "contract": 1,
+        "eu_act": 25,
+        "guidance": 3,
+        "international_standard": 3,
+        "primary_legislation": 3,
+        "secondary_legislation": 41,
+        "sro_rule": 2
+      }
+    },
+    "provisions": {
+      "advertising": {
+        "basis_documents": [
+          "cfr275"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "adviser-policy": {
+        "basis_documents": [
+          "cfr275"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "adviser-principal": {
+        "basis_documents": [
+          "advisers206"
+        ],
+        "binding_force": "statute",
+        "legal_order": "US",
+        "rank": "primary_legislation"
+      },
+      "affiliate": {
+        "basis_documents": [
+          "affiliated17"
+        ],
+        "binding_force": "statute",
+        "legal_order": "US",
+        "rank": "primary_legislation"
+      },
+      "aif-liquidity": {
+        "basis_documents": [
+          "aifmd26"
+        ],
+        "binding_force": "directive",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "aif-permission": {
+        "basis_documents": [
+          "aifmd26"
+        ],
+        "binding_force": "directive",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "algorithm": {
+        "basis_documents": [
+          "mifid17"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "antifraud": {
+        "basis_documents": [
+          "cfr240.10b-5"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "best-execution": {
+        "basis_documents": [
+          "mifid27"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "capital": {
+        "basis_documents": [
+          "fr217.10new"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "confirmation": {
+        "basis_documents": [
+          "cfr23.501"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "contract-market": {
+        "basis_documents": [
+          "cfr38.1"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "credit-terms": {
+        "basis_documents": [
+          "dcrule",
+          "isda2014"
+        ],
+        "binding_force": "contract_terms",
+        "legal_order": "private",
+        "rank": "contract"
+      },
+      "custodian": {
+        "basis_documents": [
+          "cfr23.157"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "customer-protection": {
+        "basis_documents": [
+          "cfr240.15c3-3"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "dispute-notice": {
+        "basis_documents": [
+          "cfr23.502"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "distribution": {
+        "basis_documents": [
+          "cfr242.101",
+          "cfr242.102"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "e-record": {
+        "basis_documents": [
+          "cfr240.17a-4"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "emir-accounts": {
+        "basis_documents": [
+          "emir39"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "emir-clear": {
+        "basis_documents": [
+          "emir4"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "emir-report": {
+        "basis_documents": [
+          "emir9"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "emir-uncleared": {
+        "basis_documents": [
+          "emir11"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-confirm": {
+        "basis_documents": [
+          "emir11",
+          "emirRTS"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-dispute": {
+        "basis_documents": [
+          "emirRTS"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-im": {
+        "basis_documents": [
+          "emirCollateral"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-reconcile": {
+        "basis_documents": [
+          "emir11",
+          "emirRTS"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-uti": {
+        "basis_documents": [
+          "emir9",
+          "emirTech"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "eu-vm": {
+        "basis_documents": [
+          "emirCollateral"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "futures-funds": {
+        "basis_documents": [
+          "cfr1.20"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "im-model": {
+        "basis_documents": [
+          "cfr23.154"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "initial-margin": {
+        "basis_documents": [
+          "fr237.2",
+          "fr237.3"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "investor-dd": {
+        "basis_documents": [
+          "secr5"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "lending": {
+        "basis_documents": [
+          "levfr"
+        ],
+        "binding_force": "guidance",
+        "legal_order": "US",
+        "rank": "guidance"
+      },
+      "lending-faq": {
+        "basis_documents": [
+          "levfaq14"
+        ],
+        "binding_force": "guidance",
+        "legal_order": "US",
+        "rank": "guidance"
+      },
+      "liquidity-standard": {
+        "basis_documents": [
+          "baselLCR"
+        ],
+        "binding_force": "standard",
+        "legal_order": "international",
+        "rank": "international_standard"
+      },
+      "maintenance": {
+        "basis_documents": [
+          "finra4210"
+        ],
+        "binding_force": "sro_rule",
+        "legal_order": "US",
+        "rank": "sro_rule"
+      },
+      "margin-account": {
+        "basis_documents": [
+          "fr220.4new"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "margin-standard": {
+        "basis_documents": [
+          "marginStandard"
+        ],
+        "binding_force": "standard",
+        "legal_order": "international",
+        "rank": "international_standard"
+      },
+      "market-access": {
+        "basis_documents": [
+          "cfr240.15c3-5"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "market-approach": {
+        "basis_documents": [
+          "crr"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "market-risk": {
+        "basis_documents": [
+          "fr217.203new"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "mifir-report": {
+        "basis_documents": [
+          "mifir26"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "net-capital": {
+        "basis_documents": [
+          "cfr240.15c3-1"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "order-protection": {
+        "basis_documents": [
+          "cfr242.600",
+          "cfr242.611"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "other-break": {
+        "basis_documents": [
+          "cfr23.502"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "own-funds": {
+        "basis_documents": [
+          "crr"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "pool-disclosure": {
+        "basis_documents": [
+          "cfr229.1101",
+          "cfr229.1111"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "position-limits": {
+        "basis_documents": [
+          "cfr150.1",
+          "cfr150.2"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "position-report": {
+        "basis_documents": [
+          "emirFormats"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "private-resale": {
+        "basis_documents": [
+          "cfr230.144A"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "prospectus": {
+        "basis_documents": [
+          "prospectus6"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "real-time": {
+        "basis_documents": [
+          "cfr43.3"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "record-production": {
+        "basis_documents": [
+          "cfr1.31"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "reg-s": {
+        "basis_documents": [
+          "cfr230.901",
+          "cfr230.902",
+          "cfr230.903"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "relationship": {
+        "basis_documents": [
+          "cfr23.504"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "research": {
+        "basis_documents": [
+          "finra2241"
+        ],
+        "binding_force": "sro_rule",
+        "legal_order": "US",
+        "rank": "sro_rule"
+      },
+      "research-budget": {
+        "basis_documents": [
+          "mifidResearch"
+        ],
+        "binding_force": "directive",
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "retail-advice": {
+        "basis_documents": [
+          "cfr240.15l-1"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "retail-fx": {
+        "basis_documents": [
+          "cfr5.5"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "retention": {
+        "basis_documents": [
+          "cfr246.3"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "risk-standard": {
+        "basis_documents": [
+          "baselMarket"
+        ],
+        "binding_force": "standard",
+        "legal_order": "international",
+        "rank": "international_standard"
+      },
+      "sanctions": {
+        "basis_documents": [
+          "ofac"
+        ],
+        "binding_force": "guidance",
+        "legal_order": "US",
+        "rank": "guidance"
+      },
+      "securities-offer": {
+        "basis_documents": [
+          "securities5"
+        ],
+        "binding_force": "statute",
+        "legal_order": "US",
+        "rank": "primary_legislation"
+      },
+      "settlement": {
+        "basis_documents": [
+          "csdr7"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "sft-report": {
+        "basis_documents": [
+          "sftr4"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "short-locate": {
+        "basis_documents": [
+          "cfr242.200",
+          "cfr242.203"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "short-mark": {
+        "basis_documents": [
+          "cfr242.200"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "swap-clear": {
+        "basis_documents": [
+          "cfr50.2"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "swap-data": {
+        "basis_documents": [
+          "cfr45.3"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "swap-error": {
+        "basis_documents": [
+          "cfr45.14"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "swap-ids": {
+        "basis_documents": [
+          "cfr45.5",
+          "cfr45.7"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "swap-notice": {
+        "basis_documents": [
+          "cfr45.14"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "terms-break": {
+        "basis_documents": [
+          "cfr23.502"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "trading-record": {
+        "basis_documents": [
+          "cfr23.202"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "ucits": {
+        "basis_documents": [
+          "ucits5"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      },
+      "value-break": {
+        "basis_documents": [
+          "cfr23.502"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "variation": {
+        "basis_documents": [
+          "cfr23.150",
+          "cfr23.153"
+        ],
+        "binding_force": "regulation",
+        "legal_order": "US",
+        "rank": "secondary_legislation"
+      },
+      "venue": {
+        "basis_documents": [
+          "mifid18"
+        ],
+        "binding_force": null,
+        "legal_order": "EU",
+        "rank": "eu_act"
+      }
+    },
+    "rank_ladders": {
+      "EU": [
+        "eu_act",
+        "guidance"
+      ],
+      "US": [
+        "primary_legislation",
+        "secondary_legislation",
+        "sro_rule",
+        "guidance"
+      ],
+      "international": [
+        "international_standard",
+        "guidance"
+      ],
+      "private": [
+        "contract"
+      ]
+    },
+    "rubric": "bocg.regulatory-precedence/v1"
+  },
   "references": {
     "a1:021bab85456063932234eee692e8a1510ac4227ac425053edc1aae59dec0d895": {
       "area": "fx_trading",
@@ -10896,10 +11592,10 @@
     "reference/operating-catalogue.v1.json": "d4531d8eb50f71c0f5a2a9b06d1929536b675ccd3afb3971ca6c92f17c52a03b",
     "reference/regulatory-coverage-citations.v0.json": "d05914f3479c4759a6d693479f4155452c817b8cdf196b8e816d17dd64f624ce",
     "reference/regulatory-coverage-proposals.v0.json": "1763e0916a960c26dc18a6501532b80d1caa23eeef9c41977657a5a3368ae8da",
-    "reference/regulatory-interpretations.v1.json": "ede70913f2d29911f46793ccabb9972ffef9f2c50ca93b71acb3b5308c8370df",
+    "reference/regulatory-interpretations.v1.json": "da17bb7cbb738f92eec7458e1edce1226aae508ad8c177528ba2b1384f367bcc",
     "reference/taxonomy-source.json": "18da8a78ef9cabfd5bdef65598503c73bfdf7a3ef4e0c157432a426ae1cd25f2"
   },
-  "surface_sha256": "2e5b7dcfeac7cec36e41b392cfc8e06cb535d2627b8c9445fe063d449dfe44e4",
+  "surface_sha256": "83953e7d5a445f0e1ae0374aa1b65de755865132c3bd2026acb085db3108392d",
   "taxonomy": {
     "historical_overlays": "Public-eval overlays retain their original pinned catalogue. They were not regenerated or rebased onto this release.",
     "run_dir": "live-run-20261019",
